@@ -164,23 +164,57 @@ export function generateOutfit(args: GenerateArgs): Outfit | null {
       layer = best(layers, occasion, weather, mood, prefs, rng);
     }
 
-    let accessory: WardrobeItem | undefined;
+    // Accessories: pick up to one per subtype (neckwear, earrings, brooch/pin, other)
+    const accessoryPicks: WardrobeItem[] = [];
     if (accessories.length && (mood !== "Minimal" || occasion === "Travel")) {
-      accessory = best(accessories, occasion, weather, mood, prefs, rng);
+      const subtype = (a: WardrobeItem): "neck" | "earring" | "brooch" | "other" => {
+        const n = a.name.toLowerCase();
+        if (n.includes("scarf") || n.includes("snood") || n.includes("shawl") || n.includes("wrap")) return "neck";
+        if (n.includes("earring")) return "earring";
+        if (n.includes("brooch") || n.includes("pin")) return "brooch";
+        return "other";
+      };
+      const groups = new Map<string, WardrobeItem[]>();
+      accessories.forEach((a) => {
+        const k = subtype(a);
+        groups.set(k, [...(groups.get(k) ?? []), a]);
+      });
+      // Order matters for print budget below
+      const order: Array<"neck" | "earring" | "brooch" | "other"> = ["earring", "brooch", "neck", "other"];
+      const cap = mood === "Minimal" ? 1 : occasion === "Dinner" || mood === "Creative" ? 3 : 2;
+      for (const key of order) {
+        if (accessoryPicks.length >= cap) break;
+        const pool = groups.get(key);
+        if (!pool?.length) continue;
+        const chosen = best(pool, occasion, weather, mood, prefs, rng);
+        if (chosen) accessoryPicks.push(chosen);
+      }
     }
 
     const footwear = best(footwears, occasion, weather, mood, prefs, rng);
 
-    const combined = [...base, layer, accessory, footwear].filter(Boolean) as WardrobeItem[];
-
-    // Print collision: max 1 print unless Creative
-    if (mood !== "Creative" && countPrints(combined) > 1) {
-      // try dropping accessory first
-      if (accessory && accessory.pattern === "print") accessory = undefined;
-      const solidAccessory = accessories.find((a) => a.pattern !== "print");
-      if (!accessory && solidAccessory && mood !== "Minimal") accessory = solidAccessory;
-      const recomb = [...base, layer, accessory, footwear].filter(Boolean) as WardrobeItem[];
-      if (countPrints(recomb) > 1) continue;
+    // Print collision: cap prints in the *garment* stack (base + layer + footwear).
+    // Small jewelry-style accessories (earrings, brooch) don't count against the budget;
+    // scarves do because they occupy the neckline.
+    const printSensitive = (i: WardrobeItem) => {
+      const n = i.name.toLowerCase();
+      const isJewelry = n.includes("earring") || n.includes("brooch") || n.includes("pin");
+      return !isJewelry;
+    };
+    const garmentStack = [...base, layer, footwear, ...accessoryPicks]
+      .filter(Boolean)
+      .filter((i) => printSensitive(i as WardrobeItem)) as WardrobeItem[];
+    if (mood !== "Creative" && countPrints(garmentStack) > 1) {
+      // drop print-heavy accessories (e.g. patterned scarf) first
+      for (let i = accessoryPicks.length - 1; i >= 0; i--) {
+        if (accessoryPicks[i].pattern === "print" && printSensitive(accessoryPicks[i])) {
+          accessoryPicks.splice(i, 1);
+        }
+      }
+      const recheck = [...base, layer, footwear, ...accessoryPicks]
+        .filter(Boolean)
+        .filter((i) => printSensitive(i as WardrobeItem)) as WardrobeItem[];
+      if (countPrints(recheck) > 1) continue;
     }
 
     // Client meeting: denim only in smart-casual mood
@@ -194,7 +228,7 @@ export function generateOutfit(args: GenerateArgs): Outfit | null {
       layer = layers.find((l) => !l.name.toLowerCase().includes("denim"));
     }
 
-    const finalItems = [...base, layer, accessory, footwear].filter(Boolean) as WardrobeItem[];
+    const finalItems = [...base, layer, footwear, ...accessoryPicks].filter(Boolean) as WardrobeItem[];
     const sig = [...finalItems.map((i) => i.id)].sort().join("|");
     if (avoidSignatures?.has(sig)) continue;
 
