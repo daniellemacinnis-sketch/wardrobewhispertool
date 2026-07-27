@@ -11,7 +11,7 @@ const KEYS = {
   saved: "ww:saved:v1",
   worn: "ww:worn:v1",
   prefs: "ww:prefs:v1",
-  seeded: "ww:seeded:v1",
+  seeded: "ww:seeded:v2",
 } as const;
 
 function read<T>(key: string, fallback: T): T {
@@ -59,8 +59,10 @@ function useSubscription() {
 function ensureSeed() {
   if (typeof window === "undefined") return;
   if (!window.localStorage.getItem(KEYS.seeded)) {
+    // On a seed-version bump, replace items with the new catalogue so users
+    // get the updated enhanced-flat-lay wardrobe automatically.
     write(KEYS.items, SEED_ITEMS);
-    write(KEYS.seeded, "1");
+    window.localStorage.setItem(KEYS.seeded, "1");
   }
 }
 

@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { Plus, Trash2, Pencil, RotateCcw, Upload } from "lucide-react";
+import { Plus, Trash2, Pencil, RotateCcw, Upload, Sparkles, Loader2, RefreshCw } from "lucide-react";
 import { toast } from "sonner";
 
 import { AppShell } from "@/components/wardrobe/AppShell";
@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
+import { Switch } from "@/components/ui/switch";
 import {
   Dialog,
   DialogContent,
@@ -39,16 +40,18 @@ import type {
 export const Route = createFileRoute("/wardrobe")({
   head: () => ({
     meta: [
-      { title: "Your wardrobe — Wardrobe Whisper" },
+      { title: "Wardrobe — Wardrobe Whisper" },
       {
         name: "description",
-        content: "Catalogue every piece with tags for category, colour, season and formality.",
+        content: "Every piece Dan owns, presented as polished catalogue flat-lays with filter, edit and photo enhance controls.",
       },
-      { property: "og:title", content: "Your wardrobe — Wardrobe Whisper" },
+      { property: "og:title", content: "Wardrobe — Wardrobe Whisper" },
       {
         property: "og:description",
-        content: "Catalogue every piece with tags for category, colour, season and formality.",
+        content: "Every piece Dan owns, presented as polished catalogue flat-lays with filter, edit and photo enhance controls.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: WardrobePage,
@@ -82,14 +85,17 @@ function WardrobePage() {
       <Toaster />
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-serif text-3xl sm:text-4xl">Your wardrobe</h1>
+          <div className="text-xs uppercase tracking-[0.18em] text-muted-foreground">
+            The visual centre
+          </div>
+          <h1 className="mt-1 font-serif text-3xl sm:text-4xl">Wardrobe</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            {items.length} pieces catalogued.
+            {items.length} pieces, each shot as a polished flat-lay.
           </p>
         </div>
         <div className="flex gap-2">
-          <Button variant="outline" onClick={() => { resetToSeed(); toast("Wardrobe reset to sample items."); }}>
-            <RotateCcw className="mr-2 h-4 w-4" /> Reset samples
+          <Button variant="ghost" onClick={() => { resetToSeed(); toast("Wardrobe reset to sample items."); }}>
+            <RotateCcw className="mr-2 h-4 w-4" /> Reset
           </Button>
           <Dialog open={addOpen} onOpenChange={setAddOpen}>
             <DialogTrigger asChild>
@@ -133,7 +139,7 @@ function WardrobePage() {
           <Label className="mb-1 block text-xs uppercase tracking-[0.14em] text-muted-foreground">
             Colour
           </Label>
-          <Input placeholder="e.g. black" value={color} onChange={(e) => setColor(e.target.value)} />
+          <Input placeholder="e.g. burgundy" value={color} onChange={(e) => setColor(e.target.value)} />
         </div>
       </div>
 
@@ -234,6 +240,22 @@ function FilterSelect({
   );
 }
 
+interface EnhanceOpts {
+  autoCrop: boolean;
+  removeBg: boolean;
+  straighten: boolean;
+  brighten: boolean;
+  smoothWrinkles: boolean;
+}
+
+const DEFAULT_OPTS: EnhanceOpts = {
+  autoCrop: true,
+  removeBg: true,
+  straighten: true,
+  brighten: true,
+  smoothWrinkles: true,
+};
+
 function ItemDialog({
   initial,
   onSubmit,
@@ -252,18 +274,51 @@ function ItemDialog({
   const [warmth, setWarmth] = useState<Warmth>(initial?.warmth ?? "medium");
   const [formality, setFormality] = useState<Formality>(initial?.formality ?? "smart-casual");
   const [notes, setNotes] = useState(initial?.notes ?? "");
+  const [originalImageUrl, setOriginalImageUrl] = useState<string | undefined>(initial?.originalImageUrl);
   const [imageUrl, setImageUrl] = useState<string | undefined>(initial?.imageUrl);
+  const [opts, setOpts] = useState<EnhanceOpts>(DEFAULT_OPTS);
+  const [enhancing, setEnhancing] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const handleFile = (f: File | undefined) => {
     if (!f) return;
-    if (f.size > 2_500_000) {
-      setError("Image is over 2.5 MB — try a smaller version.");
+    if (f.size > 6_000_000) {
+      setError("Image is over 6 MB — try a smaller version.");
       return;
     }
+    setError(null);
     const reader = new FileReader();
-    reader.onload = () => setImageUrl(reader.result as string);
+    reader.onload = () => {
+      const url = reader.result as string;
+      setOriginalImageUrl(url);
+      // Clear old enhanced preview so it's obvious we need to re-enhance
+      setImageUrl(undefined);
+    };
     reader.readAsDataURL(f);
+  };
+
+  const runEnhance = async () => {
+    if (!originalImageUrl) return;
+    setEnhancing(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/enhance", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ image: originalImageUrl, opts }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { image?: string; error?: string };
+      if (!res.ok || !data.image) {
+        setError(data.error ?? "Enhance failed. Please try again.");
+        return;
+      }
+      setImageUrl(data.image);
+      toast("Flat-lay ready.");
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setEnhancing(false);
+    }
   };
 
   const submit = () => {
@@ -282,38 +337,85 @@ function ItemDialog({
       formality,
       notes: notes.trim() || undefined,
       imageUrl,
+      originalImageUrl,
       createdAt: initial?.createdAt ?? Date.now(),
     });
   };
 
   return (
-    <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg">
+    <DialogContent className="max-h-[92vh] overflow-y-auto sm:max-w-2xl">
       <DialogHeader>
         <DialogTitle className="font-serif text-2xl">
           {initial ? "Edit piece" : "Add a piece"}
         </DialogTitle>
       </DialogHeader>
 
-      <div className="space-y-4">
-        <div>
-          <Label>Photo (optional)</Label>
-          <label className="mt-1 flex cursor-pointer items-center gap-3 rounded-lg border border-dashed border-border p-3 text-sm text-muted-foreground hover:border-foreground/50">
-            <Upload className="h-4 w-4" />
-            {imageUrl ? "Replace photo" : "Upload a photo"}
-            <input
-              type="file"
-              accept="image/*"
-              className="hidden"
-              onChange={(e) => handleFile(e.target.files?.[0])}
+      <div className="space-y-5">
+        {/* Enhance flow: original → enhanced */}
+        <div className="rounded-2xl border border-border bg-muted/40 p-4">
+          <div className="mb-3 flex items-center justify-between">
+            <div>
+              <div className="text-xs uppercase tracking-[0.16em] text-muted-foreground">
+                Photo studio
+              </div>
+              <div className="font-serif text-base">
+                Original photo → enhanced flat-lay
+              </div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            <PreviewSlot
+              label="Original"
+              image={originalImageUrl}
+              placeholder="Upload a photo"
+              action={
+                <label className="mt-2 inline-flex cursor-pointer items-center gap-2 rounded-full border border-border bg-background px-3 py-1.5 text-xs hover:border-foreground/40">
+                  <Upload className="h-3.5 w-3.5" />
+                  {originalImageUrl ? "Replace" : "Upload"}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) => handleFile(e.target.files?.[0])}
+                  />
+                </label>
+              }
             />
-          </label>
-          {imageUrl && (
-            <img
-              src={imageUrl}
-              alt=""
-              className="mt-2 h-32 w-full rounded-lg object-cover"
+            <PreviewSlot
+              label="Enhanced flat-lay"
+              image={imageUrl}
+              placeholder={originalImageUrl ? "Ready to enhance" : "Upload a photo first"}
+              loading={enhancing}
+              action={
+                originalImageUrl ? (
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    className="mt-2"
+                    disabled={enhancing}
+                    onClick={runEnhance}
+                  >
+                    {enhancing ? (
+                      <><Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> Working…</>
+                    ) : imageUrl ? (
+                      <><RefreshCw className="mr-1.5 h-3.5 w-3.5" /> Re-run</>
+                    ) : (
+                      <><Sparkles className="mr-1.5 h-3.5 w-3.5" /> Enhance</>
+                    )}
+                  </Button>
+                ) : null
+              }
             />
-          )}
+          </div>
+
+          <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-5">
+            <ToggleRow label="Auto-crop" checked={opts.autoCrop} onChange={(v) => setOpts({ ...opts, autoCrop: v })} />
+            <ToggleRow label="Remove background" checked={opts.removeBg} onChange={(v) => setOpts({ ...opts, removeBg: v })} />
+            <ToggleRow label="Straighten" checked={opts.straighten} onChange={(v) => setOpts({ ...opts, straighten: v })} />
+            <ToggleRow label="Brighten" checked={opts.brighten} onChange={(v) => setOpts({ ...opts, brighten: v })} />
+            <ToggleRow label="Smooth wrinkles" checked={opts.smoothWrinkles} onChange={(v) => setOpts({ ...opts, smoothWrinkles: v })} />
+          </div>
         </div>
 
         <Field label="Name">
@@ -388,7 +490,7 @@ function ItemDialog({
         </div>
 
         <Field label="Notes">
-          <Textarea rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Anything worth remembering — fit, pairings, quirks." />
+          <Textarea rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Anything worth remembering — fit, pairings, quirks." />
         </Field>
 
         {error && <div className="text-sm text-destructive">{error}</div>}
@@ -399,6 +501,60 @@ function ItemDialog({
         <Button onClick={submit}>{initial ? "Save changes" : "Add to wardrobe"}</Button>
       </DialogFooter>
     </DialogContent>
+  );
+}
+
+function PreviewSlot({
+  label,
+  image,
+  placeholder,
+  action,
+  loading,
+}: {
+  label: string;
+  image?: string;
+  placeholder: string;
+  action?: React.ReactNode;
+  loading?: boolean;
+}) {
+  return (
+    <div>
+      <div className="mb-1 text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+        {label}
+      </div>
+      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-border bg-[oklch(0.965_0.012_85)]">
+        {image ? (
+          <img src={image} alt={label} className="absolute inset-0 h-full w-full object-contain p-2" />
+        ) : (
+          <div className="absolute inset-0 grid place-items-center px-3 text-center text-xs text-muted-foreground">
+            {placeholder}
+          </div>
+        )}
+        {loading && (
+          <div className="absolute inset-0 grid place-items-center bg-background/70 backdrop-blur-sm">
+            <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+          </div>
+        )}
+      </div>
+      {action}
+    </div>
+  );
+}
+
+function ToggleRow({
+  label,
+  checked,
+  onChange,
+}: {
+  label: string;
+  checked: boolean;
+  onChange: (v: boolean) => void;
+}) {
+  return (
+    <label className="flex items-center justify-between gap-2 rounded-lg bg-background/60 px-2 py-1.5 text-xs">
+      <span className="text-foreground/80">{label}</span>
+      <Switch checked={checked} onCheckedChange={onChange} />
+    </label>
   );
 }
 

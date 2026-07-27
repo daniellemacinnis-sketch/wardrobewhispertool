@@ -1,6 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo } from "react";
-import { Bookmark, Clock, Trash2 } from "lucide-react";
+import { Bookmark, Clock, Trash2, LayoutGrid } from "lucide-react";
 import { toast } from "sonner";
 
 import { AppShell } from "@/components/wardrobe/AppShell";
@@ -9,25 +9,27 @@ import { Button } from "@/components/ui/button";
 import { Toaster } from "@/components/ui/sonner";
 import { useHistory, useWardrobe } from "@/lib/wardrobe/store";
 
-export const Route = createFileRoute("/history")({
+export const Route = createFileRoute("/looks")({
   head: () => ({
     meta: [
-      { title: "Outfit history — Wardrobe Whisper" },
+      { title: "Looks — Wardrobe Whisper" },
       {
         name: "description",
-        content: "Saved outfits and pieces you've worn recently.",
+        content: "Editorial outfit boards you've saved and worn, built from your own wardrobe.",
       },
-      { property: "og:title", content: "Outfit history — Wardrobe Whisper" },
+      { property: "og:title", content: "Looks — Wardrobe Whisper" },
       {
         property: "og:description",
-        content: "Saved outfits and pieces you've worn recently.",
+        content: "Editorial outfit boards you've saved and worn, built from your own wardrobe.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: HistoryPage,
+  component: LooksPage,
 });
 
-function HistoryPage() {
+function LooksPage() {
   const { items } = useWardrobe();
   const { saved, worn, unsave } = useHistory();
   const itemsById = useMemo(
@@ -39,18 +41,24 @@ function HistoryPage() {
     <AppShell>
       <Toaster />
       <div>
-        <h1 className="font-serif text-3xl sm:text-4xl">Outfit history</h1>
+        <div className="text-xs uppercase tracking-[0.18em] text-muted-foreground">
+          Editorial board
+        </div>
+        <h1 className="mt-1 font-serif text-3xl sm:text-4xl">Looks</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Everything you've saved or logged as worn.
+          Saved outfits and the ones you've actually worn — styled from your enhanced wardrobe images.
         </p>
       </div>
 
-      <section className="mt-8">
-        <SectionTitle icon={<Bookmark className="h-4 w-4" />}>Saved</SectionTitle>
+      <section className="mt-10">
+        <SectionTitle icon={<Bookmark className="h-4 w-4" />}>Saved boards</SectionTitle>
         {saved.length === 0 ? (
-          <EmptyBlock message="No saved outfits yet. Save one from the Today screen and it'll live here." />
+          <EmptyBlock
+            title="No looks saved yet"
+            body="Head to Today, generate an outfit you like, then tap Save to keep it here as an editorial board."
+          />
         ) : (
-          <div className="space-y-4">
+          <div className="space-y-6">
             {saved.map((e) => (
               <div key={e.outfit.id} className="space-y-2">
                 <OutfitCard outfit={e.outfit} itemsById={itemsById} />
@@ -73,20 +81,25 @@ function HistoryPage() {
         )}
       </section>
 
-      <section className="mt-12">
+      <section className="mt-14">
         <SectionTitle icon={<Clock className="h-4 w-4" />}>Recently worn</SectionTitle>
         {worn.length === 0 ? (
-          <EmptyBlock message="Nothing logged as worn yet. Mark an outfit as worn to keep a history." />
+          <EmptyBlock
+            title="Nothing logged yet"
+            body="Mark an outfit as worn on Today to build a rotation and unlock insights."
+          />
         ) : (
-          <div className="space-y-4">
+          <div className="space-y-6">
             {worn.slice(0, 20).map((e, idx) => (
               <div key={`${e.outfit.id}-${idx}`} className="space-y-1">
                 <div className="text-xs uppercase tracking-[0.14em] text-muted-foreground">
-                  {e.wornAt ? new Date(e.wornAt).toLocaleDateString(undefined, {
-                    weekday: "short",
-                    month: "short",
-                    day: "numeric",
-                  }) : "Worn"}
+                  {e.wornAt
+                    ? new Date(e.wornAt).toLocaleDateString(undefined, {
+                        weekday: "short",
+                        month: "short",
+                        day: "numeric",
+                      })
+                    : "Worn"}
                 </div>
                 <OutfitCard outfit={e.outfit} itemsById={itemsById} />
               </div>
@@ -109,10 +122,17 @@ function SectionTitle({ icon, children }: { icon: React.ReactNode; children: Rea
   );
 }
 
-function EmptyBlock({ message }: { message: string }) {
+function EmptyBlock({ title, body }: { title: string; body: string }) {
   return (
-    <div className="card-elevated p-8 text-center text-sm text-muted-foreground">
-      {message}
+    <div className="card-elevated flex flex-col items-center gap-3 p-10 text-center">
+      <div className="grid h-12 w-12 place-items-center rounded-2xl bg-accent text-accent-foreground">
+        <LayoutGrid className="h-5 w-5" />
+      </div>
+      <div className="font-serif text-lg">{title}</div>
+      <p className="max-w-sm text-sm text-muted-foreground">{body}</p>
+      <Button asChild variant="outline" size="sm" className="mt-1">
+        <Link to="/">Go to Today</Link>
+      </Button>
     </div>
   );
 }
