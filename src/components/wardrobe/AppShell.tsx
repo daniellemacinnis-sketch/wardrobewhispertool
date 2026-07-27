@@ -1,0 +1,78 @@
+import { Link, useRouterState } from "@tanstack/react-router";
+import type { ReactNode } from "react";
+import { Home, Shirt, Bookmark, Settings, Sparkles } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+const NAV = [
+  { to: "/", label: "Today", icon: Home },
+  { to: "/wardrobe", label: "Wardrobe", icon: Shirt },
+  { to: "/history", label: "History", icon: Bookmark },
+  { to: "/settings", label: "Settings", icon: Settings },
+] as const;
+
+export function AppShell({ children }: { children: ReactNode }) {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <header className="sticky top-0 z-30 border-b border-border/60 bg-background/85 backdrop-blur-md">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
+          <Link to="/" className="flex items-center gap-2">
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-primary text-primary-foreground shadow-soft">
+              <Sparkles className="h-4 w-4" />
+            </span>
+            <div className="leading-tight">
+              <div className="font-serif text-lg font-semibold">Wardrobe Whisper</div>
+              <div className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+                For Dan
+              </div>
+            </div>
+          </Link>
+          <nav className="hidden items-center gap-1 sm:flex">
+            {NAV.map((n) => {
+              const active = n.to === "/" ? pathname === "/" : pathname.startsWith(n.to);
+              return (
+                <Link
+                  key={n.to}
+                  to={n.to}
+                  className={cn(
+                    "rounded-full px-4 py-1.5 text-sm transition-colors",
+                    active
+                      ? "bg-primary text-primary-foreground"
+                      : "text-muted-foreground hover:text-foreground",
+                  )}
+                >
+                  {n.label}
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-5xl px-4 pb-32 pt-6 sm:px-6 sm:pt-10">{children}</main>
+
+      {/* mobile bottom nav */}
+      <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-border/60 bg-background/95 backdrop-blur-md sm:hidden">
+        <div className="mx-auto grid max-w-5xl grid-cols-4">
+          {NAV.map((n) => {
+            const active = n.to === "/" ? pathname === "/" : pathname.startsWith(n.to);
+            const Icon = n.icon;
+            return (
+              <Link
+                key={n.to}
+                to={n.to}
+                className={cn(
+                  "flex flex-col items-center gap-1 py-2.5 text-[11px] font-medium transition-colors",
+                  active ? "text-foreground" : "text-muted-foreground",
+                )}
+              >
+                <Icon className={cn("h-5 w-5", active && "text-primary")} strokeWidth={active ? 2.2 : 1.6} />
+                {n.label}
+              </Link>
+            );
+          })}
+        </div>
+      </nav>
+    </div>
+  );
+}
