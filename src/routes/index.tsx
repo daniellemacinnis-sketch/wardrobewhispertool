@@ -5,9 +5,12 @@ import { Sparkles, RefreshCcw, Bookmark, CheckCircle2 } from "lucide-react";
 
 import { AppShell } from "@/components/wardrobe/AppShell";
 import { OutfitCard } from "@/components/wardrobe/OutfitCard";
+import { WeekPlanner } from "@/components/wardrobe/WeekPlanner";
 import { Button } from "@/components/ui/button";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Toaster } from "@/components/ui/sonner";
 import { cn } from "@/lib/utils";
+
 import { generateOutfit } from "@/lib/wardrobe/generator";
 import {
   getRecentWornSignatures,
@@ -90,59 +93,76 @@ function Dashboard() {
         </p>
       </section>
 
-      <section className="mt-8 space-y-6 card-elevated p-5 sm:p-7">
-        <ChipRow label="Occasion" options={OCCASIONS} value={occasion} onChange={setOccasion} />
-        <ChipRow label="Weather" options={WEATHERS} value={weather} onChange={setWeather} />
-        <ChipRow label="Mood" options={MOODS} value={mood} onChange={setMood} />
+      <Tabs defaultValue="today" className="mt-8">
+        <TabsList>
+          <TabsTrigger value="today">Today</TabsTrigger>
+          <TabsTrigger value="week">Week</TabsTrigger>
+        </TabsList>
 
-        <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
-          <label className="flex items-center gap-2 text-xs text-muted-foreground">
-            <input
-              type="checkbox"
-              className="h-4 w-4 rounded border-border accent-foreground"
-              checked={ignoreRecent}
-              onChange={(e) => setIgnoreRecent(e.target.checked)}
-            />
-            Allow repeats from the last 7 days
-          </label>
-          <Button size="lg" onClick={suggest} disabled={!ready} className="sm:w-auto">
-            <Sparkles className="mr-2 h-4 w-4" />
-            Suggest an outfit
-          </Button>
-        </div>
-      </section>
+        <TabsContent value="today" className="mt-6 space-y-8">
+          <section className="space-y-6 card-elevated p-5 sm:p-7">
+            <ChipRow label="Occasion" options={OCCASIONS} value={occasion} onChange={setOccasion} />
+            <ChipRow label="Weather" options={WEATHERS} value={weather} onChange={setWeather} />
+            <ChipRow label="Mood" options={MOODS} value={mood} onChange={setMood} />
 
-      <section className="mt-8">
-        {outfit ? (
-          <div className="space-y-4">
-            <OutfitCard outfit={outfit} itemsById={itemsById} />
-            <div className="flex flex-wrap gap-2">
-              <Button variant="secondary" onClick={suggest}>
-                <RefreshCcw className="mr-2 h-4 w-4" /> Try another
-              </Button>
-              <Button
-                variant="outline"
-                onClick={() => {
-                  save({ outfit });
-                  toast("Saved to your outfits.");
-                }}
-              >
-                <Bookmark className="mr-2 h-4 w-4" /> Save outfit
-              </Button>
-              <Button
-                onClick={() => {
-                  markWorn({ outfit });
-                  toast("Nice — logged as worn today.");
-                }}
-              >
-                <CheckCircle2 className="mr-2 h-4 w-4" /> Mark as worn
+            <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
+              <label className="flex items-center gap-2 text-xs text-muted-foreground">
+                <input
+                  type="checkbox"
+                  className="h-4 w-4 rounded border-border accent-foreground"
+                  checked={ignoreRecent}
+                  onChange={(e) => setIgnoreRecent(e.target.checked)}
+                />
+                Allow repeats from the last 7 days
+              </label>
+              <Button size="lg" onClick={suggest} disabled={!ready} className="sm:w-auto">
+                <Sparkles className="mr-2 h-4 w-4" />
+                Suggest an outfit
               </Button>
             </div>
+          </section>
+
+          <section>
+            {outfit ? (
+              <div className="space-y-4">
+                <OutfitCard outfit={outfit} itemsById={itemsById} />
+                <div className="flex flex-wrap gap-2">
+                  <Button variant="secondary" onClick={suggest}>
+                    <RefreshCcw className="mr-2 h-4 w-4" /> Try another
+                  </Button>
+                  <Button
+                    variant="outline"
+                    onClick={() => {
+                      save({ outfit });
+                      toast("Saved to your outfits.");
+                    }}
+                  >
+                    <Bookmark className="mr-2 h-4 w-4" /> Save outfit
+                  </Button>
+                  <Button
+                    onClick={() => {
+                      markWorn({ outfit });
+                      toast("Nice — logged as worn today.");
+                    }}
+                  >
+                    <CheckCircle2 className="mr-2 h-4 w-4" /> Mark as worn
+                  </Button>
+                </div>
+              </div>
+            ) : (
+              <EmptyDashboard />
+            )}
+          </section>
+        </TabsContent>
+
+        <TabsContent value="week" className="mt-6">
+          <div className="mb-4 text-sm text-muted-foreground">
+            Plan outfits for the week. Tap an empty day to generate a look, drag any planned look onto another day to swap.
           </div>
-        ) : (
-          <EmptyDashboard />
-        )}
-      </section>
+          <WeekPlanner occasion={occasion} weather={weather} mood={mood} />
+        </TabsContent>
+      </Tabs>
+
     </AppShell>
   );
 }
