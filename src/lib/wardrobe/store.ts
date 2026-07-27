@@ -154,6 +154,44 @@ export function usePreferences() {
   return { prefs, ready, update };
 }
 
+export type WeekPlans = Record<string, OutfitHistoryEntry["outfit"]>;
+
+export function useWeekPlan() {
+  useSubscription();
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+  const plans = ready ? read<WeekPlans>(KEYS.plans, {}) : {};
+
+  const setPlan = useCallback((iso: string, outfit: OutfitHistoryEntry["outfit"]) => {
+    const cur = read<WeekPlans>(KEYS.plans, {});
+    write(KEYS.plans, { ...cur, [iso]: outfit });
+    emit();
+  }, []);
+
+  const clearPlan = useCallback((iso: string) => {
+    const cur = read<WeekPlans>(KEYS.plans, {});
+    const { [iso]: _drop, ...rest } = cur;
+    void _drop;
+    write(KEYS.plans, rest);
+    emit();
+  }, []);
+
+  const swapPlans = useCallback((a: string, b: string) => {
+    if (a === b) return;
+    const cur = read<WeekPlans>(KEYS.plans, {});
+    const next: WeekPlans = { ...cur };
+    const va = cur[a];
+    const vb = cur[b];
+    if (vb) next[a] = vb; else delete next[a];
+    if (va) next[b] = va; else delete next[b];
+    write(KEYS.plans, next);
+    emit();
+  }, []);
+
+  return { plans, ready, setPlan, clearPlan, swapPlans };
+}
+
+
 export function getRecentWornSignatures(days = 7): Set<string> {
   if (typeof window === "undefined") return new Set();
   const worn = read<OutfitHistoryEntry[]>(KEYS.worn, []);
