@@ -196,7 +196,7 @@ function CompactOutfit({
   itemsById: Record<string, WardrobeItem>;
 }) {
   const pieces = outfit.itemIds.map((id) => itemsById[id]).filter(Boolean);
-  const hero = pieces.find((i) => i.category === "dress" || i.category === "top" || i.category === "layer") ?? pieces[0];
+  const hero = pieces.find((i) => i.category === "dress" || i.category === "tunic" || i.category === "top" || i.category === "layer") ?? pieces[0];
   const rest = pieces.filter((i) => i !== hero).slice(0, 3);
 
   return (
