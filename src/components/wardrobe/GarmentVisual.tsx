@@ -104,11 +104,13 @@ function shapeFor(item: WardrobeItem): Shape {
         </g>
       );
     case "dress":
+    case "tunic":
       return (_p, fill) => (
         <g stroke={stroke} strokeWidth={sw} fill={fill}>
           <path d="M28 28 L40 22 Q50 30 60 22 L72 28 L68 45 L74 115 L26 115 L32 45 Z" />
         </g>
       );
+
     case "layer":
       return (_p, fill) => (
         <g stroke={stroke} strokeWidth={sw} fill={fill}>
