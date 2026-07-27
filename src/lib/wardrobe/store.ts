@@ -11,8 +11,10 @@ const KEYS = {
   saved: "ww:saved:v1",
   worn: "ww:worn:v1",
   prefs: "ww:prefs:v1",
+  plans: "ww:plans:v1",
   seeded: "ww:seeded:v3",
 } as const;
+
 
 function read<T>(key: string, fallback: T): T {
   if (typeof window === "undefined") return fallback;
