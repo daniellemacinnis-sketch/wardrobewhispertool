@@ -17,6 +17,16 @@ import img15 from "@/assets/wardrobe/image-15.png.asset.json";
 import img16 from "@/assets/wardrobe/image-16.png.asset.json";
 import img17 from "@/assets/wardrobe/image-17.png.asset.json";
 import img19 from "@/assets/wardrobe/image-19.png.asset.json";
+import imgStripePant from "@/assets/wardrobe/IMG_0598.png.asset.json";
+import imgJeans from "@/assets/wardrobe/IMG_0597.png.asset.json";
+import imgFringeScarf from "@/assets/wardrobe/IMG_0987.png.asset.json";
+import imgDotEarring from "@/assets/wardrobe/IMG_0982.png.asset.json";
+import imgFiligreeEarring from "@/assets/wardrobe/IMG_0985.png.asset.json";
+import imgSafetyPin from "@/assets/wardrobe/IMG_0978.png.asset.json";
+import imgTaupeSnood from "@/assets/wardrobe/IMG_0963.png.asset.json";
+import imgOliveSneakers from "@/assets/wardrobe/IMG_0957.png.asset.json";
+import imgCamelKnit from "@/assets/wardrobe/IMG_0931.png.asset.json";
+import imgOliveCord from "@/assets/wardrobe/IMG_0921.png.asset.json";
 
 const id = (s: string) => `seed-${s}`;
 
