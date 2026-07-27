@@ -1,0 +1,162 @@
+import { useCallback, useEffect, useState } from "react";
+import type {
+  OutfitHistoryEntry,
+  Preferences,
+  WardrobeItem,
+} from "./types";
+import { SEED_ITEMS } from "./seed";
+
+const KEYS = {
+  items: "ww:items:v1",
+  saved: "ww:saved:v1",
+  worn: "ww:worn:v1",
+  prefs: "ww:prefs:v1",
+  seeded: "ww:seeded:v1",
+} as const;
+
+function read<T>(key: string, fallback: T): T {
+  if (typeof window === "undefined") return fallback;
+  try {
+    const raw = window.localStorage.getItem(key);
+    if (!raw) return fallback;
+    return JSON.parse(raw) as T;
+  } catch {
+    return fallback;
+  }
+}
+
+function write<T>(key: string, value: T) {
+  if (typeof window === "undefined") return;
+  window.localStorage.setItem(key, JSON.stringify(value));
+}
+
+const DEFAULT_PREFS: Preferences = {
+  preferredColors: ["charcoal", "olive", "dusty rose"],
+  dislikedCombos: "",
+  comfortPriority: "medium",
+  defaultWeather: "Mild",
+};
+
+/** Cross-tab / cross-hook sync */
+const listeners = new Set<() => void>();
+function emit() {
+  listeners.forEach((l) => l());
+}
+function useSubscription() {
+  const [, tick] = useState(0);
+  useEffect(() => {
+    const l = () => tick((n) => n + 1);
+    listeners.add(l);
+    const storageL = () => l();
+    window.addEventListener("storage", storageL);
+    return () => {
+      listeners.delete(l);
+      window.removeEventListener("storage", storageL);
+    };
+  }, []);
+}
+
+function ensureSeed() {
+  if (typeof window === "undefined") return;
+  if (!window.localStorage.getItem(KEYS.seeded)) {
+    write(KEYS.items, SEED_ITEMS);
+    write(KEYS.seeded, "1");
+  }
+}
+
+export function useWardrobe() {
+  useSubscription();
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    ensureSeed();
+    setReady(true);
+  }, []);
+
+  const items = ready ? read<WardrobeItem[]>(KEYS.items, SEED_ITEMS) : [];
+
+  const addItem = useCallback((item: WardrobeItem) => {
+    const list = read<WardrobeItem[]>(KEYS.items, []);
+    write(KEYS.items, [item, ...list]);
+    emit();
+  }, []);
+
+  const updateItem = useCallback((id: string, patch: Partial<WardrobeItem>) => {
+    const list = read<WardrobeItem[]>(KEYS.items, []);
+    write(
+      KEYS.items,
+      list.map((it) => (it.id === id ? { ...it, ...patch } : it)),
+    );
+    emit();
+  }, []);
+
+  const removeItem = useCallback((id: string) => {
+    const list = read<WardrobeItem[]>(KEYS.items, []);
+    write(
+      KEYS.items,
+      list.filter((it) => it.id !== id),
+    );
+    emit();
+  }, []);
+
+  const resetToSeed = useCallback(() => {
+    write(KEYS.items, SEED_ITEMS);
+    emit();
+  }, []);
+
+  return { items, ready, addItem, updateItem, removeItem, resetToSeed };
+}
+
+export function useHistory() {
+  useSubscription();
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+  const saved = ready ? read<OutfitHistoryEntry[]>(KEYS.saved, []) : [];
+  const worn = ready ? read<OutfitHistoryEntry[]>(KEYS.worn, []) : [];
+
+  const save = useCallback((entry: OutfitHistoryEntry) => {
+    const list = read<OutfitHistoryEntry[]>(KEYS.saved, []);
+    if (list.some((e) => e.outfit.id === entry.outfit.id)) return;
+    write(KEYS.saved, [{ ...entry, savedAt: Date.now() }, ...list]);
+    emit();
+  }, []);
+
+  const unsave = useCallback((id: string) => {
+    const list = read<OutfitHistoryEntry[]>(KEYS.saved, []);
+    write(KEYS.saved, list.filter((e) => e.outfit.id !== id));
+    emit();
+  }, []);
+
+  const markWorn = useCallback((entry: OutfitHistoryEntry) => {
+    const list = read<OutfitHistoryEntry[]>(KEYS.worn, []);
+    write(KEYS.worn, [{ ...entry, wornAt: Date.now() }, ...list].slice(0, 100));
+    emit();
+  }, []);
+
+  return { saved, worn, ready, save, unsave, markWorn };
+}
+
+export function usePreferences() {
+  useSubscription();
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+  const prefs = ready ? read<Preferences>(KEYS.prefs, DEFAULT_PREFS) : DEFAULT_PREFS;
+
+  const update = useCallback((patch: Partial<Preferences>) => {
+    const cur = read<Preferences>(KEYS.prefs, DEFAULT_PREFS);
+    write(KEYS.prefs, { ...cur, ...patch });
+    emit();
+  }, []);
+
+  return { prefs, ready, update };
+}
+
+export function getRecentWornSignatures(days = 7): Set<string> {
+  if (typeof window === "undefined") return new Set();
+  const worn = read<OutfitHistoryEntry[]>(KEYS.worn, []);
+  const cutoff = Date.now() - days * 24 * 60 * 60 * 1000;
+  return new Set(
+    worn
+      .filter((e) => (e.wornAt ?? 0) > cutoff)
+      .map((e) => [...e.outfit.itemIds].sort().join("|")),
+  );
+}
