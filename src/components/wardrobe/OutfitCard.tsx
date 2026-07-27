@@ -24,7 +24,7 @@ export function OutfitCard({
   itemsById: Record<string, WardrobeItem>;
 }) {
   const items = outfit.itemIds.map((id) => itemsById[id]).filter(Boolean);
-  const hero = items.find((i) => i.category === "dress" || i.category === "top" || i.category === "layer") ?? items[0];
+  const hero = items.find((i) => i.category === "dress" || i.category === "tunic" || i.category === "top" || i.category === "layer") ?? items[0];
   const rest = items.filter((i) => i !== hero);
 
   return (
