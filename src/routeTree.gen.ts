@@ -12,8 +12,11 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as WardrobeRouteImport } from './routes/wardrobe'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as LooksRouteImport } from './routes/looks'
+import { Route as InsightsRouteImport } from './routes/insights'
 import { Route as HistoryRouteImport } from './routes/history'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiEnhanceRouteImport } from './routes/api/enhance'
 
 const WardrobeRoute = WardrobeRouteImport.update({
   id: '/wardrobe',
@@ -30,6 +33,16 @@ const SettingsRoute = SettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LooksRoute = LooksRouteImport.update({
+  id: '/looks',
+  path: '/looks',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InsightsRoute = InsightsRouteImport.update({
+  id: '/insights',
+  path: '/insights',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HistoryRoute = HistoryRouteImport.update({
   id: '/history',
   path: '/history',
@@ -40,43 +53,85 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiEnhanceRoute = ApiEnhanceRouteImport.update({
+  id: '/api/enhance',
+  path: '/api/enhance',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/history': typeof HistoryRoute
+  '/insights': typeof InsightsRoute
+  '/looks': typeof LooksRoute
   '/settings': typeof SettingsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/wardrobe': typeof WardrobeRoute
+  '/api/enhance': typeof ApiEnhanceRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/history': typeof HistoryRoute
+  '/insights': typeof InsightsRoute
+  '/looks': typeof LooksRoute
   '/settings': typeof SettingsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/wardrobe': typeof WardrobeRoute
+  '/api/enhance': typeof ApiEnhanceRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/history': typeof HistoryRoute
+  '/insights': typeof InsightsRoute
+  '/looks': typeof LooksRoute
   '/settings': typeof SettingsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/wardrobe': typeof WardrobeRoute
+  '/api/enhance': typeof ApiEnhanceRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/history' | '/settings' | '/sitemap.xml' | '/wardrobe'
+  fullPaths:
+    | '/'
+    | '/history'
+    | '/insights'
+    | '/looks'
+    | '/settings'
+    | '/sitemap.xml'
+    | '/wardrobe'
+    | '/api/enhance'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/history' | '/settings' | '/sitemap.xml' | '/wardrobe'
-  id: '__root__' | '/' | '/history' | '/settings' | '/sitemap.xml' | '/wardrobe'
+  to:
+    | '/'
+    | '/history'
+    | '/insights'
+    | '/looks'
+    | '/settings'
+    | '/sitemap.xml'
+    | '/wardrobe'
+    | '/api/enhance'
+  id:
+    | '__root__'
+    | '/'
+    | '/history'
+    | '/insights'
+    | '/looks'
+    | '/settings'
+    | '/sitemap.xml'
+    | '/wardrobe'
+    | '/api/enhance'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   HistoryRoute: typeof HistoryRoute
+  InsightsRoute: typeof InsightsRoute
+  LooksRoute: typeof LooksRoute
   SettingsRoute: typeof SettingsRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   WardrobeRoute: typeof WardrobeRoute
+  ApiEnhanceRoute: typeof ApiEnhanceRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -102,6 +157,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/looks': {
+      id: '/looks'
+      path: '/looks'
+      fullPath: '/looks'
+      preLoaderRoute: typeof LooksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/insights': {
+      id: '/insights'
+      path: '/insights'
+      fullPath: '/insights'
+      preLoaderRoute: typeof InsightsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/history': {
       id: '/history'
       path: '/history'
@@ -116,15 +185,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/enhance': {
+      id: '/api/enhance'
+      path: '/api/enhance'
+      fullPath: '/api/enhance'
+      preLoaderRoute: typeof ApiEnhanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   HistoryRoute: HistoryRoute,
+  InsightsRoute: InsightsRoute,
+  LooksRoute: LooksRoute,
   SettingsRoute: SettingsRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   WardrobeRoute: WardrobeRoute,
+  ApiEnhanceRoute: ApiEnhanceRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
