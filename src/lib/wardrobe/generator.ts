@@ -148,7 +148,7 @@ export function generateOutfit(args: GenerateArgs): Outfit | null {
       if (d) base = [d];
     }
     if (!base.length) {
-      const top = best(tops, occasion, weather, mood, prefs, rng);
+      const top = best(topsAndTunics, occasion, weather, mood, prefs, rng);
       const bottom = best(bottoms, occasion, weather, mood, prefs, rng);
       if (!top || !bottom) continue;
       base = [top, bottom];
