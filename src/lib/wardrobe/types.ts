@@ -26,7 +26,8 @@ export interface WardrobeItem {
   warmth: Warmth;
   formality: Formality;
   notes?: string;
-  imageUrl?: string;  // optional user upload (data url)
+  imageUrl?: string;         // enhanced flat-lay (data url or CDN URL)
+  originalImageUrl?: string; // the raw upload, kept for the before/after view
   createdAt: number;
 }
 
