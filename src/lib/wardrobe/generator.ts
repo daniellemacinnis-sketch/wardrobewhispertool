@@ -228,7 +228,7 @@ export function generateOutfit(args: GenerateArgs): Outfit | null {
       layer = layers.find((l) => !l.name.toLowerCase().includes("denim"));
     }
 
-    const finalItems = [...base, layer, accessory, footwear].filter(Boolean) as WardrobeItem[];
+    const finalItems = [...base, layer, footwear, ...accessoryPicks].filter(Boolean) as WardrobeItem[];
     const sig = [...finalItems.map((i) => i.id)].sort().join("|");
     if (avoidSignatures?.has(sig)) continue;
 
