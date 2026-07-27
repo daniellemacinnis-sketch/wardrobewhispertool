@@ -57,7 +57,7 @@ export const Route = createFileRoute("/wardrobe")({
   component: WardrobePage,
 });
 
-const CATEGORIES: Category[] = ["top", "bottom", "dress", "layer", "accessory", "footwear"];
+const CATEGORIES: Category[] = ["top", "tunic", "bottom", "dress", "layer", "accessory", "footwear"];
 const SEASONS: Season[] = ["all", "warm", "mild", "cold"];
 const FORMALITIES: Formality[] = ["casual", "smart-casual", "polished"];
 

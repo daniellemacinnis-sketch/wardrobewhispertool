@@ -27,7 +27,7 @@ export const Route = createFileRoute("/insights")({
   component: InsightsPage,
 });
 
-const CATEGORY_ORDER: Category[] = ["top", "bottom", "dress", "layer", "accessory", "footwear"];
+const CATEGORY_ORDER: Category[] = ["top", "tunic", "bottom", "dress", "layer", "accessory", "footwear"];
 
 function InsightsPage() {
   const { items } = useWardrobe();

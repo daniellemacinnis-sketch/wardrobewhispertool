@@ -1,10 +1,12 @@
 export type Category =
   | "top"
+  | "tunic"
   | "bottom"
   | "dress"
   | "layer"
   | "accessory"
   | "footwear";
+
 
 export type Season = "all" | "warm" | "mild" | "cold";
 export type Formality = "casual" | "smart-casual" | "polished";

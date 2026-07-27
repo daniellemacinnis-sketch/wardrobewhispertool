@@ -119,12 +119,16 @@ export function generateOutfit(args: GenerateArgs): Outfit | null {
   const { items, occasion, weather, mood, prefs, avoidSignatures } = args;
   const rng = mulberry32(args.seed ?? Math.floor(Math.random() * 1e9));
 
+  const tunics = items.filter((i) => i.category === "tunic");
   const tops = items.filter((i) => i.category === "top");
   const bottoms = items.filter((i) => i.category === "bottom");
-  const dresses = items.filter((i) => i.category === "dress");
+  // Tunics can also stand in for a dress
+  const dresses = [...items.filter((i) => i.category === "dress"), ...tunics];
   const layers = items.filter((i) => i.category === "layer");
   const accessories = items.filter((i) => i.category === "accessory");
   const footwears = items.filter((i) => i.category === "footwear");
+  // Tunics also work as tops over bottoms
+  const topsAndTunics = [...tops, ...tunics];
 
   const wantsThirdPiece =
     mood === "Polished" ||
@@ -144,7 +148,7 @@ export function generateOutfit(args: GenerateArgs): Outfit | null {
       if (d) base = [d];
     }
     if (!base.length) {
-      const top = best(tops, occasion, weather, mood, prefs, rng);
+      const top = best(topsAndTunics, occasion, weather, mood, prefs, rng);
       const bottom = best(bottoms, occasion, weather, mood, prefs, rng);
       if (!top || !bottom) continue;
       base = [top, bottom];
