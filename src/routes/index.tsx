@@ -30,10 +30,10 @@ export const Route = createFileRoute("/")({
         content:
           "A calm, grown-up styling app for Dan. Catalogue your wardrobe and get outfit suggestions tuned to occasion, weather and mood.",
       },
-      { property: "og:title", content: "Wardrobe Whisper" },
+      { property: "og:title", content: "Wardrobe Whisper — What should I wear today?" },
       {
         property: "og:description",
-        content: "Outfit suggestions from your own wardrobe, tuned to the day ahead.",
+        content: "A calm, grown-up styling app for Dan. Catalogue your wardrobe and get outfit suggestions tuned to occasion, weather and mood.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

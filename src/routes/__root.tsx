@@ -77,21 +77,25 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Wardrobe Whisper" },
+      { title: "Wardrobe Whisper — What should I wear today?" },
       {
         name: "description",
         content:
-          "A calm styling app that catalogues your wardrobe and suggests outfits by occasion, weather and mood.",
+          "A calm, grown-up styling app for Dan. Catalogue your wardrobe and get outfit suggestions tuned to occasion, weather and mood.",
       },
       { name: "author", content: "Wardrobe Whisper" },
-      { property: "og:title", content: "Wardrobe Whisper" },
+      { property: "og:title", content: "Wardrobe Whisper — What should I wear today?" },
       {
         property: "og:description",
         content:
-          "A calm styling app that catalogues your wardrobe and suggests outfits by occasion, weather and mood.",
+          "A calm, grown-up styling app for Dan. Catalogue your wardrobe and get outfit suggestions tuned to occasion, weather and mood.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Wardrobe Whisper — What should I wear today?" },
+      { name: "twitter:description", content: "A calm, grown-up styling app for Dan. Catalogue your wardrobe and get outfit suggestions tuned to occasion, weather and mood." },
+      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/1057fa84-3bee-4e16-90f1-1d23bd205d65" },
+      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/1057fa84-3bee-4e16-90f1-1d23bd205d65" },
     ],
     links: [
       {
