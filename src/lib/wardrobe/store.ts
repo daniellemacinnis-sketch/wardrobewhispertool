@@ -11,7 +11,7 @@ const KEYS = {
   saved: "ww:saved:v1",
   worn: "ww:worn:v1",
   prefs: "ww:prefs:v1",
-  seeded: "ww:seeded:v2",
+  seeded: "ww:seeded:v3",
 } as const;
 
 function read<T>(key: string, fallback: T): T {
