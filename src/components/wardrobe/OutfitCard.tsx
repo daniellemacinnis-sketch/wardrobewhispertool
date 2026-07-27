@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 
 const CATEGORY_LABEL: Record<string, string> = {
   top: "Top",
+  tunic: "Tunic",
   bottom: "Bottom",
   dress: "Dress",
   layer: "Third piece",
