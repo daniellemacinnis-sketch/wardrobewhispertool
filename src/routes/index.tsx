@@ -1,24 +1,204 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useMemo, useState } from "react";
+import { toast } from "sonner";
+import { Sparkles, RefreshCcw, Bookmark, CheckCircle2 } from "lucide-react";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { AppShell } from "@/components/wardrobe/AppShell";
+import { OutfitCard } from "@/components/wardrobe/OutfitCard";
+import { Button } from "@/components/ui/button";
+import { Toaster } from "@/components/ui/sonner";
+import { cn } from "@/lib/utils";
+import { generateOutfit } from "@/lib/wardrobe/generator";
+import {
+  getRecentWornSignatures,
+  useHistory,
+  usePreferences,
+  useWardrobe,
+} from "@/lib/wardrobe/store";
+import type { Mood, Occasion, Outfit, Weather } from "@/lib/wardrobe/types";
+
+const OCCASIONS: Occasion[] = ["Work", "Client meeting", "Casual", "Dinner", "Travel"];
+const WEATHERS: Weather[] = ["Cold", "Mild", "Warm", "Rainy"];
+const MOODS: Mood[] = ["Polished", "Relaxed", "Creative", "Minimal"];
+
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "Wardrobe Whisper — What should I wear today?" },
+      {
+        name: "description",
+        content:
+          "A calm, grown-up styling app for Dan. Catalogue your wardrobe and get outfit suggestions tuned to occasion, weather and mood.",
+      },
+      { property: "og:title", content: "Wardrobe Whisper" },
+      {
+        property: "og:description",
+        content: "Outfit suggestions from your own wardrobe, tuned to the day ahead.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Dashboard,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function Dashboard() {
+  const { items, ready } = useWardrobe();
+  const { prefs } = usePreferences();
+  const { save, markWorn } = useHistory();
+
+  const [occasion, setOccasion] = useState<Occasion>("Work");
+  const [weather, setWeather] = useState<Weather>(prefs.defaultWeather);
+  const [mood, setMood] = useState<Mood>("Polished");
+  const [outfit, setOutfit] = useState<Outfit | null>(null);
+  const [ignoreRecent, setIgnoreRecent] = useState(false);
+
+  const itemsById = useMemo(
+    () => Object.fromEntries(items.map((i) => [i.id, i])),
+    [items],
+  );
+
+  const suggest = () => {
+    const avoid = ignoreRecent ? new Set<string>() : getRecentWornSignatures(7);
+    const next = generateOutfit({
+      items,
+      occasion,
+      weather,
+      mood,
+      prefs,
+      avoidSignatures: avoid,
+    });
+    if (!next) {
+      toast("Not enough items to build that outfit yet — add a few more pieces.");
+      return;
+    }
+    setOutfit(next);
+  };
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <AppShell>
+      <Toaster />
+      <section className="space-y-2">
+        <div className="text-xs uppercase tracking-[0.18em] text-muted-foreground">
+          Good morning, Dan
+        </div>
+        <h1 className="font-serif text-3xl leading-tight sm:text-5xl">
+          What should I wear today?
+        </h1>
+        <p className="max-w-xl text-sm text-muted-foreground sm:text-base">
+          Pick the register for the day and I'll compose something from your wardrobe.
+        </p>
+      </section>
+
+      <section className="mt-8 space-y-6 card-elevated p-5 sm:p-7">
+        <ChipRow label="Occasion" options={OCCASIONS} value={occasion} onChange={setOccasion} />
+        <ChipRow label="Weather" options={WEATHERS} value={weather} onChange={setWeather} />
+        <ChipRow label="Mood" options={MOODS} value={mood} onChange={setMood} />
+
+        <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
+          <label className="flex items-center gap-2 text-xs text-muted-foreground">
+            <input
+              type="checkbox"
+              className="h-4 w-4 rounded border-border accent-foreground"
+              checked={ignoreRecent}
+              onChange={(e) => setIgnoreRecent(e.target.checked)}
+            />
+            Allow repeats from the last 7 days
+          </label>
+          <Button size="lg" onClick={suggest} disabled={!ready} className="sm:w-auto">
+            <Sparkles className="mr-2 h-4 w-4" />
+            Suggest an outfit
+          </Button>
+        </div>
+      </section>
+
+      <section className="mt-8">
+        {outfit ? (
+          <div className="space-y-4">
+            <OutfitCard outfit={outfit} itemsById={itemsById} />
+            <div className="flex flex-wrap gap-2">
+              <Button variant="secondary" onClick={suggest}>
+                <RefreshCcw className="mr-2 h-4 w-4" /> Try another
+              </Button>
+              <Button
+                variant="outline"
+                onClick={() => {
+                  save({ outfit });
+                  toast("Saved to your outfits.");
+                }}
+              >
+                <Bookmark className="mr-2 h-4 w-4" /> Save outfit
+              </Button>
+              <Button
+                onClick={() => {
+                  markWorn({ outfit });
+                  toast("Nice — logged as worn today.");
+                }}
+              >
+                <CheckCircle2 className="mr-2 h-4 w-4" /> Mark as worn
+              </Button>
+            </div>
+          </div>
+        ) : (
+          <EmptyDashboard />
+        )}
+      </section>
+    </AppShell>
+  );
+}
+
+function EmptyDashboard() {
+  return (
+    <div className="card-elevated flex flex-col items-center gap-3 p-10 text-center">
+      <div className="grid h-14 w-14 place-items-center rounded-2xl bg-accent text-accent-foreground">
+        <Sparkles className="h-6 w-6" />
+      </div>
+      <div className="font-serif text-xl">No outfit yet</div>
+      <p className="max-w-sm text-sm text-muted-foreground">
+        Choose an occasion, weather and mood above, then press{" "}
+        <span className="font-medium text-foreground">Suggest an outfit</span> to see a
+        combination from your wardrobe.
+      </p>
+    </div>
+  );
+}
+
+function ChipRow<T extends string>({
+  label,
+  options,
+  value,
+  onChange,
+}: {
+  label: string;
+  options: readonly T[];
+  value: T;
+  onChange: (v: T) => void;
+}) {
+  return (
+    <div>
+      <div className="mb-2 text-xs uppercase tracking-[0.16em] text-muted-foreground">
+        {label}
+      </div>
+      <div className="flex flex-wrap gap-2">
+        {options.map((opt) => {
+          const active = opt === value;
+          return (
+            <button
+              key={opt}
+              type="button"
+              onClick={() => onChange(opt)}
+              className={cn(
+                "rounded-full border px-4 py-1.5 text-sm transition-all",
+                active
+                  ? "border-primary bg-primary text-primary-foreground shadow-soft"
+                  : "border-border bg-background text-foreground/80 hover:border-foreground/40 hover:text-foreground",
+              )}
+            >
+              {opt}
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }
