@@ -7,10 +7,14 @@ const CATEGORY_LABEL: Record<string, string> = {
   bottom: "Bottom",
   dress: "Dress",
   layer: "Third piece",
-  accessory: "Scarf / accessory",
+  accessory: "Accessory",
   footwear: "Footwear",
 };
 
+/**
+ * Editorial outfit board — hero garment on the left, remaining pieces stacked.
+ * Uses the enhanced flat-lay images when the wardrobe items have them.
+ */
 export function OutfitCard({
   outfit,
   itemsById,
@@ -19,29 +23,52 @@ export function OutfitCard({
   itemsById: Record<string, WardrobeItem>;
 }) {
   const items = outfit.itemIds.map((id) => itemsById[id]).filter(Boolean);
+  const hero = items.find((i) => i.category === "dress" || i.category === "top" || i.category === "layer") ?? items[0];
+  const rest = items.filter((i) => i !== hero);
+
   return (
-    <div className="card-elevated overflow-hidden">
-      <div className="grid grid-cols-2 gap-2 bg-muted/40 p-2 sm:grid-cols-3 md:grid-cols-5">
-        {items.map((it) => (
-          <div key={it.id} className="space-y-1.5">
-            <GarmentVisual item={it} />
-            <div className="px-1">
-              <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                {CATEGORY_LABEL[it.category] ?? it.category}
-              </div>
-              <div className="line-clamp-2 text-sm font-medium">{it.name}</div>
-            </div>
+    <article className="card-elevated overflow-hidden">
+      <div className="grid gap-0 md:grid-cols-[1.4fr_1fr]">
+        {/* Hero panel */}
+        <div className="relative border-b border-border/60 bg-[oklch(0.965_0.012_85)] p-4 sm:p-6 md:border-b-0 md:border-r">
+          <div className="mb-3 flex flex-wrap items-center gap-1.5">
+            {outfit.occasion && <Badge>{outfit.occasion}</Badge>}
+            {outfit.weather && <Badge variant="outline">{outfit.weather}</Badge>}
+            {outfit.mood && <Badge variant="outline">{outfit.mood}</Badge>}
           </div>
-        ))}
-      </div>
-      <div className="space-y-3 p-5">
-        <div className="flex flex-wrap gap-1.5">
-          {outfit.occasion && <Badge variant="secondary">{outfit.occasion}</Badge>}
-          {outfit.weather && <Badge variant="outline">{outfit.weather}</Badge>}
-          {outfit.mood && <Badge variant="outline">{outfit.mood}</Badge>}
+          <div className="mx-auto max-w-[360px]">
+            {hero && <GarmentVisual item={hero} frame="warm" />}
+          </div>
+          <div className="mt-3 text-center">
+            <div className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+              {hero && (CATEGORY_LABEL[hero.category] ?? hero.category)}
+            </div>
+            <div className="mt-0.5 font-serif text-lg leading-tight">{hero?.name}</div>
+          </div>
         </div>
-        <p className="text-[15px] leading-relaxed text-foreground/85">{outfit.rationale}</p>
+
+        {/* Companion grid */}
+        <div className="flex flex-col justify-between p-4 sm:p-6">
+          <div className="grid grid-cols-2 gap-3">
+            {rest.map((it) => (
+              <div key={it.id}>
+                <GarmentVisual item={it} frame="flat" />
+                <div className="mt-1.5 px-0.5">
+                  <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
+                    {CATEGORY_LABEL[it.category] ?? it.category}
+                  </div>
+                  <div className="line-clamp-2 text-sm font-medium leading-tight">
+                    {it.name}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+          <p className="mt-5 text-[15px] leading-relaxed text-foreground/85">
+            {outfit.rationale}
+          </p>
+        </div>
       </div>
-    </div>
+    </article>
   );
 }
