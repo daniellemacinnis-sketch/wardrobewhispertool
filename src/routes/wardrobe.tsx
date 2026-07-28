@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { Plus, Trash2, Pencil, RotateCcw, Upload, Sparkles, Loader2, RefreshCw } from "lucide-react";
+import { Plus, Trash2, Pencil, RotateCcw, Upload, Sparkles, Loader2, RefreshCw, Heart } from "lucide-react";
 import { toast } from "sonner";
 
 import { AppShell } from "@/components/wardrobe/AppShell";
@@ -62,23 +62,25 @@ const SEASONS: Season[] = ["all", "warm", "mild", "cold"];
 const FORMALITIES: Formality[] = ["casual", "smart-casual", "polished"];
 
 function WardrobePage() {
-  const { items, ready, addItem, updateItem, removeItem, resetToSeed } = useWardrobe();
+  const { items, ready, addItem, updateItem, removeItem, resetToSeed, toggleFavorite } = useWardrobe();
   const [category, setCategory] = useState<Category | "all">("all");
   const [season, setSeason] = useState<Season | "any">("any");
   const [formality, setFormality] = useState<Formality | "any">("any");
   const [color, setColor] = useState("");
+  const [favOnly, setFavOnly] = useState(false);
   const [editItem, setEditItem] = useState<WardrobeItem | null>(null);
   const [addOpen, setAddOpen] = useState(false);
 
   const filtered = useMemo(() => {
     return items.filter((it) => {
+      if (favOnly && !it.favorite) return false;
       if (category !== "all" && it.category !== category) return false;
       if (season !== "any" && it.season !== season) return false;
       if (formality !== "any" && it.formality !== formality) return false;
       if (color && !it.color.toLowerCase().includes(color.toLowerCase())) return false;
       return true;
     });
-  }, [items, category, season, formality, color]);
+  }, [items, favOnly, category, season, formality, color]);
 
   return (
     <AppShell>
