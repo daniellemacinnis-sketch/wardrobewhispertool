@@ -16,6 +16,7 @@ import { Route as LooksRouteImport } from './routes/looks'
 import { Route as InsightsRouteImport } from './routes/insights'
 import { Route as CapsulesRouteImport } from './routes/capsules'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ShareCapsuleRouteImport } from './routes/share.capsule'
 import { Route as ApiEnhanceRouteImport } from './routes/api/enhance'
 
 const WardrobeRoute = WardrobeRouteImport.update({
@@ -53,6 +54,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShareCapsuleRoute = ShareCapsuleRouteImport.update({
+  id: '/share/capsule',
+  path: '/share/capsule',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiEnhanceRoute = ApiEnhanceRouteImport.update({
   id: '/api/enhance',
   path: '/api/enhance',
@@ -68,6 +74,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/wardrobe': typeof WardrobeRoute
   '/api/enhance': typeof ApiEnhanceRoute
+  '/share/capsule': typeof ShareCapsuleRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -78,6 +85,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/wardrobe': typeof WardrobeRoute
   '/api/enhance': typeof ApiEnhanceRoute
+  '/share/capsule': typeof ShareCapsuleRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -89,6 +97,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/wardrobe': typeof WardrobeRoute
   '/api/enhance': typeof ApiEnhanceRoute
+  '/share/capsule': typeof ShareCapsuleRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -101,6 +110,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/wardrobe'
     | '/api/enhance'
+    | '/share/capsule'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -111,6 +121,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/wardrobe'
     | '/api/enhance'
+    | '/share/capsule'
   id:
     | '__root__'
     | '/'
@@ -121,6 +132,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/wardrobe'
     | '/api/enhance'
+    | '/share/capsule'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -132,6 +144,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   WardrobeRoute: typeof WardrobeRoute
   ApiEnhanceRoute: typeof ApiEnhanceRoute
+  ShareCapsuleRoute: typeof ShareCapsuleRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -185,6 +198,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/share/capsule': {
+      id: '/share/capsule'
+      path: '/share/capsule'
+      fullPath: '/share/capsule'
+      preLoaderRoute: typeof ShareCapsuleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/enhance': {
       id: '/api/enhance'
       path: '/api/enhance'
@@ -204,6 +224,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   WardrobeRoute: WardrobeRoute,
   ApiEnhanceRoute: ApiEnhanceRoute,
+  ShareCapsuleRoute: ShareCapsuleRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
