@@ -23,6 +23,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { cn } from "@/lib/utils";
 import { useWardrobe, useCapsules, usePreferences, useHistory, type Capsule } from "@/lib/wardrobe/store";
 import { generateOutfit } from "@/lib/wardrobe/generator";
+import { encodeSharePayload, type SharedItem } from "@/lib/wardrobe/share";
 import type { Category, Mood, Occasion, Outfit, WardrobeItem, Weather } from "@/lib/wardrobe/types";
 
 const OCCASIONS: Occasion[] = ["Work", "Client meeting", "Casual", "Dinner", "Travel"];
