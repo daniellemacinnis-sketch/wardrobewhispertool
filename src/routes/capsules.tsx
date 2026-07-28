@@ -114,6 +114,10 @@ function CapsulesPage() {
           </div>
         </div>
 
+        <CapsuleSuggest capsuleItems={capsuleItems} itemsById={itemsById} />
+
+
+
         {grouped.map(({ cat, pieces }) => (
           <section key={cat} className="mt-8">
             <div className="mb-3 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
