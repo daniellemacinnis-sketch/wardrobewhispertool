@@ -1,10 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { Plus, Trash2, Pencil, Check, ArrowLeft } from "lucide-react";
+import { Plus, Trash2, Pencil, Check, ArrowLeft, Sparkles, RefreshCcw, Bookmark, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { AppShell } from "@/components/wardrobe/AppShell";
 import { GarmentVisual } from "@/components/wardrobe/GarmentVisual";
+import { OutfitCard } from "@/components/wardrobe/OutfitCard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -20,8 +21,13 @@ import {
 } from "@/components/ui/dialog";
 import { Toaster } from "@/components/ui/sonner";
 import { cn } from "@/lib/utils";
-import { useWardrobe, useCapsules, type Capsule } from "@/lib/wardrobe/store";
-import type { Category, WardrobeItem } from "@/lib/wardrobe/types";
+import { useWardrobe, useCapsules, usePreferences, useHistory, type Capsule } from "@/lib/wardrobe/store";
+import { generateOutfit } from "@/lib/wardrobe/generator";
+import type { Category, Mood, Occasion, Outfit, WardrobeItem, Weather } from "@/lib/wardrobe/types";
+
+const OCCASIONS: Occasion[] = ["Work", "Client meeting", "Casual", "Dinner", "Travel"];
+const WEATHERS: Weather[] = ["Cold", "Mild", "Warm", "Rainy"];
+const MOODS: Mood[] = ["Polished", "Relaxed", "Creative", "Minimal"];
 
 export const Route = createFileRoute("/capsules")({
   head: () => ({
@@ -107,6 +113,10 @@ function CapsulesPage() {
             {capsuleItems.length} pieces
           </div>
         </div>
+
+        <CapsuleSuggest capsuleItems={capsuleItems} itemsById={itemsById} />
+
+
 
         {grouped.map(({ cat, pieces }) => (
           <section key={cat} className="mt-8">
@@ -381,5 +391,136 @@ function CapsuleDialog({
         </DialogFooter>
       </div>
     </DialogContent>
+  );
+}
+
+function CapsuleSuggest({
+  capsuleItems,
+  itemsById,
+}: {
+  capsuleItems: WardrobeItem[];
+  itemsById: Record<string, WardrobeItem>;
+}) {
+  const { prefs } = usePreferences();
+  const { save, markWorn } = useHistory();
+  const [occasion, setOccasion] = useState<Occasion>("Work");
+  const [weather, setWeather] = useState<Weather>(prefs.defaultWeather);
+  const [mood, setMood] = useState<Mood>("Polished");
+  const [outfit, setOutfit] = useState<Outfit | null>(null);
+  const [avoid, setAvoid] = useState<Set<string>>(new Set());
+
+  const suggest = () => {
+    const next = generateOutfit({
+      items: capsuleItems,
+      occasion,
+      weather,
+      mood,
+      prefs,
+      avoidSignatures: avoid,
+    });
+    if (!next) {
+      toast("Not enough pieces in this capsule for that combination — try a different occasion, weather or mood.");
+      return;
+    }
+    setOutfit(next);
+    setAvoid((prev) => {
+      const n = new Set(prev);
+      n.add([...next.itemIds].sort().join("|"));
+      return n;
+    });
+  };
+
+  return (
+    <section className="mt-10 space-y-5 card-elevated p-5 sm:p-7">
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <div className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+            Style this capsule
+          </div>
+          <h2 className="mt-1 font-serif text-2xl">Suggest from capsule</h2>
+          <p className="mt-1 max-w-lg text-sm text-muted-foreground">
+            Compose an outfit using only the pieces in this capsule.
+          </p>
+        </div>
+      </div>
+
+      <ChipRow label="Occasion" options={OCCASIONS} value={occasion} onChange={setOccasion} />
+      <ChipRow label="Weather" options={WEATHERS} value={weather} onChange={setWeather} />
+      <ChipRow label="Mood" options={MOODS} value={mood} onChange={setMood} />
+
+      <div className="pt-2">
+        <Button size="lg" onClick={suggest} disabled={capsuleItems.length === 0}>
+          <Sparkles className="mr-2 h-4 w-4" /> Suggest an outfit
+        </Button>
+      </div>
+
+      {outfit && (
+        <div className="space-y-4 pt-2">
+          <OutfitCard outfit={outfit} itemsById={itemsById} />
+          <div className="flex flex-wrap gap-2">
+            <Button variant="secondary" onClick={suggest}>
+              <RefreshCcw className="mr-2 h-4 w-4" /> Try another
+            </Button>
+            <Button
+              variant="outline"
+              onClick={() => {
+                save({ outfit });
+                toast("Saved to your outfits.");
+              }}
+            >
+              <Bookmark className="mr-2 h-4 w-4" /> Save outfit
+            </Button>
+            <Button
+              onClick={() => {
+                markWorn({ outfit });
+                toast("Nice — logged as worn today.");
+              }}
+            >
+              <CheckCircle2 className="mr-2 h-4 w-4" /> Mark as worn
+            </Button>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
+
+function ChipRow<T extends string>({
+  label,
+  options,
+  value,
+  onChange,
+}: {
+  label: string;
+  options: readonly T[];
+  value: T;
+  onChange: (v: T) => void;
+}) {
+  return (
+    <div>
+      <div className="mb-2 text-xs uppercase tracking-[0.16em] text-muted-foreground">
+        {label}
+      </div>
+      <div className="flex flex-wrap gap-2">
+        {options.map((opt) => {
+          const active = opt === value;
+          return (
+            <button
+              key={opt}
+              type="button"
+              onClick={() => onChange(opt)}
+              className={cn(
+                "rounded-full border px-4 py-1.5 text-sm transition-all",
+                active
+                  ? "border-primary bg-primary text-primary-foreground shadow-soft"
+                  : "border-border bg-background text-foreground/80 hover:border-foreground/40 hover:text-foreground",
+              )}
+            >
+              {opt}
+            </button>
+          );
+        })}
+      </div>
+    </div>
   );
 }
