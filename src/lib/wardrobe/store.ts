@@ -13,6 +13,7 @@ const KEYS = {
   prefs: "ww:prefs:v1",
   plans: "ww:plans:v1",
   capsules: "ww:capsules:v1",
+  today: "ww:today:v1",
   seeded: "ww:seeded:v3",
 } as const;
 
@@ -108,7 +109,16 @@ export function useWardrobe() {
     emit();
   }, []);
 
-  return { items, ready, addItem, updateItem, removeItem, resetToSeed };
+  const toggleFavorite = useCallback((id: string) => {
+    const list = read<WardrobeItem[]>(KEYS.items, []);
+    write(
+      KEYS.items,
+      list.map((it) => (it.id === id ? { ...it, favorite: !it.favorite } : it)),
+    );
+    emit();
+  }, []);
+
+  return { items, ready, addItem, updateItem, removeItem, resetToSeed, toggleFavorite };
 }
 
 export function useHistory() {
@@ -137,7 +147,16 @@ export function useHistory() {
     emit();
   }, []);
 
-  return { saved, worn, ready, save, unsave, markWorn };
+  const toggleFavorite = useCallback((id: string) => {
+    const list = read<OutfitHistoryEntry[]>(KEYS.saved, []);
+    write(
+      KEYS.saved,
+      list.map((e) => (e.outfit.id === id ? { ...e, favorite: !e.favorite } : e)),
+    );
+    emit();
+  }, []);
+
+  return { saved, worn, ready, save, unsave, markWorn, toggleFavorite };
 }
 
 export function usePreferences() {
