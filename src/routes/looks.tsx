@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo } from "react";
-import { Bookmark, Clock, Trash2, LayoutGrid } from "lucide-react";
+import { Bookmark, Clock, Trash2, LayoutGrid, Heart } from "lucide-react";
 import { toast } from "sonner";
 
 import { AppShell } from "@/components/wardrobe/AppShell";
@@ -31,10 +31,20 @@ export const Route = createFileRoute("/looks")({
 
 function LooksPage() {
   const { items } = useWardrobe();
-  const { saved, worn, unsave } = useHistory();
+  const { saved, worn, unsave, toggleFavorite } = useHistory();
   const itemsById = useMemo(
     () => Object.fromEntries(items.map((i) => [i.id, i])),
     [items],
+  );
+  const sortedSaved = useMemo(
+    () =>
+      [...saved].sort((a, b) => {
+        const fa = a.favorite ? 1 : 0;
+        const fb = b.favorite ? 1 : 0;
+        if (fa !== fb) return fb - fa;
+        return (b.savedAt ?? 0) - (a.savedAt ?? 0);
+      }),
+    [saved],
   );
 
   return (
@@ -52,17 +62,30 @@ function LooksPage() {
 
       <section className="mt-10">
         <SectionTitle icon={<Bookmark className="h-4 w-4" />}>Saved boards</SectionTitle>
-        {saved.length === 0 ? (
+        {sortedSaved.length === 0 ? (
           <EmptyBlock
             title="No looks saved yet"
             body="Head to Today, generate an outfit you like, then tap Save to keep it here as an editorial board."
           />
         ) : (
           <div className="space-y-6">
-            {saved.map((e) => (
+            {sortedSaved.map((e) => (
               <div key={e.outfit.id} className="space-y-2">
                 <OutfitCard outfit={e.outfit} itemsById={itemsById} />
-                <div className="flex justify-end">
+                <div className="flex justify-end gap-1">
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => {
+                      toggleFavorite(e.outfit.id);
+                      toast(e.favorite ? "Removed from favourites." : "Added to favourites.");
+                    }}
+                  >
+                    <Heart
+                      className={`mr-1 h-3.5 w-3.5 ${e.favorite ? "fill-rose-500 text-rose-500" : ""}`}
+                    />
+                    {e.favorite ? "Favourited" : "Favourite"}
+                  </Button>
                   <Button
                     size="sm"
                     variant="ghost"
