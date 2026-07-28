@@ -1,10 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { Plus, Trash2, Pencil, Check, ArrowLeft } from "lucide-react";
+import { Plus, Trash2, Pencil, Check, ArrowLeft, Sparkles, RefreshCcw, Bookmark, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { AppShell } from "@/components/wardrobe/AppShell";
 import { GarmentVisual } from "@/components/wardrobe/GarmentVisual";
+import { OutfitCard } from "@/components/wardrobe/OutfitCard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -20,8 +21,13 @@ import {
 } from "@/components/ui/dialog";
 import { Toaster } from "@/components/ui/sonner";
 import { cn } from "@/lib/utils";
-import { useWardrobe, useCapsules, type Capsule } from "@/lib/wardrobe/store";
-import type { Category, WardrobeItem } from "@/lib/wardrobe/types";
+import { useWardrobe, useCapsules, usePreferences, useHistory, type Capsule } from "@/lib/wardrobe/store";
+import { generateOutfit } from "@/lib/wardrobe/generator";
+import type { Category, Mood, Occasion, Outfit, WardrobeItem, Weather } from "@/lib/wardrobe/types";
+
+const OCCASIONS: Occasion[] = ["Work", "Client meeting", "Casual", "Dinner", "Travel"];
+const WEATHERS: Weather[] = ["Cold", "Mild", "Warm", "Rainy"];
+const MOODS: Mood[] = ["Polished", "Relaxed", "Creative", "Minimal"];
 
 export const Route = createFileRoute("/capsules")({
   head: () => ({
