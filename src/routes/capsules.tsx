@@ -425,7 +425,7 @@ function CapsuleSuggest({
     setOutfit(next);
     setAvoid((prev) => {
       const n = new Set(prev);
-      n.add(next.signature);
+      n.add([...next.itemIds].sort().join("|"));
       return n;
     });
   };
