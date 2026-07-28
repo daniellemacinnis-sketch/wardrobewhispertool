@@ -1,6 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { Shirt, LayoutGrid, Sun, LineChart, Settings, Sparkles, Layers } from "lucide-react";
+import { Shirt, LayoutGrid, Sun, LineChart, Settings, Layers } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const NAV = [
@@ -20,13 +20,10 @@ export function AppShell({ children }: { children: ReactNode }) {
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
           <Link to="/" className="flex items-center gap-2">
             <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-primary text-primary-foreground shadow-soft">
-              <Sparkles className="h-4 w-4" />
+              <Shirt className="h-4 w-4" />
             </span>
             <div className="leading-tight">
               <div className="font-serif text-lg font-semibold">Wardrobe Whisper</div>
-              <div className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-                For Dan
-              </div>
             </div>
           </Link>
           <nav className="hidden items-center gap-1 sm:flex">
