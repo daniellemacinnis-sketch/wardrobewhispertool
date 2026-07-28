@@ -83,6 +83,7 @@ function CapsulesPage() {
             <ArrowLeft className="mr-1.5 h-4 w-4" /> All capsules
           </Button>
           <div className="flex gap-2">
+            <ShareCapsuleButton capsule={active} capsuleItems={capsuleItems} />
             <Button variant="outline" size="sm" onClick={() => setEditing(active)}>
               <Pencil className="mr-1.5 h-3.5 w-3.5" /> Edit
             </Button>
