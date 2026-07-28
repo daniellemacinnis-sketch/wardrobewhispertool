@@ -115,7 +115,7 @@ function SharedCapsulePage() {
               {cat}
             </div>
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-              {pieces.map((it) => (
+              {pieces.map((it: SharedItem) => (
                 <figure key={it.id} className="card-elevated overflow-hidden">
                   <GarmentVisual item={it as WardrobeItem} />
                   <figcaption className="space-y-1 p-3">
