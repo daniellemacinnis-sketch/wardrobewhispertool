@@ -1,6 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { Shirt, LayoutGrid, Sun, LineChart, Settings, Sparkles, Layers } from "lucide-react";
+import { Shirt, LayoutGrid, Sun, LineChart, Settings, Layers } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const NAV = [
