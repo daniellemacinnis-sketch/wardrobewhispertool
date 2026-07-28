@@ -1,11 +1,12 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { Shirt, LayoutGrid, Sun, LineChart, Settings, Sparkles } from "lucide-react";
+import { Shirt, LayoutGrid, Sun, LineChart, Settings, Sparkles, Layers } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const NAV = [
   { to: "/", label: "Today", icon: Sun },
   { to: "/wardrobe", label: "Wardrobe", icon: Shirt },
+  { to: "/capsules", label: "Capsules", icon: Layers },
   { to: "/looks", label: "Looks", icon: LayoutGrid },
   { to: "/insights", label: "Insights", icon: LineChart },
   { to: "/settings", label: "Settings", icon: Settings },
