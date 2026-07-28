@@ -6,7 +6,7 @@ import { GarmentVisual } from "@/components/wardrobe/GarmentVisual";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import type { Category, WardrobeItem } from "@/lib/wardrobe/types";
-import { decodeSharePayload, type SharedCapsule } from "@/lib/wardrobe/share";
+import { decodeSharePayload, type SharedCapsule, type SharedItem } from "@/lib/wardrobe/share";
 
 const searchSchema = z.object({
   d: z.string().optional(),
