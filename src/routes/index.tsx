@@ -86,7 +86,7 @@ function Dashboard() {
       <Toaster />
       <section className="space-y-2">
         <div className="text-xs uppercase tracking-[0.18em] text-muted-foreground">
-          Good morning, Dan
+          Hey good looking, watcha wearing today
         </div>
         <h1 className="font-serif text-3xl leading-tight sm:text-5xl">
           What should I wear today?
