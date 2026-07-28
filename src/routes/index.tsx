@@ -16,6 +16,7 @@ import {
   getRecentWornSignatures,
   useHistory,
   usePreferences,
+  useTodaySelections,
   useWardrobe,
 } from "@/lib/wardrobe/store";
 import type { Mood, Occasion, Outfit, Weather } from "@/lib/wardrobe/types";
@@ -49,10 +50,12 @@ function Dashboard() {
   const { items, ready } = useWardrobe();
   const { prefs } = usePreferences();
   const { save, markWorn } = useHistory();
+  const { selections, update: updateToday } = useTodaySelections();
 
-  const [occasion, setOccasion] = useState<Occasion>("Work");
-  const [weather, setWeather] = useState<Weather>(prefs.defaultWeather);
-  const [mood, setMood] = useState<Mood>("Polished");
+  const { occasion, weather, mood } = selections;
+  const setOccasion = (v: Occasion) => updateToday({ occasion: v });
+  const setWeather = (v: Weather) => updateToday({ weather: v });
+  const setMood = (v: Mood) => updateToday({ mood: v });
   const [outfit, setOutfit] = useState<Outfit | null>(null);
   const [ignoreRecent, setIgnoreRecent] = useState(false);
 

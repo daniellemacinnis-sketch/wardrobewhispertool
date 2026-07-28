@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { Plus, Trash2, Pencil, RotateCcw, Upload, Sparkles, Loader2, RefreshCw } from "lucide-react";
+import { Plus, Trash2, Pencil, RotateCcw, Upload, Sparkles, Loader2, RefreshCw, Heart } from "lucide-react";
 import { toast } from "sonner";
 
 import { AppShell } from "@/components/wardrobe/AppShell";
@@ -62,23 +62,25 @@ const SEASONS: Season[] = ["all", "warm", "mild", "cold"];
 const FORMALITIES: Formality[] = ["casual", "smart-casual", "polished"];
 
 function WardrobePage() {
-  const { items, ready, addItem, updateItem, removeItem, resetToSeed } = useWardrobe();
+  const { items, ready, addItem, updateItem, removeItem, resetToSeed, toggleFavorite } = useWardrobe();
   const [category, setCategory] = useState<Category | "all">("all");
   const [season, setSeason] = useState<Season | "any">("any");
   const [formality, setFormality] = useState<Formality | "any">("any");
   const [color, setColor] = useState("");
+  const [favOnly, setFavOnly] = useState(false);
   const [editItem, setEditItem] = useState<WardrobeItem | null>(null);
   const [addOpen, setAddOpen] = useState(false);
 
   const filtered = useMemo(() => {
     return items.filter((it) => {
+      if (favOnly && !it.favorite) return false;
       if (category !== "all" && it.category !== category) return false;
       if (season !== "any" && it.season !== season) return false;
       if (formality !== "any" && it.formality !== formality) return false;
       if (color && !it.color.toLowerCase().includes(color.toLowerCase())) return false;
       return true;
     });
-  }, [items, category, season, formality, color]);
+  }, [items, favOnly, category, season, formality, color]);
 
   return (
     <AppShell>
@@ -93,7 +95,14 @@ function WardrobePage() {
             {items.length} pieces, each shot as a polished flat-lay.
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
+          <Button
+            variant={favOnly ? "default" : "outline"}
+            onClick={() => setFavOnly((v) => !v)}
+          >
+            <Heart className={`mr-2 h-4 w-4 ${favOnly ? "fill-current" : ""}`} />
+            Favourites
+          </Button>
           <Button variant="ghost" onClick={() => { resetToSeed(); toast("Wardrobe reset to sample items."); }}>
             <RotateCcw className="mr-2 h-4 w-4" /> Reset
           </Button>
@@ -155,7 +164,17 @@ function WardrobePage() {
         <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {filtered.map((it) => (
             <div key={it.id} className="card-elevated card-elevated-hover overflow-hidden">
-              <GarmentVisual item={it} />
+              <div className="relative">
+                <GarmentVisual item={it} />
+                <button
+                  type="button"
+                  aria-label={it.favorite ? "Remove from favourites" : "Add to favourites"}
+                  onClick={() => toggleFavorite(it.id)}
+                  className="absolute right-2 top-2 grid h-8 w-8 place-items-center rounded-full bg-background/85 backdrop-blur border border-border shadow-soft hover:bg-background"
+                >
+                  <Heart className={`h-4 w-4 ${it.favorite ? "fill-rose-500 text-rose-500" : "text-foreground/70"}`} />
+                </button>
+              </div>
               <div className="space-y-2 p-3">
                 <div>
                   <div className="line-clamp-1 text-sm font-medium">{it.name}</div>

@@ -13,6 +13,7 @@ const KEYS = {
   prefs: "ww:prefs:v1",
   plans: "ww:plans:v1",
   capsules: "ww:capsules:v1",
+  today: "ww:today:v1",
   seeded: "ww:seeded:v3",
 } as const;
 
@@ -108,7 +109,16 @@ export function useWardrobe() {
     emit();
   }, []);
 
-  return { items, ready, addItem, updateItem, removeItem, resetToSeed };
+  const toggleFavorite = useCallback((id: string) => {
+    const list = read<WardrobeItem[]>(KEYS.items, []);
+    write(
+      KEYS.items,
+      list.map((it) => (it.id === id ? { ...it, favorite: !it.favorite } : it)),
+    );
+    emit();
+  }, []);
+
+  return { items, ready, addItem, updateItem, removeItem, resetToSeed, toggleFavorite };
 }
 
 export function useHistory() {
@@ -137,7 +147,16 @@ export function useHistory() {
     emit();
   }, []);
 
-  return { saved, worn, ready, save, unsave, markWorn };
+  const toggleFavorite = useCallback((id: string) => {
+    const list = read<OutfitHistoryEntry[]>(KEYS.saved, []);
+    write(
+      KEYS.saved,
+      list.map((e) => (e.outfit.id === id ? { ...e, favorite: !e.favorite } : e)),
+    );
+    emit();
+  }, []);
+
+  return { saved, worn, ready, save, unsave, markWorn, toggleFavorite };
 }
 
 export function usePreferences() {
@@ -244,6 +263,35 @@ export function useCapsules() {
   }, []);
 
   return { capsules, ready, createCapsule, updateCapsule, removeCapsule };
+}
+
+import type { Mood, Occasion, Weather } from "./types";
+
+export interface TodaySelections {
+  occasion: Occasion;
+  weather: Weather;
+  mood: Mood;
+}
+
+const DEFAULT_TODAY: TodaySelections = {
+  occasion: "Work",
+  weather: "Mild",
+  mood: "Polished",
+};
+
+export function useTodaySelections() {
+  useSubscription();
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+  const selections = ready ? read<TodaySelections>(KEYS.today, DEFAULT_TODAY) : DEFAULT_TODAY;
+
+  const update = useCallback((patch: Partial<TodaySelections>) => {
+    const cur = read<TodaySelections>(KEYS.today, DEFAULT_TODAY);
+    write(KEYS.today, { ...cur, ...patch });
+    emit();
+  }, []);
+
+  return { selections, ready, update };
 }
 
 
