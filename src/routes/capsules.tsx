@@ -526,3 +526,88 @@ function ChipRow<T extends string>({
     </div>
   );
 }
+
+function ShareCapsuleButton({
+  capsule,
+  capsuleItems,
+}: {
+  capsule: Capsule;
+  capsuleItems: WardrobeItem[];
+}) {
+  const [open, setOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const shareUrl = useMemo(() => {
+    if (typeof window === "undefined") return "";
+    const items: SharedItem[] = capsuleItems.map((i) => ({
+      id: i.id,
+      name: i.name,
+      category: i.category,
+      color: i.color,
+      colorHex: i.colorHex,
+      pattern: i.pattern,
+      season: i.season,
+      warmth: i.warmth,
+      formality: i.formality,
+      imageUrl: i.imageUrl,
+    }));
+    const encoded = encodeSharePayload({
+      v: 1,
+      name: capsule.name,
+      description: capsule.description,
+      items,
+      sharedAt: Date.now(),
+    });
+    return `${window.location.origin}/share/capsule?d=${encoded}`;
+  }, [capsule, capsuleItems]);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopied(true);
+      toast("Link copied — anyone with it can view this capsule.");
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      toast("Couldn't copy — long-press the link to share manually.");
+    }
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>
+        <Button variant="outline" size="sm" disabled={capsuleItems.length === 0}>
+          <Share2 className="mr-1.5 h-3.5 w-3.5" /> Share
+        </Button>
+      </DialogTrigger>
+      <DialogContent className="sm:max-w-lg">
+        <DialogHeader>
+          <DialogTitle className="font-serif text-xl">Share this capsule</DialogTitle>
+        </DialogHeader>
+        <div className="space-y-4">
+          <p className="text-sm text-muted-foreground">
+            A read-only preview board of{" "}
+            <span className="font-medium text-foreground">{capsule.name}</span> — the {capsuleItems.length} pieces with their flat-lay images. Anyone with the link can view; nothing syncs back.
+          </p>
+          <div className="flex items-center gap-2">
+            <Input readOnly value={shareUrl} onFocus={(e) => e.currentTarget.select()} className="text-xs" />
+            <Button type="button" variant="secondary" size="sm" onClick={copy}>
+              {copied ? <Check className="mr-1.5 h-3.5 w-3.5" /> : <Copy className="mr-1.5 h-3.5 w-3.5" />}
+              {copied ? "Copied" : "Copy"}
+            </Button>
+          </div>
+          <div className="text-[11px] text-muted-foreground">
+            The whole capsule is encoded in the link itself — long URLs are normal.
+          </div>
+        </div>
+        <DialogFooter>
+          <Button variant="ghost" onClick={() => setOpen(false)}>Close</Button>
+          <Button asChild>
+            <a href={shareUrl} target="_blank" rel="noreferrer">
+              <ExternalLink className="mr-1.5 h-3.5 w-3.5" /> Open preview
+            </a>
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
