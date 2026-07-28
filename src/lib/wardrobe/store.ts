@@ -265,6 +265,35 @@ export function useCapsules() {
   return { capsules, ready, createCapsule, updateCapsule, removeCapsule };
 }
 
+import type { Mood, Occasion, Weather } from "./types";
+
+export interface TodaySelections {
+  occasion: Occasion;
+  weather: Weather;
+  mood: Mood;
+}
+
+const DEFAULT_TODAY: TodaySelections = {
+  occasion: "Work",
+  weather: "Mild",
+  mood: "Polished",
+};
+
+export function useTodaySelections() {
+  useSubscription();
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+  const selections = ready ? read<TodaySelections>(KEYS.today, DEFAULT_TODAY) : DEFAULT_TODAY;
+
+  const update = useCallback((patch: Partial<TodaySelections>) => {
+    const cur = read<TodaySelections>(KEYS.today, DEFAULT_TODAY);
+    write(KEYS.today, { ...cur, ...patch });
+    emit();
+  }, []);
+
+  return { selections, ready, update };
+}
+
 
 
 export function getRecentWornSignatures(days = 7): Set<string> {
