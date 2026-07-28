@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { Plus, Trash2, Pencil, Check, ArrowLeft, Sparkles, RefreshCcw, Bookmark, CheckCircle2 } from "lucide-react";
+import { Plus, Trash2, Pencil, Check, ArrowLeft, Sparkles, RefreshCcw, Bookmark, CheckCircle2, Share2, ExternalLink, Copy } from "lucide-react";
 import { toast } from "sonner";
 
 import { AppShell } from "@/components/wardrobe/AppShell";
