@@ -1,11 +1,12 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { Shirt, LayoutGrid, Sun, LineChart, Settings, Sparkles } from "lucide-react";
+import { Shirt, LayoutGrid, Sun, LineChart, Settings, Sparkles, Layers } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const NAV = [
   { to: "/", label: "Today", icon: Sun },
   { to: "/wardrobe", label: "Wardrobe", icon: Shirt },
+  { to: "/capsules", label: "Capsules", icon: Layers },
   { to: "/looks", label: "Looks", icon: LayoutGrid },
   { to: "/insights", label: "Insights", icon: LineChart },
   { to: "/settings", label: "Settings", icon: Settings },
@@ -54,7 +55,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       {/* mobile bottom nav */}
       <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-border/60 bg-background/95 backdrop-blur-md sm:hidden">
-        <div className="mx-auto grid max-w-6xl grid-cols-5">
+        <div className="mx-auto grid max-w-6xl grid-cols-6">
           {NAV.map((n) => {
             const active = n.to === "/" ? pathname === "/" : pathname.startsWith(n.to);
             const Icon = n.icon;

@@ -14,6 +14,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as LooksRouteImport } from './routes/looks'
 import { Route as InsightsRouteImport } from './routes/insights'
+import { Route as CapsulesRouteImport } from './routes/capsules'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ApiEnhanceRouteImport } from './routes/api/enhance'
 
@@ -42,6 +43,11 @@ const InsightsRoute = InsightsRouteImport.update({
   path: '/insights',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CapsulesRoute = CapsulesRouteImport.update({
+  id: '/capsules',
+  path: '/capsules',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -55,6 +61,7 @@ const ApiEnhanceRoute = ApiEnhanceRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/capsules': typeof CapsulesRoute
   '/insights': typeof InsightsRoute
   '/looks': typeof LooksRoute
   '/settings': typeof SettingsRoute
@@ -64,6 +71,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/capsules': typeof CapsulesRoute
   '/insights': typeof InsightsRoute
   '/looks': typeof LooksRoute
   '/settings': typeof SettingsRoute
@@ -74,6 +82,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/capsules': typeof CapsulesRoute
   '/insights': typeof InsightsRoute
   '/looks': typeof LooksRoute
   '/settings': typeof SettingsRoute
@@ -85,6 +94,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/capsules'
     | '/insights'
     | '/looks'
     | '/settings'
@@ -94,6 +104,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/capsules'
     | '/insights'
     | '/looks'
     | '/settings'
@@ -103,6 +114,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/capsules'
     | '/insights'
     | '/looks'
     | '/settings'
@@ -113,6 +125,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CapsulesRoute: typeof CapsulesRoute
   InsightsRoute: typeof InsightsRoute
   LooksRoute: typeof LooksRoute
   SettingsRoute: typeof SettingsRoute
@@ -158,6 +171,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InsightsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/capsules': {
+      id: '/capsules'
+      path: '/capsules'
+      fullPath: '/capsules'
+      preLoaderRoute: typeof CapsulesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -177,6 +197,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CapsulesRoute: CapsulesRoute,
   InsightsRoute: InsightsRoute,
   LooksRoute: LooksRoute,
   SettingsRoute: SettingsRoute,
