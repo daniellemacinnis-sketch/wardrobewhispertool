@@ -30,6 +30,7 @@ export interface WardrobeItem {
   notes?: string;
   imageUrl?: string;         // enhanced flat-lay (data url or CDN URL)
   originalImageUrl?: string; // the raw upload, kept for the before/after view
+  favorite?: boolean;
   createdAt: number;
 }
 
@@ -47,6 +48,7 @@ export interface OutfitHistoryEntry {
   outfit: Outfit;
   savedAt?: number;
   wornAt?: number;
+  favorite?: boolean;
 }
 
 export interface Preferences {
