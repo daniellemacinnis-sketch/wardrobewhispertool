@@ -12,6 +12,7 @@ const KEYS = {
   worn: "ww:worn:v1",
   prefs: "ww:prefs:v1",
   plans: "ww:plans:v1",
+  capsules: "ww:capsules:v1",
   seeded: "ww:seeded:v3",
 } as const;
 
@@ -190,6 +191,61 @@ export function useWeekPlan() {
 
   return { plans, ready, setPlan, clearPlan, swapPlans };
 }
+
+export interface Capsule {
+  id: string;
+  name: string;
+  description?: string;
+  itemIds: string[];
+  createdAt: number;
+}
+
+const rid = () =>
+  typeof crypto !== "undefined" && "randomUUID" in crypto
+    ? crypto.randomUUID()
+    : `c-${Math.random().toString(36).slice(2)}-${Date.now()}`;
+
+export function useCapsules() {
+  useSubscription();
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+  const capsules = ready ? read<Capsule[]>(KEYS.capsules, []) : [];
+
+  const createCapsule = useCallback(
+    (input: { name: string; description?: string; itemIds: string[] }) => {
+      const list = read<Capsule[]>(KEYS.capsules, []);
+      const capsule: Capsule = {
+        id: rid(),
+        name: input.name.trim() || "Untitled capsule",
+        description: input.description?.trim() || undefined,
+        itemIds: input.itemIds,
+        createdAt: Date.now(),
+      };
+      write(KEYS.capsules, [capsule, ...list]);
+      emit();
+      return capsule;
+    },
+    [],
+  );
+
+  const updateCapsule = useCallback((id: string, patch: Partial<Omit<Capsule, "id" | "createdAt">>) => {
+    const list = read<Capsule[]>(KEYS.capsules, []);
+    write(
+      KEYS.capsules,
+      list.map((c) => (c.id === id ? { ...c, ...patch } : c)),
+    );
+    emit();
+  }, []);
+
+  const removeCapsule = useCallback((id: string) => {
+    const list = read<Capsule[]>(KEYS.capsules, []);
+    write(KEYS.capsules, list.filter((c) => c.id !== id));
+    emit();
+  }, []);
+
+  return { capsules, ready, createCapsule, updateCapsule, removeCapsule };
+}
+
 
 
 export function getRecentWornSignatures(days = 7): Set<string> {
