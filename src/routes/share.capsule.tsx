@@ -76,7 +76,7 @@ function SharedCapsulePage() {
   const items = capsule.items;
   const grouped = CATEGORY_ORDER.map((cat) => ({
     cat,
-    pieces: items.filter((i) => i.category === cat),
+    pieces: items.filter((i: SharedItem) => i.category === cat),
   })).filter((g) => g.pieces.length);
 
   return (
