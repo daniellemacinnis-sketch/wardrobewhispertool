@@ -1,4 +1,5 @@
 # Current request
+- [x] Composed A5 garments as worn with intentional overlap, neckline scarves, upper earrings and lower shoes; removed light image-edge backgrounds for clean overlaps. Verified six real saved garment cutouts, matching downloaded/rendered PDF, phone width, no runtime errors and 12 account/export tests.
 - [x] Added Missing pieces below the wishlist heading and per-piece search buttons; wishlist pieces appear in shopping with selected retailer queries ready. Verified a signed-in saved wishlist, in-app query panel, reload, phone width and eight tests; no live retailer products are loaded.
 - [x] Arranged saved A5 garments together without image labels, with names and styling text underneath; verified real saved cards, downloaded/rendered PDF, phone layout and 10 export/account tests.
 - [x] Home inspiration switches between Casual, Romantic and Boho pictures with matching style details; verified all three switches and Explore Boho opening the matching in-app style page, including phone layout.

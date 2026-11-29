@@ -46,11 +46,18 @@ export async function createWardrobeBoard(items: WardrobeItem[], board: HTMLElem
   ctx.font = '24px sans-serif';
   if (!imageOnly) ctx.fillText(`${items.length} ${items.length === 1 ? 'piece' : 'pieces'} · My wardrobe`, 60, 125);
   const visuals = board.querySelectorAll('[data-export-piece]');
-  for (const [index, item] of items.entries()) {
+  const ordered = imageOnly ? Array.from(visuals).flatMap(visual => {
+    const item = items.find(piece => piece.id === visual.getAttribute('data-piece-id'));
+    return item ? [item] : [];
+  }) : items;
+  for (const [index, item] of ordered.entries()) {
     const x = 60 + (index % cols) * cell;
     const y = 175 + Math.floor(index / cols) * row;
-    let image: HTMLImageElement;
-    if (item.imageUrl) {
+    const cutout = imageOnly ? visuals[index]?.querySelector<HTMLCanvasElement>('canvas[data-cutout-ready="true"]') : null;
+    let image: HTMLImageElement | HTMLCanvasElement;
+    if (cutout) {
+      image = cutout;
+    } else if (item.imageUrl) {
       image = await loadImage(item.imageUrl);
     } else {
       const svg = visuals[index]?.querySelector('svg');
@@ -62,17 +69,19 @@ export async function createWardrobeBoard(items: WardrobeItem[], board: HTMLElem
     }
     const bounds = visuals[index]?.getBoundingClientRect();
     const boardBounds = board.getBoundingClientRect();
+    const naturalWidth = image instanceof HTMLCanvasElement ? image.width : image.naturalWidth;
+    const naturalHeight = image instanceof HTMLCanvasElement ? image.height : image.naturalHeight;
     if (imageOnly && bounds) {
       const ratio = canvas.width / boardBounds.width;
-      const scale = Math.min(bounds.width / image.naturalWidth, bounds.height / image.naturalHeight) * ratio;
-      const width = image.naturalWidth * scale;
-      const height = image.naturalHeight * scale;
+      const scale = Math.min(bounds.width / naturalWidth, bounds.height / naturalHeight) * ratio;
+      const width = naturalWidth * scale;
+      const height = naturalHeight * scale;
       ctx.drawImage(image, (bounds.left - boardBounds.left) * ratio + (bounds.width * ratio - width) / 2, (bounds.top - boardBounds.top) * ratio + (bounds.height * ratio - height) / 2, width, height);
       continue;
     }
-    const scale = Math.min(320 / image.naturalWidth, 360 / image.naturalHeight);
-    const width = image.naturalWidth * scale;
-    const height = image.naturalHeight * scale;
+    const scale = Math.min(320 / naturalWidth, 360 / naturalHeight);
+    const width = naturalWidth * scale;
+    const height = naturalHeight * scale;
     ctx.drawImage(image, x + (320 - width) / 2, y + (360 - height) / 2, width, height);
     ctx.fillStyle = tokens.getPropertyValue('--foreground').trim();
     ctx.font = '22px sans-serif';

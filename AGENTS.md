@@ -22,4 +22,4 @@
 - Style quiz answers stay in the private account store; a pure scoring module ranks the shared ten-style catalogue and complete generator candidates without treating wishlist items as owned.
 - Use a shared local inspiration-details dialog for social and retailer sources; never iframe blocked websites or imply saved notes are live provider content.
 - Keep homepage shortcuts and illustrative imagery in a presentation-only module so existing outfit generation and account persistence remain unchanged.
-- Saved A5 cards use a shared label-free garment arrangement; PDF rasterization follows its displayed positions and renders piece names and styling text below.
+- Saved A5 cards use a shared label-free, worn-position garment arrangement with edge-background cutouts; PDF rasterization follows DOM stacking and the same cutout canvases, with names and styling text below.
