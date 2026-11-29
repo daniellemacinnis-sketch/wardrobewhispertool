@@ -26,7 +26,7 @@ function loadImage(url: string): Promise<HTMLImageElement> {
   });
 }
 
-export async function createWardrobeBoard(items: WardrobeItem[], board: HTMLElement): Promise<Blob> {
+export async function createWardrobeBoard(items: WardrobeItem[], board: HTMLElement, imageOnly = false): Promise<Blob> {
   await document.fonts.ready;
   const tokens = getComputedStyle(document.documentElement);
   const canvas = document.createElement('canvas');
@@ -35,15 +35,16 @@ export async function createWardrobeBoard(items: WardrobeItem[], board: HTMLElem
   const row = 480;
   canvas.width = 1200;
   canvas.height = 200 + Math.ceil(items.length / cols) * row;
+  if (imageOnly) canvas.height = canvas.width * board.offsetHeight / board.offsetWidth;
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Image export is unavailable in this browser.');
   ctx.fillStyle = tokens.getPropertyValue('--background').trim();
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.fillStyle = tokens.getPropertyValue('--foreground').trim();
   ctx.font = '48px Fraunces, Georgia, serif';
-  ctx.fillText('Wardrobe Whisper', 60, 80);
+  if (!imageOnly) ctx.fillText('Wardrobe Whisper', 60, 80);
   ctx.font = '24px sans-serif';
-  ctx.fillText(`${items.length} ${items.length === 1 ? 'piece' : 'pieces'} · My wardrobe`, 60, 125);
+  if (!imageOnly) ctx.fillText(`${items.length} ${items.length === 1 ? 'piece' : 'pieces'} · My wardrobe`, 60, 125);
   const visuals = board.querySelectorAll('[data-export-piece]');
   for (const [index, item] of items.entries()) {
     const x = 60 + (index % cols) * cell;
@@ -58,6 +59,16 @@ export async function createWardrobeBoard(items: WardrobeItem[], board: HTMLElem
       copy.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
       const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copy)], { type: 'image/svg+xml' }));
       try { image = await loadImage(url); } finally { URL.revokeObjectURL(url); }
+    }
+    const bounds = visuals[index]?.getBoundingClientRect();
+    const boardBounds = board.getBoundingClientRect();
+    if (imageOnly && bounds) {
+      const ratio = canvas.width / boardBounds.width;
+      const scale = Math.min(bounds.width / image.naturalWidth, bounds.height / image.naturalHeight) * ratio;
+      const width = image.naturalWidth * scale;
+      const height = image.naturalHeight * scale;
+      ctx.drawImage(image, (bounds.left - boardBounds.left) * ratio + (bounds.width * ratio - width) / 2, (bounds.top - boardBounds.top) * ratio + (bounds.height * ratio - height) / 2, width, height);
+      continue;
     }
     const scale = Math.min(320 / image.naturalWidth, 360 / image.naturalHeight);
     const width = image.naturalWidth * scale;

@@ -1,4 +1,5 @@
 # Current request
+- [x] Arranged saved A5 garments together without image labels, with names and styling text underneath; verified real saved cards, downloaded/rendered PDF, phone layout and 10 export/account tests.
 - [x] Home inspiration switches between Casual, Romantic and Boho pictures with matching style details; verified all three switches and Explore Boho opening the matching in-app style page, including phone layout.
 - [x] Refresh the home page with rose, olive, blue and yellow accents, six prominent styling shortcuts and three outfit inspiration pictures; checked desktop/phone layout, loaded images, quiz navigation and outfit suggestions.
 - [x] Keep Pinterest and shop inspiration interactions inside the app using local details panels; verified style, saved Pinterest and retailer panels open without new tabs, with no phone overflow or runtime errors.
