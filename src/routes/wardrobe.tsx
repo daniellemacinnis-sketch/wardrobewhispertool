@@ -359,6 +359,8 @@ function ItemDialog({
       notes: notes.trim() || undefined,
       imageUrl,
       originalImageUrl,
+      imageStoragePath: imageUrl === initial?.imageUrl ? initial?.imageStoragePath : undefined,
+      originalStoragePath: originalImageUrl === initial?.originalImageUrl ? initial?.originalStoragePath : undefined,
       createdAt: initial?.createdAt ?? Date.now(),
     });
   };

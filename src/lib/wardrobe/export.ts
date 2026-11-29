@@ -43,7 +43,7 @@ export async function createWardrobeBoard(items: WardrobeItem[], board: HTMLElem
   ctx.font = '48px Fraunces, Georgia, serif';
   ctx.fillText('Wardrobe Whisper', 60, 80);
   ctx.font = '24px sans-serif';
-  ctx.fillText(`${items.length} pieces · My wardrobe`, 60, 125);
+  ctx.fillText(`${items.length} ${items.length === 1 ? 'piece' : 'pieces'} · My wardrobe`, 60, 125);
   const visuals = board.querySelectorAll('[data-export-piece]');
   for (const [index, item] of items.entries()) {
     const x = 60 + (index % cols) * cell;

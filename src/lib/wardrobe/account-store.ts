@@ -97,6 +97,7 @@ export async function initializeAccount(userId: string | null) {
 export async function flushAccount(): Promise<void> {
   clearTimeout(timer);
   if (pending) { await pending; if (status.saving) return flushAccount(); return; }
+  if (status.error && !status.saving) throw new Error(status.error);
   if (!status.userId || !status.ready || !status.saving) return;
   const userId = status.userId;
   const current = generation;
@@ -117,7 +118,9 @@ export async function flushAccount(): Promise<void> {
         }
         if (generation !== current) return;
         if (revision === version) {
-          values = { ...values, 'ww:items:v1': await signItems(items) };
+          const signedItems = await signItems(items);
+          if (revision !== version || generation !== current) continue;
+          values = { ...values, 'ww:items:v1': signedItems };
           status.saving = false; status.error = ''; notify();
         }
       }
@@ -149,4 +152,12 @@ export function importDeviceWardrobe() {
   const current = (values['ww:items:v1'] ?? []) as WardrobeItem[];
   const ids = new Set(current.map((item) => item.id));
   accountWrite('ww:items:v1', [...current, ...imported.filter((item) => !ids.has(item.id))]);
+}
+
+export async function refreshAccountPhotos() {
+  if (!status.userId || !status.ready || status.saving) return;
+  const current = generation;
+  const version = revision;
+  const items = await signItems((values['ww:items:v1'] ?? []) as WardrobeItem[]);
+  if (generation === current && revision === version) { values = { ...values, 'ww:items:v1': items }; notify(); }
 }

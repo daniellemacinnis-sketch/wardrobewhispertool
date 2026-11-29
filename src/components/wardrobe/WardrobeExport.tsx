@@ -36,9 +36,9 @@ export function WardrobeExport({ items }: { items: WardrobeItem[] }) {
     <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-3xl">
       <DialogHeader><DialogTitle className="font-serif text-2xl">Share your wardrobe</DialogTitle></DialogHeader>
       <div className="flex flex-wrap items-center gap-2">
-        <Button variant="outline" size="sm" onClick={() => choose(items.map((item) => item.id))}>All pieces</Button>
-        <Button variant="outline" size="sm" onClick={() => choose(items.filter((item) => item.favorite).map((item) => item.id))}>Favourites</Button>
-        <Button variant="ghost" size="sm" onClick={() => choose([])}>Clear</Button>
+        <Button variant="outline" size="sm" disabled={busy} onClick={() => choose(items.map((item) => item.id))}>All pieces</Button>
+        <Button variant="outline" size="sm" disabled={busy} onClick={() => choose(items.filter((item) => item.favorite).map((item) => item.id))}>Favourites</Button>
+        <Button variant="ghost" size="sm" disabled={busy} onClick={() => choose([])}>Clear</Button>
         <span className="text-sm text-muted-foreground">{picks.length} selected</span>
       </div>
       <div className="grid max-h-60 grid-cols-2 gap-2 overflow-y-auto sm:grid-cols-3">

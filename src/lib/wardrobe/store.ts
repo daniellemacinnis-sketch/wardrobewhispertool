@@ -42,7 +42,7 @@ function emit() {
   listeners.forEach((l) => l());
 }
 function useSubscription() {
-  useAccountState();
+  const account = useAccountState();
   const [, tick] = useState(0);
   useEffect(() => {
     const l = () => tick((n) => n + 1);
@@ -54,6 +54,7 @@ function useSubscription() {
       window.removeEventListener("storage", storageL);
     };
   }, []);
+  return account.ready;
 }
 
 function ensureSeed() {
@@ -120,8 +121,9 @@ export function useWardrobe() {
 }
 
 export function useHistory() {
-  useSubscription();
-  const [ready, setReady] = useState(false);
+  const accountReady = useSubscription();
+  const [mounted, setReady] = useState(false);
+  const ready = mounted && accountReady;
   useEffect(() => setReady(true), []);
   const saved = ready ? read<OutfitHistoryEntry[]>(KEYS.saved, []) : [];
   const worn = ready ? read<OutfitHistoryEntry[]>(KEYS.worn, []) : [];
@@ -158,8 +160,9 @@ export function useHistory() {
 }
 
 export function usePreferences() {
-  useSubscription();
-  const [ready, setReady] = useState(false);
+  const accountReady = useSubscription();
+  const [mounted, setReady] = useState(false);
+  const ready = mounted && accountReady;
   useEffect(() => setReady(true), []);
   const prefs = ready ? { ...DEFAULT_PREFS, ...read<Partial<Preferences>>(KEYS.prefs, {}) } : DEFAULT_PREFS;
 
@@ -175,8 +178,9 @@ export function usePreferences() {
 export type WeekPlans = Record<string, OutfitHistoryEntry["outfit"]>;
 
 export function useWeekPlan() {
-  useSubscription();
-  const [ready, setReady] = useState(false);
+  const accountReady = useSubscription();
+  const [mounted, setReady] = useState(false);
+  const ready = mounted && accountReady;
   useEffect(() => setReady(true), []);
   const plans = ready ? read<WeekPlans>(KEYS.plans, {}) : {};
 
@@ -223,8 +227,9 @@ const rid = () =>
     : `c-${Math.random().toString(36).slice(2)}-${Date.now()}`;
 
 export function useCapsules() {
-  useSubscription();
-  const [ready, setReady] = useState(false);
+  const accountReady = useSubscription();
+  const [mounted, setReady] = useState(false);
+  const ready = mounted && accountReady;
   useEffect(() => setReady(true), []);
   const capsules = ready ? read<Capsule[]>(KEYS.capsules, []) : [];
 
@@ -278,8 +283,9 @@ const DEFAULT_TODAY: TodaySelections = {
 };
 
 export function useTodaySelections() {
-  useSubscription();
-  const [ready, setReady] = useState(false);
+  const accountReady = useSubscription();
+  const [mounted, setReady] = useState(false);
+  const ready = mounted && accountReady;
   useEffect(() => setReady(true), []);
   const selections = ready ? read<TodaySelections>(KEYS.today, DEFAULT_TODAY) : DEFAULT_TODAY;
 

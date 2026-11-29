@@ -58,7 +58,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         {user && <div className="mb-4 flex flex-wrap items-center gap-2 text-xs text-muted-foreground" role="status">
           {account.error ? <><span className="text-destructive">{account.error}</span><Button size="sm" variant="outline" onClick={() => { void (account.ready ? retryAccountSave() : initializeAccount(user.id)).catch(() => {}); }}>Retry</Button></> : !account.ready ? 'Loading your wardrobe…' : account.saving ? 'Saving to your account…' : 'Saved to your account'}
         </div>}
-        {children}
+        {account.ready ? children : <p className="py-8 text-sm text-muted-foreground">Loading wardrobe…</p>}
       </main>
 
       {/* mobile bottom nav */}

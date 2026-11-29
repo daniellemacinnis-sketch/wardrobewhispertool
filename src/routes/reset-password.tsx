@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -12,13 +13,12 @@ export const Route = createFileRoute('/reset-password')({ head: () => ({ meta: [
 ] }), component: ResetPassword });
 
 function ResetPassword() {
-  const [recovery, setRecovery] = useState(false);
+  const { recovery } = useAuth();
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
   const [message, setMessage] = useState('');
   const [done, setDone] = useState(false);
   const [busy, setBusy] = useState(false);
-  useEffect(() => { setRecovery(new URLSearchParams(window.location.hash.slice(1)).get('type') === 'recovery'); }, []);
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
     if (password !== confirm) { setMessage('Passwords do not match.'); return; }

@@ -13,3 +13,4 @@
 - Public screens retain device-only guest mode; authenticated wardrobe contents use an owner-only cloud row, while one-to-one display names and preferences live in profiles.
 - A single root auth provider owns identity transitions and account hydration; account data stays in memory and is cleared on sign-out to avoid leaking another person's wardrobe on shared devices.
 - Store originals and enhanced uploads in an owner-scoped private image bucket; persist paths and regenerate temporary image URLs when loading account data.
+- Keep Bun-run account isolation and export-selection tests in tests/ outside the browser TypeScript compilation, because the test runtime is not an app dependency.
