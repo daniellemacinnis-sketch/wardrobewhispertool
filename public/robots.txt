@@ -12,3 +12,5 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://closet-muse-helper.lovable.app/sitemap.xml
