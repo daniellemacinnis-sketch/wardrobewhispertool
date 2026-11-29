@@ -1,0 +1,11 @@
+import { createFileRoute,Link,notFound } from '@tanstack/react-router';
+import { queryOptions,useSuspenseQuery } from '@tanstack/react-query';
+import { ShowcaseShell } from '@/components/wardrobe/ShowcaseShell';
+import { GarmentVisual } from '@/components/wardrobe/GarmentVisual';
+import { Button } from '@/components/ui/button';
+import { readShowcase } from '@/lib/wardrobe/showcase.functions';
+import { pageMeta } from '@/lib/wardrobe/meta';
+import type { WardrobeItem } from '@/lib/wardrobe/types';
+const options=(id:string)=>queryOptions({queryKey:['showcase-detail',id],queryFn:async()=>{const rows=await readShowcase({data:{id}});if(!rows[0])throw notFound();return rows[0];}});
+export const Route=createFileRoute('/showcase/$id')({loader:({context,params})=>context.queryClient.ensureQueryData(options(params.id)),head:({loaderData})=>pageMeta(loaderData?.title??'Shared wardrobe','Hey girl, watcha wearing today? A wardrobe shared with friends.'),component:Detail,errorComponent:({error})=><ShowcaseShell><p role="alert">{error instanceof Error?error.message:'Shared wardrobe unavailable.'}</p></ShowcaseShell>,notFoundComponent:()=> <ShowcaseShell><h1 className="mt-5 font-serif text-3xl">This wardrobe is no longer shared</h1><Button asChild variant="outline" className="mt-5"><Link to="/showcase" search={{page:0}}>Browse shared wardrobes</Link></Button></ShowcaseShell>});
+function Detail(){const {id}=Route.useParams();const {data}=useSuspenseQuery(options(id));const items=data.items as unknown as WardrobeItem[];return <ShowcaseShell><h1 className="mt-3 break-words font-serif text-4xl">{data.title}</h1><p className="mt-3 text-sm text-muted-foreground">{items.length} pieces · Shared with friends</p><div className="mt-8 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">{items.map(item=><article key={item.id}><GarmentVisual item={item}/><h2 className="mt-3 break-words font-serif text-lg">{item.name}</h2><p className="mt-1 text-xs text-muted-foreground">{item.category} · {item.color}</p></article>)}</div></ShowcaseShell>}

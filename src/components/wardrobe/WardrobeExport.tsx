@@ -6,6 +6,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { GarmentVisual } from './GarmentVisual';
 import type { WardrobeItem } from '@/lib/wardrobe/types';
 import { createWardrobeBoard, downloadBlob, exportSelection } from '@/lib/wardrobe/export';
+import { PublicShare } from './PublicShare';
 
 export function WardrobeExport({ items }: { items: WardrobeItem[] }) {
   const [open, setOpen] = useState(false);
@@ -57,6 +58,7 @@ export function WardrobeExport({ items }: { items: WardrobeItem[] }) {
           <Button variant="outline" onClick={share}><Share2 className="h-4 w-4" />Share image</Button>
         </>}
       </div>
+      <PublicShare items={picks} />
     </DialogContent>
   </Dialog>;
 }

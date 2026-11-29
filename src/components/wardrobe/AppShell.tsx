@@ -1,6 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { Shirt, LayoutGrid, Sun, LineChart, Settings, Layers } from "lucide-react";
+import { Shirt, LayoutGrid, Sun, LineChart, Settings, Layers, Wrench } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/auth";
@@ -12,7 +12,7 @@ const NAV = [
   { to: "/capsules", label: "Capsules", icon: Layers },
   { to: "/looks", label: "Looks", icon: LayoutGrid },
   { to: "/insights", label: "Insights", icon: LineChart },
-  { to: "/settings", label: "Settings", icon: Settings },
+  { to: "/tools", label: "Tools", icon: Wrench },
 ] as const;
 
 export function AppShell({ children }: { children: ReactNode }) {
@@ -31,7 +31,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               <div className="font-serif text-lg font-semibold">Wardrobe Whisper</div>
             </div>
           </Link>
-          <nav className="hidden items-center gap-1 lg:flex">
+          <nav className="hidden items-center gap-1 xl:flex">
             {NAV.map((n) => {
               const active = n.to === "/" ? pathname === "/" : pathname.startsWith(n.to);
               return (
@@ -62,7 +62,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       </main>
 
       {/* mobile bottom nav */}
-      <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-border/60 bg-background/95 backdrop-blur-md lg:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-border/60 bg-background/95 backdrop-blur-md xl:hidden">
         <div className="mx-auto grid max-w-6xl grid-cols-6">
           {NAV.map((n) => {
             const active = n.to === "/" ? pathname === "/" : pathname.startsWith(n.to);

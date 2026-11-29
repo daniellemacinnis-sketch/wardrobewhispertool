@@ -6,6 +6,7 @@ import { Sparkles, RefreshCcw, Bookmark, CheckCircle2 } from "lucide-react";
 import { AppShell } from "@/components/wardrobe/AppShell";
 import { OutfitCard } from "@/components/wardrobe/OutfitCard";
 import { WeekPlanner } from "@/components/wardrobe/WeekPlanner";
+import { SavePrintCard } from '@/components/wardrobe/SavePrintCard';
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Toaster } from "@/components/ui/sonner";
@@ -130,6 +131,7 @@ function Dashboard() {
               <div className="space-y-4">
                 <OutfitCard outfit={outfit} itemsById={itemsById} />
                 <div className="flex flex-wrap gap-2">
+                  <SavePrintCard outfit={outfit} />
                   <Button variant="secondary" onClick={suggest}>
                     <RefreshCcw className="mr-2 h-4 w-4" /> Try another
                   </Button>

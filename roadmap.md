@@ -1,5 +1,10 @@
 # Current request
-- [x] Add login, editable profiles and private account-based wardrobe saving.
-- [x] Export wardrobe boards for friends and social media.
-- [x] Focus on login, saving and sharing; leave the uploaded five-feature brief for later.
-- [x] Verify changes and apply the required security update.
+- [x] Public opt-in wardrobe showcase with the Hey girl greeting and revocable sharing.
+- [x] Missing-piece finder with country-specific retailer links and search options; retailer sites checked.
+- [x] Pinterest saved-link collections with notes, sharing and account persistence.
+- [x] Instagram saved-account/post collections with commentary and account persistence.
+- [ ] Automatic Pinterest account/pin import: waits for the user's custom-connection choice and provider-approved credentials.
+- [ ] Automatic Instagram feed: personal following feeds are unsupported by Meta; professional-account integration waits for the user's choice and provider credentials.
+- [x] Saved printable A5 outfit and favourite-piece cards.
+- [x] Ten-style picker, influences, inspiration links and drag-to-add wishlist.
+- [x] Test private/public sharing, saved tools and exports on desktop and phone.

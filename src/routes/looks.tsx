@@ -8,6 +8,7 @@ import { OutfitCard } from "@/components/wardrobe/OutfitCard";
 import { Button } from "@/components/ui/button";
 import { Toaster } from "@/components/ui/sonner";
 import { useHistory, useWardrobe } from "@/lib/wardrobe/store";
+import { SavePrintCard } from '@/components/wardrobe/SavePrintCard';
 
 export const Route = createFileRoute("/looks")({
   head: () => ({
@@ -72,7 +73,8 @@ function LooksPage() {
             {sortedSaved.map((e) => (
               <div key={e.outfit.id} className="space-y-2">
                 <OutfitCard outfit={e.outfit} itemsById={itemsById} />
-                <div className="flex justify-end gap-1">
+                <div className="flex flex-wrap justify-end gap-1">
+                  <SavePrintCard outfit={e.outfit} />
                   <Button
                     size="sm"
                     variant="ghost"

@@ -1,0 +1,23 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { useRef,useState } from 'react';
+import { Printer,Download,Trash2,Plus,Loader2 } from 'lucide-react';
+import { AppShell } from '@/components/wardrobe/AppShell';
+import { ToolHeader } from '@/components/wardrobe/ToolHeader';
+import { GarmentVisual } from '@/components/wardrobe/GarmentVisual';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Toaster } from '@/components/ui/sonner';
+import { useToolState,type PrintCard } from '@/lib/wardrobe/tools';
+import { useWardrobe } from '@/lib/wardrobe/store';
+import { createA5Pdf } from '@/lib/wardrobe/print';
+import { downloadBlob } from '@/lib/wardrobe/export';
+import { pageMeta } from '@/lib/wardrobe/meta';
+import type { WardrobeItem } from '@/lib/wardrobe/types';
+export const Route=createFileRoute('/cards')({head:()=>pageMeta('A5 outfit cards','Save favourite outfits and wardrobe pieces as full-colour, print-ready A5 PDFs.'),component:Cards});
+function Cards(){const {items}=useWardrobe();const [cards,setCards]=useToolState<PrintCard[]>('ww:print-cards:v1',[]);const [title,setTitle]=useState('Favourite pieces');const [ids,setIds]=useState<string[]>([]);return <AppShell><Toaster/><ToolHeader title="A5 outfit cards" subtitle="A collection of looks to keep, carry or pin to the wall."/><section className="mb-8 border-y border-border py-6"><h2 className="font-serif text-xl">Make a piece card</h2><Input aria-label="Card title" className="mt-4 max-w-sm" value={title} onChange={e=>setTitle(e.target.value)} maxLength={70}/><div className="mt-4 grid max-h-48 grid-cols-2 gap-2 overflow-y-auto sm:grid-cols-3">{items.filter(i=>i.favorite).map(item=><label className="flex items-center gap-2 text-sm" key={item.id}><Checkbox checked={ids.includes(item.id)} onCheckedChange={checked=>setIds(checked?[...ids,item.id]:ids.filter(id=>id!==item.id))}/>{item.name}</label>)}</div>{!items.some(i=>i.favorite)&&<p className="mt-4 text-sm text-muted-foreground">Favourite a few wardrobe pieces to make a card, or save an outfit board as an A5 card.</p>}<Button className="mt-4" disabled={!ids.length||!title.trim()} onClick={()=>{setCards([{id:crypto.randomUUID(),title:title.trim(),itemIds:ids,rationale:''},...cards]);setIds([]);}}><Plus className="h-4 w-4"/>Save card</Button></section><div className="grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">{cards.map(card=><Card key={card.id} card={card} items={items.filter(i=>card.itemIds.includes(i.id))} remove={()=>setCards(cards.filter(c=>c.id!==card.id))}/>)}</div>{!cards.length&&<p className="py-6 font-serif text-xl">Your card collection is waiting for its first look.</p>}</AppShell>}
+function Card({card,items,remove}:{card:PrintCard;items:WardrobeItem[];remove:()=>void}){
+ const board=useRef<HTMLDivElement>(null);const [blob,setBlob]=useState<Blob|null>(null);const [busy,setBusy]=useState(false);const [error,setError]=useState('');
+ const prepare=async()=>{if(!board.current)return;setBusy(true);setError('');try{setBlob(await createA5Pdf(card.title,items,board.current,card.rationale));}catch(e){setError(e instanceof Error?e.message:'PDF failed.');}finally{setBusy(false);}};
+ return <article className="rounded-lg border border-border bg-card p-4"><div className="flex items-start justify-between gap-2"><h2 className="break-words font-serif text-xl">{card.title}</h2><Button size="icon" variant="ghost" aria-label={`Remove card ${card.title}`} onClick={remove}><Trash2 className="h-4 w-4"/></Button></div><p className="mt-1 text-xs text-muted-foreground">A5 · 148 × 210 mm · full colour</p><div ref={board} className="mt-4 grid grid-cols-3 gap-2">{items.map(item=><div key={item.id} data-export-piece><GarmentVisual item={item}/><p className="mt-1 text-[10px]">{item.name}</p></div>)}</div>{card.rationale&&<p className="mt-4 text-xs text-muted-foreground">{card.rationale}</p>}{error&&<p role="alert" className="mt-3 text-sm text-destructive">{error}</p>}<Button className="mt-5" variant="outline" disabled={!items.length||busy} onClick={()=>{if(blob)downloadBlob(blob,`${card.title.replace(/[^a-z0-9]+/gi,'-')}-A5.pdf`);else void prepare();}}>{busy?<Loader2 className="h-4 w-4 animate-spin"/>:blob?<Download className="h-4 w-4"/>:<Printer className="h-4 w-4"/>}{busy?'Preparing…':blob?'Download A5 PDF':'Prepare A5 PDF'}</Button></article>;
+}

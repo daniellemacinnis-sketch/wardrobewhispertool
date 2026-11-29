@@ -12,14 +12,23 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CapsulesRouteImport } from './routes/capsules'
+import { Route as CardsRouteImport } from './routes/cards'
 import { Route as InsightsRouteImport } from './routes/insights'
+import { Route as InstagramRouteImport } from './routes/instagram'
 import { Route as LooksRouteImport } from './routes/looks'
+import { Route as PinterestRouteImport } from './routes/pinterest'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as ShoppingRouteImport } from './routes/shopping'
+import { Route as ShowcaseRouteImport } from './routes/showcase'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as StyleRouteImport } from './routes/style'
+import { Route as ToolsRouteImport } from './routes/tools'
 import { Route as WardrobeRouteImport } from './routes/wardrobe'
 import { Route as ApiEnhanceRouteImport } from './routes/api/enhance'
 import { Route as ShareCapsuleRouteImport } from './routes/share.capsule'
+import { Route as ShowcaseIndexRouteImport } from './routes/showcase.index'
+import { Route as ShowcaseIdRouteImport } from './routes/showcase.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -36,14 +45,29 @@ const CapsulesRoute = CapsulesRouteImport.update({
   path: '/capsules',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CardsRoute = CardsRouteImport.update({
+  id: '/cards',
+  path: '/cards',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const InsightsRoute = InsightsRouteImport.update({
   id: '/insights',
   path: '/insights',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InstagramRoute = InstagramRouteImport.update({
+  id: '/instagram',
+  path: '/instagram',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LooksRoute = LooksRouteImport.update({
   id: '/looks',
   path: '/looks',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PinterestRoute = PinterestRouteImport.update({
+  id: '/pinterest',
+  path: '/pinterest',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
@@ -56,9 +80,29 @@ const SettingsRoute = SettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShoppingRoute = ShoppingRouteImport.update({
+  id: '/shopping',
+  path: '/shopping',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShowcaseRoute = ShowcaseRouteImport.update({
+  id: '/showcase',
+  path: '/showcase',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StyleRoute = StyleRouteImport.update({
+  id: '/style',
+  path: '/style',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ToolsRoute = ToolsRouteImport.update({
+  id: '/tools',
+  path: '/tools',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WardrobeRoute = WardrobeRouteImport.update({
@@ -76,46 +120,82 @@ const ShareCapsuleRoute = ShareCapsuleRouteImport.update({
   path: '/share/capsule',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShowcaseIndexRoute = ShowcaseIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ShowcaseRoute,
+} as any)
+const ShowcaseIdRoute = ShowcaseIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ShowcaseRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/capsules': typeof CapsulesRoute
+  '/cards': typeof CardsRoute
   '/insights': typeof InsightsRoute
+  '/instagram': typeof InstagramRoute
   '/looks': typeof LooksRoute
+  '/pinterest': typeof PinterestRoute
   '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
+  '/shopping': typeof ShoppingRoute
+  '/showcase': typeof ShowcaseRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/style': typeof StyleRoute
+  '/tools': typeof ToolsRoute
   '/wardrobe': typeof WardrobeRoute
   '/api/enhance': typeof ApiEnhanceRoute
   '/share/capsule': typeof ShareCapsuleRoute
+  '/showcase/$id': typeof ShowcaseIdRoute
+  '/showcase/': typeof ShowcaseIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/capsules': typeof CapsulesRoute
+  '/cards': typeof CardsRoute
   '/insights': typeof InsightsRoute
+  '/instagram': typeof InstagramRoute
   '/looks': typeof LooksRoute
+  '/pinterest': typeof PinterestRoute
   '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
+  '/shopping': typeof ShoppingRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/style': typeof StyleRoute
+  '/tools': typeof ToolsRoute
   '/wardrobe': typeof WardrobeRoute
   '/api/enhance': typeof ApiEnhanceRoute
   '/share/capsule': typeof ShareCapsuleRoute
+  '/showcase/$id': typeof ShowcaseIdRoute
+  '/showcase': typeof ShowcaseIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/capsules': typeof CapsulesRoute
+  '/cards': typeof CardsRoute
   '/insights': typeof InsightsRoute
+  '/instagram': typeof InstagramRoute
   '/looks': typeof LooksRoute
+  '/pinterest': typeof PinterestRoute
   '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
+  '/shopping': typeof ShoppingRoute
+  '/showcase': typeof ShowcaseRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/style': typeof StyleRoute
+  '/tools': typeof ToolsRoute
   '/wardrobe': typeof WardrobeRoute
   '/api/enhance': typeof ApiEnhanceRoute
   '/share/capsule': typeof ShareCapsuleRoute
+  '/showcase/$id': typeof ShowcaseIdRoute
+  '/showcase/': typeof ShowcaseIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -123,51 +203,84 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/capsules'
+    | '/cards'
     | '/insights'
+    | '/instagram'
     | '/looks'
+    | '/pinterest'
     | '/reset-password'
     | '/settings'
+    | '/shopping'
+    | '/showcase'
     | '/sitemap.xml'
+    | '/style'
+    | '/tools'
     | '/wardrobe'
     | '/api/enhance'
     | '/share/capsule'
+    | '/showcase/$id'
+    | '/showcase/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/auth'
     | '/capsules'
+    | '/cards'
     | '/insights'
+    | '/instagram'
     | '/looks'
+    | '/pinterest'
     | '/reset-password'
     | '/settings'
+    | '/shopping'
     | '/sitemap.xml'
+    | '/style'
+    | '/tools'
     | '/wardrobe'
     | '/api/enhance'
     | '/share/capsule'
+    | '/showcase/$id'
+    | '/showcase'
   id:
     | '__root__'
     | '/'
     | '/auth'
     | '/capsules'
+    | '/cards'
     | '/insights'
+    | '/instagram'
     | '/looks'
+    | '/pinterest'
     | '/reset-password'
     | '/settings'
+    | '/shopping'
+    | '/showcase'
     | '/sitemap.xml'
+    | '/style'
+    | '/tools'
     | '/wardrobe'
     | '/api/enhance'
     | '/share/capsule'
+    | '/showcase/$id'
+    | '/showcase/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthRoute: typeof AuthRoute
   CapsulesRoute: typeof CapsulesRoute
+  CardsRoute: typeof CardsRoute
   InsightsRoute: typeof InsightsRoute
+  InstagramRoute: typeof InstagramRoute
   LooksRoute: typeof LooksRoute
+  PinterestRoute: typeof PinterestRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SettingsRoute: typeof SettingsRoute
+  ShoppingRoute: typeof ShoppingRoute
+  ShowcaseRoute: typeof ShowcaseRouteWithChildren
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  StyleRoute: typeof StyleRoute
+  ToolsRoute: typeof ToolsRoute
   WardrobeRoute: typeof WardrobeRoute
   ApiEnhanceRoute: typeof ApiEnhanceRoute
   ShareCapsuleRoute: typeof ShareCapsuleRoute
@@ -196,6 +309,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CapsulesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cards': {
+      id: '/cards'
+      path: '/cards'
+      fullPath: '/cards'
+      preLoaderRoute: typeof CardsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/insights': {
       id: '/insights'
       path: '/insights'
@@ -203,11 +323,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InsightsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/instagram': {
+      id: '/instagram'
+      path: '/instagram'
+      fullPath: '/instagram'
+      preLoaderRoute: typeof InstagramRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/looks': {
       id: '/looks'
       path: '/looks'
       fullPath: '/looks'
       preLoaderRoute: typeof LooksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pinterest': {
+      id: '/pinterest'
+      path: '/pinterest'
+      fullPath: '/pinterest'
+      preLoaderRoute: typeof PinterestRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -224,11 +358,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/shopping': {
+      id: '/shopping'
+      path: '/shopping'
+      fullPath: '/shopping'
+      preLoaderRoute: typeof ShoppingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/showcase': {
+      id: '/showcase'
+      path: '/showcase'
+      fullPath: '/showcase'
+      preLoaderRoute: typeof ShowcaseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sitemap.xml': {
       id: '/sitemap.xml'
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/style': {
+      id: '/style'
+      path: '/style'
+      fullPath: '/style'
+      preLoaderRoute: typeof StyleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools': {
+      id: '/tools'
+      path: '/tools'
+      fullPath: '/tools'
+      preLoaderRoute: typeof ToolsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/wardrobe': {
@@ -252,18 +414,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShareCapsuleRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/showcase/': {
+      id: '/showcase/'
+      path: '/'
+      fullPath: '/showcase/'
+      preLoaderRoute: typeof ShowcaseIndexRouteImport
+      parentRoute: typeof ShowcaseRoute
+    }
+    '/showcase/$id': {
+      id: '/showcase/$id'
+      path: '/$id'
+      fullPath: '/showcase/$id'
+      preLoaderRoute: typeof ShowcaseIdRouteImport
+      parentRoute: typeof ShowcaseRoute
+    }
   }
 }
+
+interface ShowcaseRouteChildren {
+  ShowcaseIdRoute: typeof ShowcaseIdRoute
+  ShowcaseIndexRoute: typeof ShowcaseIndexRoute
+}
+
+const ShowcaseRouteChildren: ShowcaseRouteChildren = {
+  ShowcaseIdRoute: ShowcaseIdRoute,
+  ShowcaseIndexRoute: ShowcaseIndexRoute,
+}
+
+const ShowcaseRouteWithChildren = ShowcaseRoute._addFileChildren(
+  ShowcaseRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthRoute: AuthRoute,
   CapsulesRoute: CapsulesRoute,
+  CardsRoute: CardsRoute,
   InsightsRoute: InsightsRoute,
+  InstagramRoute: InstagramRoute,
   LooksRoute: LooksRoute,
+  PinterestRoute: PinterestRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SettingsRoute: SettingsRoute,
+  ShoppingRoute: ShoppingRoute,
+  ShowcaseRoute: ShowcaseRouteWithChildren,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  StyleRoute: StyleRoute,
+  ToolsRoute: ToolsRoute,
   WardrobeRoute: WardrobeRoute,
   ApiEnhanceRoute: ApiEnhanceRoute,
   ShareCapsuleRoute: ShareCapsuleRoute,

@@ -35,6 +35,30 @@ export type Database = {
         }
         Relationships: []
       }
+      wardrobe_shares: {
+        Row: {
+          created_at: string
+          id: string
+          items: Json
+          title: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          items?: Json
+          title: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          items?: Json
+          title?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       wardrobes: {
         Row: {
           contents: Json

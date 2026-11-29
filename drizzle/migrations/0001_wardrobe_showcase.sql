@@ -1,0 +1,10 @@
+CREATE TABLE public.wardrobe_shares (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid NOT NULL, title text NOT NULL, items jsonb NOT NULL DEFAULT '[]'::jsonb, created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT (id,title,items,created_at) ON public.wardrobe_shares TO anon;
+GRANT SELECT,INSERT,UPDATE,DELETE ON public.wardrobe_shares TO authenticated;
+GRANT ALL ON public.wardrobe_shares TO service_role;
+ALTER TABLE public.wardrobe_shares ENABLE ROW LEVEL SECURITY;
+CREATE POLICY share_read ON public.wardrobe_shares FOR SELECT TO anon,authenticated USING (true);
+CREATE POLICY share_insert ON public.wardrobe_shares FOR INSERT TO authenticated WITH CHECK (user_id=(select auth.uid()));
+CREATE POLICY share_update ON public.wardrobe_shares FOR UPDATE TO authenticated USING (user_id=(select auth.uid())) WITH CHECK (user_id=(select auth.uid()));
+CREATE POLICY share_delete ON public.wardrobe_shares FOR DELETE TO authenticated USING (user_id=(select auth.uid()));
+CREATE INDEX share_owner_created ON public.wardrobe_shares(user_id,created_at desc);

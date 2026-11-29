@@ -19,6 +19,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { usePreferences } from "@/lib/wardrobe/store";
 import type { Weather } from "@/lib/wardrobe/types";
 import { AccountPanel } from "@/components/wardrobe/AccountPanel";
+import { ManageShares } from '@/components/wardrobe/ManageShares';
 
 export const Route = createFileRoute("/settings")({
   head: () => ({
@@ -75,6 +76,7 @@ function SettingsPage() {
 
       <div className="mt-8 space-y-5">
         <AccountPanel />
+        <ManageShares />
         <Card title="Preferred colours" description="Suggestions lean towards these.">
           <div className="flex flex-wrap gap-2">
             {prefs.preferredColors.map((c) => (
