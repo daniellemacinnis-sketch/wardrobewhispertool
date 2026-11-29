@@ -1,4 +1,5 @@
 # Current request
+- [x] Keep Pinterest and shop inspiration interactions inside the app using local details panels; verified style, saved Pinterest and retailer panels open without new tabs, with no phone overflow or runtime errors.
 - [x] Published the user's saved five-piece Smoke capsule; verified all five pieces and the Hey girl greeting as a signed-out friend, plus the public showcase listing.
 - [ ] Make the Smoke showcase available on the live website: current live version returns 404 for showcase pages; waiting for the user to publish the latest app.
 - [x] User reaffirmed manual Pinterest sharing after reviewing custom setup; no Pinterest account connection or automatic posting requested now.

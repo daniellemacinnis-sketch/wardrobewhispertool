@@ -19,3 +19,4 @@
 - Showcase rows default to unpublished; public reads require publication consent, while owners retain read access to their own rows, so private drafts cannot leak.
 - Printable collections persist item references and generate an A5 PDF on demand, using the current signed photos instead of storing expired image URLs.
 - Style quiz answers stay in the private account store; a pure scoring module ranks the shared ten-style catalogue and complete generator candidates without treating wishlist items as owned.
+- Use a shared local inspiration-details dialog for social and retailer sources; never iframe blocked websites or imply saved notes are live provider content.
