@@ -4,8 +4,18 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useRouter } from '@tanstack/react-router';
 import { supabase } from '@/integrations/supabase/client';
 import { flushAccount, initializeAccount, refreshAccountPhotos, useAccountState } from '@/lib/wardrobe/account-store';
+import { deleteMyAccount, recordAccountActivity } from '@/lib/wardrobe/account.functions';
+import { captureFirstLandingAttribution, completePendingSocialSignup } from '@/lib/wardrobe/signup';
 
-const AuthContext = createContext<{ user: User | null; loading: boolean; recovery: boolean; signOut: () => Promise<void> }>({ user: null, loading: true, recovery: false, signOut: async () => {} });
+type AuthContextValue = {
+  user: User | null;
+  loading: boolean;
+  recovery: boolean;
+  signOut: () => Promise<void>;
+  deleteAccount: () => Promise<void>;
+};
+
+const AuthContext = createContext<AuthContextValue>({ user: null, loading: true, recovery: false, signOut: async () => {}, deleteAccount: async () => {} });
 export const useAuth = () => useContext(AuthContext);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -16,6 +26,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient();
   const router = useRouter();
   useEffect(() => {
+    captureFirstLandingAttribution();
     setRecovery(new URLSearchParams(window.location.hash.slice(1)).get('type') === 'recovery');
     let live = true;
     let sequence = 0;
@@ -25,6 +36,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (!live || request !== sequence) return;
       setUser(data.user); setLoading(false);
       await initializeAccount(data.user?.id ?? null);
+      if (!live || !data.user || request !== sequence) return;
+      const today = new Date().toISOString().slice(0, 10);
+      const activityKey = `ww:activity:${data.user.id}`;
+      if (window.localStorage.getItem(activityKey) !== today) {
+        try {
+          await recordAccountActivity();
+          window.localStorage.setItem(activityKey, today);
+        } catch {
+          // A failed activity ping must never prevent access to the wardrobe.
+        }
+      }
+      await completePendingSocialSignup(data.user.id);
     };
     void refresh();
     const { data: subscription } = supabase.auth.onAuthStateChange((event) => {
@@ -52,5 +75,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await initializeAccount(null);
     await router.navigate({ to: '/auth', replace: true });
   };
-  return <AuthContext.Provider value={{ user, loading, recovery, signOut }}>{children}</AuthContext.Provider>;
+  const deleteAccount = async () => {
+    await flushAccount();
+    await deleteMyAccount();
+    await queryClient.cancelQueries();
+    queryClient.clear();
+    await supabase.auth.signOut({ scope: 'local' }).catch(() => {});
+    setUser(null);
+    setRecovery(false);
+    await initializeAccount(null);
+    await router.navigate({ to: '/auth', replace: true });
+  };
+  return <AuthContext.Provider value={{ user, loading, recovery, signOut, deleteAccount }}>{children}</AuthContext.Provider>;
 }

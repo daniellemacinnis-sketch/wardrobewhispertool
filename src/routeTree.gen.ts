@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CapsulesRouteImport } from './routes/capsules'
 import { Route as CardsRouteImport } from './routes/cards'
@@ -17,6 +18,7 @@ import { Route as InsightsRouteImport } from './routes/insights'
 import { Route as InstagramRouteImport } from './routes/instagram'
 import { Route as LooksRouteImport } from './routes/looks'
 import { Route as PinterestRouteImport } from './routes/pinterest'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as QuizRouteImport } from './routes/quiz'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SettingsRouteImport } from './routes/settings'
@@ -30,10 +32,15 @@ import { Route as ApiEnhanceRouteImport } from './routes/api/enhance'
 import { Route as ShareCapsuleRouteImport } from './routes/share.capsule'
 import { Route as ShowcaseIndexRouteImport } from './routes/showcase.index'
 import { Route as ShowcaseIdRouteImport } from './routes/showcase.$id'
+import { Route as AuthenticatedAdminSignupsRouteImport } from './routes/_authenticated/admin/signups'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -69,6 +76,11 @@ const LooksRoute = LooksRouteImport.update({
 const PinterestRoute = PinterestRouteImport.update({
   id: '/pinterest',
   path: '/pinterest',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const QuizRoute = QuizRouteImport.update({
@@ -136,6 +148,12 @@ const ShowcaseIdRoute = ShowcaseIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => ShowcaseRoute,
 } as any)
+const AuthenticatedAdminSignupsRoute =
+  AuthenticatedAdminSignupsRouteImport.update({
+    id: '/admin/signups',
+    path: '/admin/signups',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -146,6 +164,7 @@ export interface FileRoutesByFullPath {
   '/instagram': typeof InstagramRoute
   '/looks': typeof LooksRoute
   '/pinterest': typeof PinterestRoute
+  '/privacy': typeof PrivacyRoute
   '/quiz': typeof QuizRoute
   '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
@@ -159,6 +178,7 @@ export interface FileRoutesByFullPath {
   '/share/capsule': typeof ShareCapsuleRoute
   '/showcase/$id': typeof ShowcaseIdRoute
   '/showcase/': typeof ShowcaseIndexRoute
+  '/admin/signups': typeof AuthenticatedAdminSignupsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -169,6 +189,7 @@ export interface FileRoutesByTo {
   '/instagram': typeof InstagramRoute
   '/looks': typeof LooksRoute
   '/pinterest': typeof PinterestRoute
+  '/privacy': typeof PrivacyRoute
   '/quiz': typeof QuizRoute
   '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
@@ -181,10 +202,12 @@ export interface FileRoutesByTo {
   '/share/capsule': typeof ShareCapsuleRoute
   '/showcase/$id': typeof ShowcaseIdRoute
   '/showcase': typeof ShowcaseIndexRoute
+  '/admin/signups': typeof AuthenticatedAdminSignupsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/capsules': typeof CapsulesRoute
   '/cards': typeof CardsRoute
@@ -192,6 +215,7 @@ export interface FileRoutesById {
   '/instagram': typeof InstagramRoute
   '/looks': typeof LooksRoute
   '/pinterest': typeof PinterestRoute
+  '/privacy': typeof PrivacyRoute
   '/quiz': typeof QuizRoute
   '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
@@ -205,6 +229,7 @@ export interface FileRoutesById {
   '/share/capsule': typeof ShareCapsuleRoute
   '/showcase/$id': typeof ShowcaseIdRoute
   '/showcase/': typeof ShowcaseIndexRoute
+  '/_authenticated/admin/signups': typeof AuthenticatedAdminSignupsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -217,6 +242,7 @@ export interface FileRouteTypes {
     | '/instagram'
     | '/looks'
     | '/pinterest'
+    | '/privacy'
     | '/quiz'
     | '/reset-password'
     | '/settings'
@@ -230,6 +256,7 @@ export interface FileRouteTypes {
     | '/share/capsule'
     | '/showcase/$id'
     | '/showcase/'
+    | '/admin/signups'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -240,6 +267,7 @@ export interface FileRouteTypes {
     | '/instagram'
     | '/looks'
     | '/pinterest'
+    | '/privacy'
     | '/quiz'
     | '/reset-password'
     | '/settings'
@@ -252,9 +280,11 @@ export interface FileRouteTypes {
     | '/share/capsule'
     | '/showcase/$id'
     | '/showcase'
+    | '/admin/signups'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/auth'
     | '/capsules'
     | '/cards'
@@ -262,6 +292,7 @@ export interface FileRouteTypes {
     | '/instagram'
     | '/looks'
     | '/pinterest'
+    | '/privacy'
     | '/quiz'
     | '/reset-password'
     | '/settings'
@@ -275,10 +306,12 @@ export interface FileRouteTypes {
     | '/share/capsule'
     | '/showcase/$id'
     | '/showcase/'
+    | '/_authenticated/admin/signups'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   CapsulesRoute: typeof CapsulesRoute
   CardsRoute: typeof CardsRoute
@@ -286,6 +319,7 @@ export interface RootRouteChildren {
   InstagramRoute: typeof InstagramRoute
   LooksRoute: typeof LooksRoute
   PinterestRoute: typeof PinterestRoute
+  PrivacyRoute: typeof PrivacyRoute
   QuizRoute: typeof QuizRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SettingsRoute: typeof SettingsRoute
@@ -306,6 +340,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -355,6 +396,13 @@ declare module '@tanstack/react-router' {
       path: '/pinterest'
       fullPath: '/pinterest'
       preLoaderRoute: typeof PinterestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/quiz': {
@@ -448,8 +496,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShowcaseIdRouteImport
       parentRoute: typeof ShowcaseRoute
     }
+    '/_authenticated/admin/signups': {
+      id: '/_authenticated/admin/signups'
+      path: '/admin/signups'
+      fullPath: '/admin/signups'
+      preLoaderRoute: typeof AuthenticatedAdminSignupsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminSignupsRoute: typeof AuthenticatedAdminSignupsRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminSignupsRoute: AuthenticatedAdminSignupsRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
 interface ShowcaseRouteChildren {
   ShowcaseIdRoute: typeof ShowcaseIdRoute
@@ -467,6 +533,7 @@ const ShowcaseRouteWithChildren = ShowcaseRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   CapsulesRoute: CapsulesRoute,
   CardsRoute: CardsRoute,
@@ -474,6 +541,7 @@ const rootRouteChildren: RootRouteChildren = {
   InstagramRoute: InstagramRoute,
   LooksRoute: LooksRoute,
   PinterestRoute: PinterestRoute,
+  PrivacyRoute: PrivacyRoute,
   QuizRoute: QuizRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SettingsRoute: SettingsRoute,

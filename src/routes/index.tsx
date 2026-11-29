@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { Sparkles, RefreshCcw, Bookmark, CheckCircle2 } from "lucide-react";
 
@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Toaster } from "@/components/ui/sonner";
 import { cn } from "@/lib/utils";
+import { greetingForHour } from "@/lib/wardrobe/greeting";
 
 import { generateOutfit } from "@/lib/wardrobe/generator";
 import {
@@ -87,9 +88,7 @@ function Dashboard() {
     <AppShell>
       <Toaster />
       <section className="-mx-4 space-y-2 border-y border-secondary bg-secondary/50 px-4 py-6 sm:-mx-6 sm:px-6">
-        <div className="text-sm font-medium text-secondary-foreground">
-          Hey girl, watcha wearing today?
-        </div>
+        <TimeGreeting />
         <h1 className="font-serif text-3xl leading-tight sm:text-5xl">
           What should I wear today?
         </h1>
@@ -176,6 +175,17 @@ function Dashboard() {
 
     </AppShell>
   );
+}
+
+function TimeGreeting() {
+  const [greeting, setGreeting] = useState("Good morning");
+  useEffect(() => {
+    const update = () => setGreeting(greetingForHour(new Date().getHours()));
+    update();
+    const interval = window.setInterval(update, 60_000);
+    return () => window.clearInterval(interval);
+  }, []);
+  return <div className="text-sm font-medium text-secondary-foreground">{greeting}. Let&apos;s find something you&apos;ll love wearing today.</div>;
 }
 
 function EmptyDashboard() {

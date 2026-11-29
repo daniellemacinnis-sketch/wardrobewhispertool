@@ -22,6 +22,20 @@
       "when": 1795932018431,
       "tag": "0002_restrict_showcase_to_published_shares",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795979155748,
+      "tag": "0003_signup_tracking_and_admin_roles",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795979219929,
+      "tag": "0004_grant_signup_report_owner",
+      "breakpoints": true
     }
   ]
 }

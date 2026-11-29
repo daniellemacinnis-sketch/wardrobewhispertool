@@ -84,19 +84,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "A calm, grown-up styling app for Dan. Catalogue your wardrobe and get outfit suggestions tuned to occasion, weather and mood.",
+          "A calm, grown-up styling app. Catalogue your wardrobe and get outfit suggestions tuned to occasion, weather and mood.",
       },
       { name: "author", content: "Wardrobe Whisper" },
       { property: "og:title", content: "Wardrobe Whisper — What should I wear today?" },
       {
         property: "og:description",
         content:
-          "A calm, grown-up styling app for Dan. Catalogue your wardrobe and get outfit suggestions tuned to occasion, weather and mood.",
+          "A calm, grown-up styling app. Catalogue your wardrobe and get outfit suggestions tuned to occasion, weather and mood.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Wardrobe Whisper — What should I wear today?" },
-      { name: "twitter:description", content: "A calm, grown-up styling app for Dan. Catalogue your wardrobe and get outfit suggestions tuned to occasion, weather and mood." },
+      { name: "twitter:description", content: "A calm, grown-up styling app. Catalogue your wardrobe and get outfit suggestions tuned to occasion, weather and mood." },
     ],
     links: [
       {

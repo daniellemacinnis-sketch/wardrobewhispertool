@@ -1,27 +1,10 @@
 # Current request
-- [x] Made all ten home inspiration looks clothing-only 2026 trend flat lays with matching garment captions; verified every image, automatic rotation, phone layout, reduced-motion behaviour and no runtime errors.
-- [x] Show each saved Pinterest or Instagram link's own photo on the inspiration page instead of only a link; verified a real saved pin and the user's existing card, the photo inside the in-app details panel, phone width and three new preview tests.
-- [x] Home inspiration rotates through all ten styles using matching credited archive photos; verified automatic rotation, pause/play, previous/next wrap, every image, matching Explore link, phone width and reduced-motion behaviour.
-- [x] Added researched influencer recommendations under all ten styles with 20 credited archive images from Kate Waterhouse and Elle Ferguson; verified every image, style switching, in-app profiles, phone width and no runtime errors. Photos are featured examples rather than a gallery for every recommended creator.
-- [x] Prioritised Australian brands and retailers in every style, with international examples separately below; verified all ten styles, in-app sources, phone width and priority test.
-- [x] Added three researched clothing-brand examples with signature pieces and source details for each of the ten styles, noting brands can span styles; checked every style, in-app sources, phone width and no runtime errors.
-- [x] Composed A5 garments as worn with intentional overlap, neckline scarves, upper earrings and lower shoes; removed light image-edge backgrounds for clean overlaps. Verified six real saved garment cutouts, matching downloaded/rendered PDF, phone width, no runtime errors and 12 account/export tests.
-- [x] Added Missing pieces below the wishlist heading and per-piece search buttons; wishlist pieces appear in shopping with selected retailer queries ready. Verified a signed-in saved wishlist, in-app query panel, reload, phone width and eight tests; no live retailer products are loaded.
-- [x] Arranged saved A5 garments together without image labels, with names and styling text underneath; verified real saved cards, downloaded/rendered PDF, phone layout and 10 export/account tests.
-- [x] Home inspiration switches between Casual, Romantic and Boho pictures with matching style details; verified all three switches and Explore Boho opening the matching in-app style page, including phone layout.
-- [x] Refresh the home page with rose, olive, blue and yellow accents, six prominent styling shortcuts and three outfit inspiration pictures; checked desktop/phone layout, loaded images, quiz navigation and outfit suggestions.
-- [x] Keep Pinterest and shop inspiration interactions inside the app using local details panels; verified style, saved Pinterest and retailer panels open without new tabs, with no phone overflow or runtime errors.
-- [x] Published the user's saved five-piece Smoke capsule; verified all five pieces and the Hey girl greeting as a signed-out friend, plus the public showcase listing.
-- [ ] Make the Smoke showcase available on the live website: current live version returns 404 for showcase pages; waiting for the user to publish the latest app.
-- [x] User reaffirmed manual Pinterest sharing after reviewing custom setup; no Pinterest account connection or automatic posting requested now.
-- [x] User chose manual Pinterest and Instagram sharing; retain saved-link boards and downloadable outfit images, with no custom connections or automatic posting.
-- [x] Add a saved style quiz using the ten existing styles with wardrobe outfit recommendations; verified all ten matches, account answer persistence, saved Looks and phone layout.
-- [x] Fix selected showcase read-access finding; verified private defaults, owner access, deliberate public publication and revocation.
-- [x] Public opt-in wardrobe showcase with the Hey girl greeting and revocable sharing.
-- [x] Missing-piece finder with country-specific retailer links and search options; retailer sites checked.
-- [x] Pinterest saved-link collections with notes, sharing and account persistence.
-- [x] Instagram saved-account/post collections with commentary and account persistence.
-- [x] User chose saved links and boards; custom Pinterest and Instagram account connections are out of scope.
-- [x] Saved printable A5 outfit and favourite-piece cards.
-- [x] Ten-style picker, influences, inspiration links and drag-to-add wishlist.
-- [x] Test private/public sharing, saved tools and exports on desktop and phone.
+- [x] Use Wardrobe Whisper consistently and add the Small Biz Prompt Shop byline; project renamed, page/header/sign-in/card branding checked, byline opens the supplied site in a new tab.
+- [x] Track optional sign-up source answers, first-landing UTM values and email consent; owner-only /admin/signups report and CSV verified with dan@macinnismarketing.com.au, and non-admin access blocked with a temporary account.
+- [x] Label the signed-out sample wardrobe and prevent sample edits or resets; verified no guest add, edit, reset or favourite controls.
+- [x] Add the privacy page and working account/photo deletion; footer/sign-in links checked and temporary-account deletion completed without touching the owner's account.
+- [x] Make the Today greeting change with the visitor's local time; verified evening copy in the preview and hour boundaries in tests.
+- [x] Brand A5 cards and add Instagram Story PNG export; downloaded PNG verified at exactly 1080 × 1920 and A5 PDF verified with the brand and app address.
+- [x] Run TypeScript, all 32 tests, guest/owner/temporary-account preview flows and phone-width checks with no runtime errors.
+- [ ] Publish the completed changes after the user approves publishing.
+- [ ] Optional custom account-email templates await the user's choice about connecting smallbizpromptshop.com.au as a sending domain; the project itself has already been renamed Wardrobe Whisper, and no live confirmation email was sent during testing.

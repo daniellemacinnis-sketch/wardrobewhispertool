@@ -59,12 +59,16 @@ function useSubscription() {
 
 function ensureSeed() {
   if (typeof window === "undefined") return;
-  if (!window.localStorage.getItem(KEYS.seeded)) {
-    // On a seed-version bump, replace items with the new catalogue so users
-    // get the updated enhanced-flat-lay wardrobe automatically.
-    write(KEYS.items, SEED_ITEMS);
+  if (window.localStorage.getItem(KEYS.items) !== null) {
     window.localStorage.setItem(KEYS.seeded, "1");
+    return;
   }
+  write(KEYS.items, SEED_ITEMS);
+  window.localStorage.setItem(KEYS.seeded, "1");
+}
+
+export function canEditWardrobe(userId: string | null) {
+  return userId !== null;
 }
 
 export function useWardrobe() {
@@ -80,44 +84,49 @@ export function useWardrobe() {
   const items = ready && account.ready ? read<WardrobeItem[]>(KEYS.items, account.userId ? [] : SEED_ITEMS) : [];
 
   const addItem = useCallback((item: WardrobeItem) => {
+    if (!canEditWardrobe(account.userId)) return;
     const list = read<WardrobeItem[]>(KEYS.items, []);
     write(KEYS.items, [item, ...list]);
     emit();
-  }, []);
+  }, [account.userId]);
 
   const updateItem = useCallback((id: string, patch: Partial<WardrobeItem>) => {
+    if (!canEditWardrobe(account.userId)) return;
     const list = read<WardrobeItem[]>(KEYS.items, []);
     write(
       KEYS.items,
       list.map((it) => (it.id === id ? { ...it, ...patch } : it)),
     );
     emit();
-  }, []);
+  }, [account.userId]);
 
   const removeItem = useCallback((id: string) => {
+    if (!canEditWardrobe(account.userId)) return;
     const list = read<WardrobeItem[]>(KEYS.items, []);
     write(
       KEYS.items,
       list.filter((it) => it.id !== id),
     );
     emit();
-  }, []);
+  }, [account.userId]);
 
   const resetToSeed = useCallback(() => {
+    if (!canEditWardrobe(account.userId)) return;
     write(KEYS.items, SEED_ITEMS);
     emit();
-  }, []);
+  }, [account.userId]);
 
   const toggleFavorite = useCallback((id: string) => {
+    if (!canEditWardrobe(account.userId)) return;
     const list = read<WardrobeItem[]>(KEYS.items, []);
     write(
       KEYS.items,
       list.map((it) => (it.id === id ? { ...it, favorite: !it.favorite } : it)),
     );
     emit();
-  }, []);
+  }, [account.userId]);
 
-  return { items, ready: ready && account.ready, addItem, updateItem, removeItem, resetToSeed, toggleFavorite };
+  return { items, ready: ready && account.ready, readOnly: !canEditWardrobe(account.userId), addItem, updateItem, removeItem, resetToSeed, toggleFavorite };
 }
 
 export function useHistory() {

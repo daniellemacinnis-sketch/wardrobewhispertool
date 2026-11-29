@@ -8,6 +8,10 @@ import { useAuth } from '@/lib/auth';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { BrandByline } from '@/components/wardrobe/BrandByline';
+import { createSignupMetadata, HOW_HEARD_OPTIONS, savePendingSocialSignup } from '@/lib/wardrobe/signup';
 
 export const Route = createFileRoute('/auth')({
   head: () => ({ meta: [
@@ -26,6 +30,8 @@ function AuthPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
+  const [howHeard, setHowHeard] = useState('');
+  const [emailConsent, setEmailConsent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
@@ -38,7 +44,7 @@ function AuthPage() {
         if (result.error) throw result.error;
         setMessage('Check your email for a password reset link.');
       } else if (mode === 'signup') {
-        const result = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin, data: { display_name: name.trim() } } });
+        const result = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin, data: { display_name: name.trim(), ...createSignupMetadata(howHeard, emailConsent) } } });
         if (result.error) throw result.error;
         if (!result.data.session) setMessage('Check your email to confirm your account, then sign in.');
       } else {
@@ -51,6 +57,7 @@ function AuthPage() {
   const social = async (provider: 'google' | 'lovable') => {
     setBusy(true); setError('');
     try {
+      if (mode === 'signup') savePendingSocialSignup(howHeard, emailConsent);
       const result = await lovable.auth.signInWithOAuth(provider, { redirect_uri: `${window.location.origin}/auth` });
       if (result.error) throw result.error;
     } catch (e) { setError(e instanceof Error ? e.message : 'Could not sign in.'); }
@@ -58,7 +65,10 @@ function AuthPage() {
   };
   const switchMode = (next: typeof mode) => { setMode(next); setMessage(''); setError(''); };
   return <main className="mx-auto min-h-screen max-w-md px-6 py-12 sm:py-20">
-    <Link to="/" className="flex items-center gap-3 font-serif text-2xl"><Shirt className="h-7 w-7" />Wardrobe Whisper</Link>
+    <div>
+      <Link to="/" className="flex items-center gap-3 font-serif text-2xl"><Shirt className="h-7 w-7" />Wardrobe Whisper</Link>
+      <div className="ml-10 mt-1"><BrandByline /></div>
+    </div>
     <h1 className="mt-12 font-serif text-3xl">{mode === 'signup' ? 'Make it yours' : mode === 'forgot' ? 'Reset your password' : 'Welcome back'}</h1>
     <p className="mt-3 text-sm text-muted-foreground">Your wardrobe. Your favourites. Your next great look.</p>
     {mode !== 'forgot' && <div className="mt-8 space-y-3">
@@ -73,6 +83,19 @@ function AuthPage() {
       {mode === 'signup' && <div className="space-y-2"><Label htmlFor="name">Display name</Label><Input id="name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} maxLength={100} required /></div>}
       <div className="space-y-2"><Label htmlFor="email">Email</Label><Input id="email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} required /></div>
       {mode !== 'forgot' && <div className="space-y-2"><Label htmlFor="password">Password</Label><Input id="password" type="password" autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} value={password} onChange={(e) => setPassword(e.target.value)} minLength={8} required /></div>}
+      {mode === 'signup' && <>
+        <div className="space-y-2">
+          <Label htmlFor="how-heard">How did you hear about Wardrobe Whisper? <span className="font-normal text-muted-foreground">(optional)</span></Label>
+          <Select value={howHeard} onValueChange={setHowHeard}>
+            <SelectTrigger id="how-heard"><SelectValue placeholder="Choose an answer" /></SelectTrigger>
+            <SelectContent>{HOW_HEARD_OPTIONS.map((option) => <SelectItem key={option} value={option}>{option}</SelectItem>)}</SelectContent>
+          </Select>
+        </div>
+        <label htmlFor="email-consent" className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-muted-foreground">
+          <Checkbox id="email-consent" checked={emailConsent} onCheckedChange={(checked) => setEmailConsent(checked === true)} />
+          <span>Send me Wardrobe Whisper tips and new features. You can unsubscribe any time.</span>
+        </label>
+      </>}
       {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
       {message && <p role="status" className="text-sm text-accent-foreground">{message}</p>}
       <Button className="w-full" disabled={busy || loading} type="submit">{busy && <Loader2 className="h-4 w-4 animate-spin" />}{mode === 'signup' ? 'Create account' : mode === 'forgot' ? 'Send reset link' : 'Sign in'}</Button>
@@ -81,6 +104,9 @@ function AuthPage() {
       <Button variant="link" onClick={() => switchMode(mode === 'signin' ? 'signup' : 'signin')}>{mode === 'signin' ? 'Create an account' : 'Back to sign in'}</Button>
       {mode === 'signin' && <Button variant="link" onClick={() => switchMode('forgot')}>Forgot password?</Button>}
     </div>
-    <Button variant="ghost" asChild className="mt-8"><Link to="/wardrobe">Continue without an account</Link></Button>
+    <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+      <Button variant="ghost" asChild><Link to="/wardrobe">Continue without an account</Link></Button>
+      <Link to="/privacy" className="px-3 text-xs text-muted-foreground underline underline-offset-4">Privacy</Link>
+    </div>
   </main>;
 }

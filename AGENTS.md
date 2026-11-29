@@ -10,7 +10,8 @@
 <!-- LOVABLE:END -->
 
 - Wardrobe exports use a client-generated PNG with explicitly selected pieces and omit original photos and private notes, keeping sharing deliberate and portable.
-- Public screens retain device-only guest mode; authenticated wardrobe contents use an owner-only cloud row, while one-to-one display names and preferences live in profiles.
+- Public screens retain device-only guest mode, but the signed-out sample wardrobe is read-only; authenticated wardrobe contents use an owner-only cloud row, while one-to-one display names and preferences live in profiles.
+- Signup attribution, email consent and daily activity are private account records; role-checked server functions produce the owner-only signup report and CSV, and self-deletion removes account rows and private photos.
 - A single root auth provider owns identity transitions and account hydration; account data stays in memory and is cleared on sign-out to avoid leaking another person's wardrobe on shared devices.
 - Store originals and enhanced uploads in an owner-scoped private image bucket; persist paths and regenerate temporary image URLs when loading account data.
 - Keep Bun-run account isolation and export-selection tests in tests/ outside the browser TypeScript compilation, because the test runtime is not an app dependency.

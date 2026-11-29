@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/auth";
 import { initializeAccount, retryAccountSave, useAccountState } from "@/lib/wardrobe/account-store";
+import { BrandByline } from "./BrandByline";
 
 const NAV = [
   { to: "/", label: "Today", icon: Sun },
@@ -23,14 +24,15 @@ export function AppShell({ children }: { children: ReactNode }) {
     <div className="min-h-screen bg-background text-foreground">
       <header className="sticky top-0 z-30 border-b border-border/60 bg-background/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
-          <Link to="/" className="flex items-center gap-2">
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-primary text-primary-foreground shadow-soft">
+          <div className="flex items-center gap-2">
+            <Link to="/" aria-label="Wardrobe Whisper home" className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-primary text-primary-foreground shadow-soft">
               <Shirt className="h-4 w-4" />
-            </span>
+            </Link>
             <div className="leading-tight">
-              <div className="font-serif text-lg font-semibold">Wardrobe Whisper</div>
+              <Link to="/" className="block font-serif text-lg font-semibold">Wardrobe Whisper</Link>
+              <BrandByline />
             </div>
-          </Link>
+          </div>
           <nav className="hidden items-center gap-1 xl:flex">
             {NAV.map((n) => {
               const active = n.to === "/" ? pathname === "/" : pathname.startsWith(n.to);
@@ -54,12 +56,17 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 pb-32 pt-6 sm:px-6 sm:pt-10">
+      <main className="mx-auto max-w-6xl px-4 pb-20 pt-6 sm:px-6 sm:pt-10">
         {user && <div className="mb-4 flex flex-wrap items-center gap-2 text-xs text-muted-foreground" role="status">
           {account.error ? <><span className="text-destructive">{account.error}</span><Button size="sm" variant="outline" onClick={() => { void (account.ready ? retryAccountSave() : initializeAccount(user.id)).catch(() => {}); }}>Retry</Button></> : !account.ready ? 'Loading your wardrobe…' : account.saving ? 'Saving to your account…' : 'Saved to your account'}
         </div>}
         {account.ready ? children : <p className="py-8 text-sm text-muted-foreground">Loading wardrobe…</p>}
       </main>
+
+      <footer className="mx-auto mb-20 flex max-w-6xl flex-wrap items-center justify-between gap-3 border-t border-border px-4 py-6 text-xs text-muted-foreground sm:px-6 xl:mb-0">
+        <span>Wardrobe Whisper</span>
+        <Link to="/privacy" className="underline underline-offset-4 hover:text-foreground">Privacy</Link>
+      </footer>
 
       {/* mobile bottom nav */}
       <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-border/60 bg-background/95 backdrop-blur-md xl:hidden">

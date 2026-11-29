@@ -15,6 +15,7 @@ mock.module('@/integrations/supabase/client', () => ({ supabase: {
 
 const { accountRead, accountWrite, flushAccount, initializeAccount } = await import('../src/lib/wardrobe/account-store');
 const { exportSelection } = await import('../src/lib/wardrobe/export');
+const { canEditWardrobe } = await import('../src/lib/wardrobe/store');
 
 beforeEach(async () => {
   writes.length = 0;
@@ -46,6 +47,11 @@ test('sign-out never copies the private wardrobe to device guest storage', async
   await flushAccount();
   await initializeAccount(null);
   expect(guestWrites).toEqual([]);
+});
+
+test('signed-out sample wardrobes are read-only and account wardrobes are editable', () => {
+  expect(canEditWardrobe(null)).toBe(false);
+  expect(canEditWardrobe('owner-a')).toBe(true);
 });
 
 test('exports contain only explicitly selected pieces', () => {

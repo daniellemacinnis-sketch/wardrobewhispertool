@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Plus, Trash2, Pencil, RotateCcw, Upload, Sparkles, Loader2, RefreshCw, Heart } from "lucide-react";
 import { toast } from "sonner";
@@ -44,12 +44,12 @@ export const Route = createFileRoute("/wardrobe")({
       { title: "Wardrobe — Wardrobe Whisper" },
       {
         name: "description",
-        content: "Every piece Dan owns, presented as polished catalogue flat-lays with filter, edit and photo enhance controls.",
+        content: "Your clothing collection, presented as polished catalogue flat-lays with filter, edit and photo enhance controls.",
       },
       { property: "og:title", content: "Wardrobe — Wardrobe Whisper" },
       {
         property: "og:description",
-        content: "Every piece Dan owns, presented as polished catalogue flat-lays with filter, edit and photo enhance controls.",
+        content: "Your clothing collection, presented as polished catalogue flat-lays with filter, edit and photo enhance controls.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -63,7 +63,7 @@ const SEASONS: Season[] = ["all", "warm", "mild", "cold"];
 const FORMALITIES: Formality[] = ["casual", "smart-casual", "polished"];
 
 function WardrobePage() {
-  const { items, ready, addItem, updateItem, removeItem, resetToSeed, toggleFavorite } = useWardrobe();
+  const { items, ready, readOnly, addItem, updateItem, removeItem, resetToSeed, toggleFavorite } = useWardrobe();
   const [category, setCategory] = useState<Category | "all">("all");
   const [season, setSeason] = useState<Season | "any">("any");
   const [formality, setFormality] = useState<Formality | "any">("any");
@@ -86,6 +86,10 @@ function WardrobePage() {
   return (
     <AppShell>
       <Toaster />
+      {readOnly && <div className="mb-6 flex flex-col gap-3 rounded-xl border border-secondary bg-secondary/40 p-4 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-sm text-secondary-foreground">This is a sample wardrobe. Sign in to build your own, it takes about 10 minutes.</p>
+        <Button asChild className="shrink-0"><Link to="/auth">Sign in</Link></Button>
+      </div>}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <div className="text-xs uppercase tracking-[0.18em] text-muted-foreground">
@@ -105,24 +109,26 @@ function WardrobePage() {
             <Heart className={`mr-2 h-4 w-4 ${favOnly ? "fill-current" : ""}`} />
             Favourites
           </Button>
-          <Button variant="ghost" onClick={() => { resetToSeed(); toast("Wardrobe reset to sample items."); }}>
-            <RotateCcw className="mr-2 h-4 w-4" /> Reset
-          </Button>
-          <Dialog open={addOpen} onOpenChange={setAddOpen}>
-            <DialogTrigger asChild>
-              <Button>
-                <Plus className="mr-2 h-4 w-4" /> Add item
-              </Button>
-            </DialogTrigger>
-            <ItemDialog
-              onSubmit={(item) => {
-                addItem(item);
-                setAddOpen(false);
-                toast(`Added "${item.name}".`);
-              }}
-              onClose={() => setAddOpen(false)}
-            />
-          </Dialog>
+          {!readOnly && <>
+            <Button variant="ghost" onClick={() => { resetToSeed(); toast("Wardrobe reset to sample items."); }}>
+              <RotateCcw className="mr-2 h-4 w-4" /> Reset
+            </Button>
+            <Dialog open={addOpen} onOpenChange={setAddOpen}>
+              <DialogTrigger asChild>
+                <Button>
+                  <Plus className="mr-2 h-4 w-4" /> Add item
+                </Button>
+              </DialogTrigger>
+              <ItemDialog
+                onSubmit={(item) => {
+                  addItem(item);
+                  setAddOpen(false);
+                  toast(`Added "${item.name}".`);
+                }}
+                onClose={() => setAddOpen(false)}
+              />
+            </Dialog>
+          </>}
         </div>
       </div>
 
@@ -168,14 +174,14 @@ function WardrobePage() {
             <div key={it.id} className="card-elevated card-elevated-hover overflow-hidden">
               <div className="relative">
                 <GarmentVisual item={it} />
-                <button
+                {!readOnly && <button
                   type="button"
                   aria-label={it.favorite ? "Remove from favourites" : "Add to favourites"}
                   onClick={() => toggleFavorite(it.id)}
                   className="absolute right-2 top-2 grid h-8 w-8 place-items-center rounded-full bg-background/85 backdrop-blur border border-border shadow-soft hover:bg-background"
                 >
                   <Heart className={`h-4 w-4 ${it.favorite ? "fill-rose-500 text-rose-500" : "text-foreground/70"}`} />
-                </button>
+                </button>}
               </div>
               <div className="space-y-2 p-3">
                 <div>
@@ -191,7 +197,7 @@ function WardrobePage() {
                     <Badge variant="secondary" className="text-[10px]">{it.pattern}</Badge>
                   )}
                 </div>
-                <div className="flex items-center justify-between pt-1">
+                {!readOnly && <div className="flex items-center justify-between pt-1">
                   <Button size="sm" variant="ghost" onClick={() => setEditItem(it)}>
                     <Pencil className="mr-1 h-3.5 w-3.5" /> Edit
                   </Button>
@@ -205,7 +211,7 @@ function WardrobePage() {
                   >
                     <Trash2 className="h-3.5 w-3.5 text-destructive" />
                   </Button>
-                </div>
+                </div>}
               </div>
             </div>
           ))}

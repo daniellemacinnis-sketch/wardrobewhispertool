@@ -1,14 +1,16 @@
 import { useState } from 'react';
 import { Link } from '@tanstack/react-router';
 import { toast } from 'sonner';
+import { Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
 import { useAuth } from '@/lib/auth';
 import { flushAccount, importDeviceWardrobe, saveDisplayName, useAccountState } from '@/lib/wardrobe/account-store';
 
 export function AccountPanel() {
-  const { user, signOut } = useAuth();
+  const { user, signOut, deleteAccount } = useAuth();
   const account = useAccountState();
   const [name, setName] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -26,6 +28,23 @@ export function AccountPanel() {
         <Button disabled={busy || !account.ready} onClick={() => action(() => saveDisplayName(name ?? account.displayName), 'Profile saved.')}>Save profile</Button>
         <Button variant="outline" disabled={busy || !account.ready} onClick={() => action(async () => { importDeviceWardrobe(); await flushAccount(); }, 'Device wardrobe added to your account.')}>Import wardrobe from this device</Button>
         <Button variant="ghost" disabled={busy} onClick={() => action(signOut, 'Signed out.')}>Sign out</Button>
+      </div>
+      <div className="rounded-lg border border-destructive/30 p-4">
+        <h3 className="text-sm font-medium">Delete your data</h3>
+        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">Permanently remove your account, wardrobe, saved outfits, shares and uploaded photos.</p>
+        <AlertDialog>
+          <AlertDialogTrigger asChild><Button variant="outline" className="mt-3 text-destructive" disabled={busy || !account.ready}><Trash2 className="h-4 w-4" />Delete my account and photos</Button></AlertDialogTrigger>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Delete your Wardrobe Whisper account?</AlertDialogTitle>
+              <AlertDialogDescription>This permanently deletes your account, uploaded photos, wardrobe, saved outfits and published shares. This cannot be undone.</AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel disabled={busy}>Keep my account</AlertDialogCancel>
+              <AlertDialogAction className="bg-destructive text-destructive-foreground hover:bg-destructive/90" disabled={busy} onClick={(event) => { event.preventDefault(); void action(deleteAccount, 'Your account and photos were deleted.'); }}>{busy ? 'Deleting…' : 'Delete everything'}</AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
       </div>
     </div> : <Button asChild className="mt-4"><Link to="/auth">Sign in or create account</Link></Button>}
   </section>;
