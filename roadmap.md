@@ -1,4 +1,6 @@
 # Current request
+- [x] Show one shared signed-out sample banner below the app header and label sample clothing and outfit suggestions, with all labels hidden when signed in.
+- [x] Verify banner navigation, sample tags and signed-in visibility without changing wardrobe behaviour; checked 14 app pages, generated outfits and week suggestions, phone layout and signed-in account visibility.
 - [x] Use Wardrobe Whisper consistently and add the Small Biz Prompt Shop byline; project renamed, page/header/sign-in/card branding checked, byline opens the supplied site in a new tab.
 - [x] Track optional sign-up source answers, first-landing UTM values and email consent; owner-only /admin/signups report and CSV verified with dan@macinnismarketing.com.au, and non-admin access blocked with a temporary account.
 - [x] Label the signed-out sample wardrobe and prevent sample edits or resets; verified no guest add, edit, reset or favourite controls.

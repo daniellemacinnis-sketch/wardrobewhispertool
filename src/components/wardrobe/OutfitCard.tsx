@@ -1,6 +1,7 @@
 import type { Outfit, WardrobeItem } from "@/lib/wardrobe/types";
 import { GarmentVisual } from "./GarmentVisual";
 import { Badge } from "@/components/ui/badge";
+import { SampleTag } from "./SampleLabels";
 
 const CATEGORY_LABEL: Record<string, string> = {
   top: "Top",
@@ -33,6 +34,7 @@ export function OutfitCard({
         {/* Hero panel */}
         <div className="relative border-b border-border/60 bg-[oklch(0.965_0.012_85)] p-4 sm:p-6 md:border-b-0 md:border-r">
           <div className="mb-3 flex flex-wrap items-center gap-1.5">
+            <SampleTag itemIds={outfit.itemIds} className="text-[10px]" />
             {outfit.occasion && <Badge>{outfit.occasion}</Badge>}
             {outfit.weather && <Badge variant="outline">{outfit.weather}</Badge>}
             {outfit.mood && <Badge variant="outline">{outfit.mood}</Badge>}

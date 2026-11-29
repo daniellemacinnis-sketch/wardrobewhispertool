@@ -1,5 +1,6 @@
 import type { WardrobeItem } from "@/lib/wardrobe/types";
 import { cn } from "@/lib/utils";
+import { SampleTag } from "./SampleLabels";
 
 /**
  * Renders the enhanced flat-lay photo when available, otherwise falls back
@@ -33,6 +34,7 @@ export function GarmentVisual({
           loading="lazy"
           className="absolute inset-0 h-full w-full object-contain p-2"
         />
+        {showLabel && <SampleTag itemIds={[item.id]} className="absolute bottom-2 left-2 text-[10px]" />}
         {showLabel && <div className="absolute right-2 top-2 flex items-center gap-1 rounded-full bg-background/85 px-2 py-1 text-[10px] font-medium uppercase tracking-wider text-muted-foreground backdrop-blur">
           <span
             className="h-2 w-2 rounded-full border border-black/10"
@@ -76,6 +78,7 @@ export function GarmentVisual({
         </defs>
         {shape(patternId, item.pattern === "solid" ? item.colorHex : `url(#${patternId})`)}
       </svg>
+      {showLabel && <SampleTag itemIds={[item.id]} className="absolute bottom-2 left-2 text-[10px]" />}
       {showLabel && <div className="absolute right-2 top-2 flex items-center gap-1 rounded-full bg-background/85 px-2 py-1 text-[10px] font-medium uppercase tracking-wider text-muted-foreground backdrop-blur">
         <span
           className="h-2 w-2 rounded-full border border-black/10"

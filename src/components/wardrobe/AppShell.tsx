@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/auth";
 import { initializeAccount, retryAccountSave, useAccountState } from "@/lib/wardrobe/account-store";
 import { BrandByline } from "./BrandByline";
+import { SampleBanner, SampleScope } from "./SampleLabels";
 
 const NAV = [
   { to: "/", label: "Today", icon: Sun },
@@ -21,7 +22,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth();
   const account = useAccountState();
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <SampleScope><div className="min-h-screen bg-background text-foreground">
       <header className="sticky top-0 z-30 border-b border-border/60 bg-background/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
           <div className="flex items-center gap-2">
@@ -55,6 +56,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <Button variant="outline" size="sm" asChild><Link to={user ? '/settings' : '/auth'}>{loading ? 'Loading…' : user ? 'My account' : 'Sign in'}</Link></Button>
         </div>
       </header>
+      <SampleBanner />
 
       <main className="mx-auto max-w-6xl px-4 pb-20 pt-6 sm:px-6 sm:pt-10">
         {user && <div className="mb-4 flex flex-wrap items-center gap-2 text-xs text-muted-foreground" role="status">
@@ -90,6 +92,6 @@ export function AppShell({ children }: { children: ReactNode }) {
           })}
         </div>
       </nav>
-    </div>
+    </div></SampleScope>
   );
 }

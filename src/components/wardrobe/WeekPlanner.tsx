@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight, Sparkles, RefreshCcw, X, GripVertical } from
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { GarmentVisual } from "./GarmentVisual";
+import { SampleTag } from "./SampleLabels";
 import { generateOutfit } from "@/lib/wardrobe/generator";
 import {
   useWardrobe,
@@ -201,6 +202,7 @@ function CompactOutfit({
 
   return (
     <div className="space-y-2">
+      <SampleTag itemIds={outfit.itemIds} className="text-[10px]" />
       {hero && (
         <div className="overflow-hidden rounded-md bg-[oklch(0.965_0.012_85)]">
           <GarmentVisual item={hero} frame="flat" />

@@ -30,3 +30,4 @@
 - Social sign-ups answer the source and email-consent questions once on a welcome dialog, shown while their profile has no email_consent_at; Skip records it so it never repeats.
 - Visible copy and page titles use no em dashes; use a colon, comma or full stop.
 - Brevo contact sync runs only in server code (brevo.server.ts) with BREVO_API_KEY; profiles.brevo_sync is writable only by the service role, and sync is retried on each sign-in until it matches consent, never blocking sign-up.
+- AppShell owns the signed-out sample presentation scope, shared banner and seeded-piece labels so account wardrobes and public shared wardrobes are not mislabelled.

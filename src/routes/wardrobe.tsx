@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Plus, Trash2, Pencil, RotateCcw, Upload, Sparkles, Loader2, RefreshCw, Heart } from "lucide-react";
 import { toast } from "sonner";
@@ -86,10 +86,6 @@ function WardrobePage() {
   return (
     <AppShell>
       <Toaster />
-      {readOnly && <div className="mb-6 flex flex-col gap-3 rounded-xl border border-secondary bg-secondary/40 p-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-secondary-foreground">This is a sample wardrobe. Sign in to build your own, it takes about 10 minutes.</p>
-        <Button asChild className="shrink-0"><Link to="/auth">Sign in</Link></Button>
-      </div>}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <div className="text-xs uppercase tracking-[0.18em] text-muted-foreground">

@@ -4,6 +4,7 @@ import { Printer, Download, Trash2, Plus, Loader2, Smartphone } from 'lucide-rea
 import { AppShell } from '@/components/wardrobe/AppShell';
 import { ToolHeader } from '@/components/wardrobe/ToolHeader';
 import { OutfitArrangement } from '@/components/wardrobe/OutfitArrangement';
+import { SampleTag } from '@/components/wardrobe/SampleLabels';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -62,6 +63,7 @@ function Card({ card, items, remove }: { card: PrintCard; items: WardrobeItem[];
   return <article className="rounded-lg border border-border bg-card p-4">
     <div className="flex items-start justify-between gap-2"><h2 className="break-words font-serif text-xl">{card.title}</h2><Button size="icon" variant="ghost" aria-label={`Remove card ${card.title}`} onClick={remove}><Trash2 className="h-4 w-4" /></Button></div>
     <p className="mt-1 text-xs text-muted-foreground">A5 · 148 × 210 mm · full colour</p>
+    <SampleTag itemIds={items.map((item) => item.id)} className="mt-2 text-[10px]" />
     <div ref={board} className="mt-4"><OutfitArrangement items={items} /></div>
     <div className="mt-4 border-t border-border pt-4"><p className="text-xs leading-relaxed">{items.map((item) => item.name).join(' · ')}</p>{card.rationale && <><h3 className="mt-3 text-sm font-medium">How to wear it</h3><p className="mt-2 text-xs leading-relaxed text-muted-foreground">{card.rationale}</p></>}</div>
     {error && <p role="alert" className="mt-3 text-sm text-destructive">{error}</p>}
