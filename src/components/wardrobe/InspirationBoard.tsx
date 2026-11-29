@@ -4,6 +4,7 @@ import { toast } from 'sonner';
 import { InspirationDetails } from './InspirationDetails';
 import { InspirationPhoto, peekPhoto } from './InspirationPhoto';
 import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
@@ -37,6 +38,8 @@ export function InspirationBoard({ provider }: { provider: InspirationProvider }
   };
 
   const filtered = entries.filter(e => board === 'all' || e.board === board);
+  const gallery = filtered.filter(e => e.imageUrl);
+  const [open, setOpen] = useState<Inspiration | null>(null);
 
   return <div className="grid items-start gap-10 lg:grid-cols-[320px_1fr]">
     <section className="space-y-5">
@@ -73,6 +76,20 @@ export function InspirationBoard({ provider }: { provider: InspirationProvider }
           <Copy className="h-4 w-4" />Copy collection
         </Button>
       </div>
+      {gallery.length > 0 && <section aria-label="Photo gallery" className="mb-8">
+        <h3 className="mb-3 font-serif text-xl">Gallery</h3>
+        <div className="columns-2 gap-3 sm:columns-3">{gallery.map(e => <button key={e.id} type="button" onClick={() => setOpen(e)} className="mb-3 block w-full break-inside-avoid overflow-hidden rounded-lg bg-muted focus-visible:ring-3 focus-visible:ring-ring">
+          <img src={e.imageUrl} alt={`Gallery: ${e.title}`} loading="lazy" className="w-full object-cover transition-transform hover:scale-[1.02]" />
+        </button>)}</div>
+        <Dialog open={!!open} onOpenChange={o => { if (!o) setOpen(null); }}>
+          <DialogContent className="max-h-[90vh] overflow-y-auto">
+            <DialogTitle className="pr-6 font-serif text-2xl">{open?.title}</DialogTitle>
+            <DialogDescription>{open?.board}</DialogDescription>
+            {open?.imageUrl && <img src={open.imageUrl} alt={open.title} className="max-h-[65vh] w-full rounded-lg object-contain" />}
+            {open?.notes && <p className="whitespace-pre-wrap break-words text-sm">{open.notes}</p>}
+          </DialogContent>
+        </Dialog>
+      </section>}
       {!filtered.length
         ? <div className="border-y border-border py-14 text-center"><Icon className="mx-auto h-10 w-10 text-rose" /><p className="mt-4 font-serif text-xl">A fresh page for your ideas</p></div>
         : <div className="grid gap-4 sm:grid-cols-2">{filtered.map(entry => <InspirationCard key={entry.id} entry={entry} provider={provider} onRemove={() => setEntries(entries.filter(e => e.id !== entry.id))} />)}</div>}
