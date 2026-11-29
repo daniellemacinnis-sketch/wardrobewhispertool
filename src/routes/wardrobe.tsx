@@ -5,6 +5,7 @@ import { toast } from "sonner";
 
 import { AppShell } from "@/components/wardrobe/AppShell";
 import { GarmentVisual } from "@/components/wardrobe/GarmentVisual";
+import { WardrobeExport } from "@/components/wardrobe/WardrobeExport";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -96,6 +97,7 @@ function WardrobePage() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
+          <WardrobeExport items={items} />
           <Button
             variant={favOnly ? "default" : "outline"}
             onClick={() => setFavOnly((v) => !v)}

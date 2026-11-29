@@ -2,6 +2,9 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { Shirt, LayoutGrid, Sun, LineChart, Settings, Layers } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { useAuth } from "@/lib/auth";
+import { initializeAccount, retryAccountSave, useAccountState } from "@/lib/wardrobe/account-store";
 
 const NAV = [
   { to: "/", label: "Today", icon: Sun },
@@ -14,6 +17,8 @@ const NAV = [
 
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const { user, loading } = useAuth();
+  const account = useAccountState();
   return (
     <div className="min-h-screen bg-background text-foreground">
       <header className="sticky top-0 z-30 border-b border-border/60 bg-background/85 backdrop-blur-md">
@@ -26,7 +31,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               <div className="font-serif text-lg font-semibold">Wardrobe Whisper</div>
             </div>
           </Link>
-          <nav className="hidden items-center gap-1 sm:flex">
+          <nav className="hidden items-center gap-1 lg:flex">
             {NAV.map((n) => {
               const active = n.to === "/" ? pathname === "/" : pathname.startsWith(n.to);
               return (
@@ -34,7 +39,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   key={n.to}
                   to={n.to}
                   className={cn(
-                    "rounded-full px-4 py-1.5 text-sm transition-colors",
+                    "rounded-full px-3 py-1.5 text-sm transition-colors",
                     active
                       ? "bg-primary text-primary-foreground"
                       : "text-muted-foreground hover:text-foreground",
@@ -45,13 +50,19 @@ export function AppShell({ children }: { children: ReactNode }) {
               );
             })}
           </nav>
+          <Button variant="outline" size="sm" asChild><Link to={user ? '/settings' : '/auth'}>{loading ? 'Loading…' : user ? 'My account' : 'Sign in'}</Link></Button>
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 pb-32 pt-6 sm:px-6 sm:pt-10">{children}</main>
+      <main className="mx-auto max-w-6xl px-4 pb-32 pt-6 sm:px-6 sm:pt-10">
+        {user && <div className="mb-4 flex flex-wrap items-center gap-2 text-xs text-muted-foreground" role="status">
+          {account.error ? <><span className="text-destructive">{account.error}</span><Button size="sm" variant="outline" onClick={() => { void (account.ready ? retryAccountSave() : initializeAccount(user.id)).catch(() => {}); }}>Retry</Button></> : !account.ready ? 'Loading your wardrobe…' : account.saving ? 'Saving to your account…' : 'Saved to your account'}
+        </div>}
+        {children}
+      </main>
 
       {/* mobile bottom nav */}
-      <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-border/60 bg-background/95 backdrop-blur-md sm:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-border/60 bg-background/95 backdrop-blur-md lg:hidden">
         <div className="mx-auto grid max-w-6xl grid-cols-6">
           {NAV.map((n) => {
             const active = n.to === "/" ? pathname === "/" : pathname.startsWith(n.to);

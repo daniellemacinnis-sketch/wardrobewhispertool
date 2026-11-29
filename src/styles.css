@@ -62,6 +62,9 @@
   /* Warm ivory background, deep charcoal text */
   --ivory: oklch(0.985 0.008 90);
   --charcoal: oklch(0.24 0.012 60);
+  --google-background: #FFFFFF;
+  --google-border: #747775;
+  --google-foreground: #1F1F1F;
 
   --background: oklch(0.985 0.008 90);
   --foreground: oklch(0.24 0.012 60);
@@ -109,6 +112,9 @@
 }
 
 .dark {
+  --google-background: #131314;
+  --google-border: #8E918F;
+  --google-foreground: #E3E3E3;
   --background: oklch(0.18 0.01 60);
   --foreground: oklch(0.96 0.008 90);
   --card: oklch(0.22 0.012 60);
@@ -158,4 +164,10 @@
     box-shadow: var(--shadow-lift);
     transform: translateY(-1px);
   }
+}
+
+.google-sign-in {
+  background: var(--google-background);
+  border-color: var(--google-border);
+  color: var(--google-foreground);
 }

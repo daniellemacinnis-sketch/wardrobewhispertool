@@ -5,6 +5,7 @@ import type {
   WardrobeItem,
 } from "./types";
 import { SEED_ITEMS } from "./seed";
+import { accountRead, accountWrite, useAccountState } from "./account-store";
 
 const KEYS = {
   items: "ww:items:v1",
@@ -20,18 +21,12 @@ const KEYS = {
 
 function read<T>(key: string, fallback: T): T {
   if (typeof window === "undefined") return fallback;
-  try {
-    const raw = window.localStorage.getItem(key);
-    if (!raw) return fallback;
-    return JSON.parse(raw) as T;
-  } catch {
-    return fallback;
-  }
+  return accountRead(key, fallback);
 }
 
 function write<T>(key: string, value: T) {
   if (typeof window === "undefined") return;
-  window.localStorage.setItem(key, JSON.stringify(value));
+  accountWrite(key, value);
 }
 
 const DEFAULT_PREFS: Preferences = {
@@ -47,6 +42,7 @@ function emit() {
   listeners.forEach((l) => l());
 }
 function useSubscription() {
+  useAccountState();
   const [, tick] = useState(0);
   useEffect(() => {
     const l = () => tick((n) => n + 1);
@@ -72,13 +68,15 @@ function ensureSeed() {
 
 export function useWardrobe() {
   useSubscription();
+  const account = useAccountState();
   const [ready, setReady] = useState(false);
   useEffect(() => {
-    ensureSeed();
+    if (!account.ready) return;
+    if (!account.userId) ensureSeed();
     setReady(true);
-  }, []);
+  }, [account.ready, account.userId]);
 
-  const items = ready ? read<WardrobeItem[]>(KEYS.items, SEED_ITEMS) : [];
+  const items = ready && account.ready ? read<WardrobeItem[]>(KEYS.items, account.userId ? [] : SEED_ITEMS) : [];
 
   const addItem = useCallback((item: WardrobeItem) => {
     const list = read<WardrobeItem[]>(KEYS.items, []);
@@ -118,7 +116,7 @@ export function useWardrobe() {
     emit();
   }, []);
 
-  return { items, ready, addItem, updateItem, removeItem, resetToSeed, toggleFavorite };
+  return { items, ready: ready && account.ready, addItem, updateItem, removeItem, resetToSeed, toggleFavorite };
 }
 
 export function useHistory() {
@@ -163,7 +161,7 @@ export function usePreferences() {
   useSubscription();
   const [ready, setReady] = useState(false);
   useEffect(() => setReady(true), []);
-  const prefs = ready ? read<Preferences>(KEYS.prefs, DEFAULT_PREFS) : DEFAULT_PREFS;
+  const prefs = ready ? { ...DEFAULT_PREFS, ...read<Partial<Preferences>>(KEYS.prefs, {}) } : DEFAULT_PREFS;
 
   const update = useCallback((patch: Partial<Preferences>) => {
     const cur = read<Preferences>(KEYS.prefs, DEFAULT_PREFS);

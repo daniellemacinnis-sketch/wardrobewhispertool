@@ -18,6 +18,7 @@ import {
 import { Toaster } from "@/components/ui/sonner";
 import { usePreferences } from "@/lib/wardrobe/store";
 import type { Weather } from "@/lib/wardrobe/types";
+import { AccountPanel } from "@/components/wardrobe/AccountPanel";
 
 export const Route = createFileRoute("/settings")({
   head: () => ({
@@ -27,6 +28,8 @@ export const Route = createFileRoute("/settings")({
         name: "description",
         content: "Your styling preferences, comfort priority and default Melbourne weather.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:title", content: "Settings — Wardrobe Whisper" },
       {
         property: "og:description",
@@ -71,6 +74,7 @@ function SettingsPage() {
       </div>
 
       <div className="mt-8 space-y-5">
+        <AccountPanel />
         <Card title="Preferred colours" description="Suggestions lean towards these.">
           <div className="flex flex-wrap gap-2">
             {prefs.preferredColors.map((c) => (
