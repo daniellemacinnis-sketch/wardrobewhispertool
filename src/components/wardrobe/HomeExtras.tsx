@@ -1,6 +1,8 @@
 import { Link } from '@tanstack/react-router';
+import { useState } from 'react';
 import { Sparkles, Layers, ShoppingBag, Palette, Pin, Printer, ArrowUpRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { STYLES, useToolState } from '@/lib/wardrobe/tools';
 import oliveImage from '@/assets/inspiration/olive-everyday.jpg';
 import roseImage from '@/assets/inspiration/rose-polished.jpg';
 import blueImage from '@/assets/inspiration/blue-creative.jpg';
@@ -22,19 +24,25 @@ export function HomeTools() {
 }
 
 const inspiration = [
-  { image: oliveImage, title: 'Everyday olive', style: 'Relaxed layers & denim', alt: 'Olive vest, white shirt and wide-leg jeans with a rose scarf' },
-  { image: roseImage, title: 'A little polished', style: 'Rose satin & burgundy', alt: 'Dusty rose satin jacket with burgundy trousers and nude shoes' },
-  { image: blueImage, title: 'Creative spirit', style: 'Florals & soft blues', alt: 'Navy floral tunic with charcoal trousers and blue boots' },
+  { image: oliveImage, title: 'Everyday olive', style: 'Casual', alt: 'Olive vest, white shirt and wide-leg jeans with a rose scarf' },
+  { image: roseImage, title: 'A little polished', style: 'Romantic', alt: 'Dusty rose satin jacket with burgundy trousers and nude shoes' },
+  { image: blueImage, title: 'Creative spirit', style: 'Boho', alt: 'Navy floral tunic with charcoal trousers and blue boots' },
 ];
 
 export function HomeInspiration() {
+  const [active, setActive] = useState('Casual');
+  const [, setStyle] = useToolState('ww:style:v1', 'Casual');
+  const look = inspiration.find(item => item.style === active) ?? inspiration[0];
+  const style = STYLES.find(item => item.name === active);
+  if (!look || !style) return null;
   return <aside className="mt-8 lg:mt-0" aria-labelledby="home-inspo-title">
     <div className="mb-4 flex items-center justify-between"><h2 id="home-inspo-title" className="font-serif text-2xl">A little outfit inspo</h2><Palette className="h-5 w-5 text-olive" /></div>
-    <div className="grid grid-cols-3 gap-3 lg:grid-cols-2">{inspiration.map((look, index) => <article key={look.title} className={index === 0 ? 'lg:col-span-2' : ''}>
-      <img src={look.image} alt={look.alt} className="aspect-[2/3] w-full rounded-lg object-cover" loading={index === 0 ? 'eager' : 'lazy'} />
-      <h3 className="mt-2 font-serif text-base sm:text-lg">{look.title}</h3><p className="mt-1 text-xs text-muted-foreground">{look.style}</p>
-    </article>)}</div>
+    <div className="mb-4 grid grid-cols-3 gap-2" role="group" aria-label="Inspiration style">{inspiration.map(item => <Button key={item.style} variant={item.style === active ? 'secondary' : 'outline'} aria-pressed={item.style === active} onClick={() => setActive(item.style)}>{item.style}</Button>)}</div>
+    <article aria-live="polite">
+      <img src={look.image} alt={look.alt} className="aspect-[2/3] w-full rounded-lg object-cover" />
+      <div className="mt-4 border-l-4 border-rose pl-4"><p className="text-xs font-medium uppercase text-muted-foreground">{look.title}</p><h3 className="mt-1 font-serif text-2xl">{style.name} inspiration</h3><p className="mt-2 text-sm text-muted-foreground">{style.influences}</p><p className="mt-3 text-sm">{style.pieces.join(' · ')}</p></div>
+    </article>
     <p className="mt-3 text-xs text-muted-foreground">Illustrative style inspiration</p>
-    <Button asChild variant="outline" className="mt-4 w-full"><Link to="/style">Explore your style <ArrowUpRight className="h-4 w-4" /></Link></Button>
+    <Button asChild variant="outline" className="mt-4 w-full"><Link to="/style" onClick={() => setStyle(active)}>Explore {active} <ArrowUpRight className="h-4 w-4" /></Link></Button>
   </aside>;
 }
