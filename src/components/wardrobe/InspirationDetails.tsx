@@ -4,8 +4,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 
-export function InspirationDetails({ title, url, notes, children, label = 'View inspiration', variant = 'outline' }: {
-  title: string; url: string; notes?: string; children?: ReactNode; label?: string; variant?: 'outline' | 'ghost';
+export function InspirationDetails({ title, url, notes, image, children, label = 'View inspiration', variant = 'outline' }: {
+  title: string; url: string; notes?: string; image?: string; children?: ReactNode; label?: string; variant?: 'outline' | 'ghost';
 }) {
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState('');
@@ -14,6 +14,7 @@ export function InspirationDetails({ title, url, notes, children, label = 'View 
     <DialogContent className="max-h-[85vh] overflow-y-auto">
       <DialogHeader><DialogTitle className="pr-6 font-serif text-2xl">{title}</DialogTitle>
         <DialogDescription>Saved inspiration · {new URL(url).hostname}</DialogDescription></DialogHeader>
+      {image && <div className="overflow-hidden rounded-lg bg-muted"><img src={image} alt={`Saved photo for ${title}`} loading="lazy" referrerPolicy="no-referrer" className="max-h-[46vh] w-full object-contain" /></div>}
       {notes && <p className="whitespace-pre-wrap break-words text-sm">{notes}</p>}
       {children}
       <p className="text-sm text-muted-foreground">The source website cannot be displayed here. No live pins, products or prices are loaded.</p>
