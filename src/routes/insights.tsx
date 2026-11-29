@@ -10,12 +10,12 @@ import type { Category, WardrobeItem } from "@/lib/wardrobe/types";
 export const Route = createFileRoute("/insights")({
   head: () => ({
     meta: [
-      { title: "Insights — Wardrobe Whisper" },
+      { title: "Insights: Wardrobe Whisper" },
       {
         name: "description",
         content: "See what you actually wear, colour balance across your wardrobe, and pieces overdue for a run.",
       },
-      { property: "og:title", content: "Insights — Wardrobe Whisper" },
+      { property: "og:title", content: "Insights: Wardrobe Whisper" },
       {
         property: "og:description",
         content: "See what you actually wear, colour balance across your wardrobe, and pieces overdue for a run.",
@@ -148,7 +148,7 @@ function InsightsPage() {
             <p className="text-sm text-muted-foreground">Mark outfits as worn on Today to see what's climbing.</p>
           )}
         </Panel>
-        <Panel title="Overdue for a run" subtitle="Not worn recently — worth a shout.">
+        <Panel title="Overdue for a run" subtitle="Not worn recently. Worth a shout.">
           {overdue.length ? (
             <ItemRow items={overdue} wearCount={wearCount} />
           ) : (

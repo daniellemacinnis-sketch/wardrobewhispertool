@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AuthProvider } from "@/lib/auth";
+import { WelcomeQuestions } from "@/components/wardrobe/WelcomeQuestions";
 
 function NotFoundComponent() {
   return (
@@ -80,14 +81,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "google-site-verification", content: "DiOI11CuxiaeKSKHyZ0oNUbclR8G_8lROemeNYsyN6g" },
-      { title: "Wardrobe Whisper — What should I wear today?" },
+      { title: "Wardrobe Whisper: What should I wear today?" },
       {
         name: "description",
         content:
           "A calm, grown-up styling app. Catalogue your wardrobe and get outfit suggestions tuned to occasion, weather and mood.",
       },
       { name: "author", content: "Wardrobe Whisper" },
-      { property: "og:title", content: "Wardrobe Whisper — What should I wear today?" },
+      { property: "og:title", content: "Wardrobe Whisper: What should I wear today?" },
       {
         property: "og:description",
         content:
@@ -95,7 +96,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Wardrobe Whisper — What should I wear today?" },
+      { name: "twitter:title", content: "Wardrobe Whisper: What should I wear today?" },
       { name: "twitter:description", content: "A calm, grown-up styling app. Catalogue your wardrobe and get outfit suggestions tuned to occasion, weather and mood." },
     ],
     links: [
@@ -145,7 +146,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <AuthProvider><Outlet /></AuthProvider>
+      <AuthProvider><Outlet /><WelcomeQuestions /></AuthProvider>
     </QueryClientProvider>
   );
 }

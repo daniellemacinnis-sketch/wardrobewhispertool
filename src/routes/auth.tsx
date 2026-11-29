@@ -15,9 +15,9 @@ import { createSignupMetadata, HOW_HEARD_OPTIONS, savePendingSocialSignup } from
 
 export const Route = createFileRoute('/auth')({
   head: () => ({ meta: [
-    { title: 'Your account — Wardrobe Whisper' },
+    { title: 'Your account: Wardrobe Whisper' },
     { name: 'description', content: 'Sign in to keep your wardrobe, favourite looks and styling preferences with you.' },
-    { property: 'og:title', content: 'Your account — Wardrobe Whisper' },
+    { property: 'og:title', content: 'Your account: Wardrobe Whisper' },
     { property: 'og:description', content: 'Your wardrobe, saved privately and ready wherever you are.' },
     { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary' },
   ] }), component: AuthPage,

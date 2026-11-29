@@ -26,3 +26,6 @@
 - Use a shared local inspiration-details dialog for social and retailer sources; a saved link may show its own share photo resolved server-side from an allowlisted content host, but never iframe blocked websites or imply saved notes are live provider content.
 - Keep homepage shortcuts and rotating inspiration in a presentation-only module using the shared style catalogue and clothing-only trend flat lays; pause rotation for focus, pointer interaction and reduced-motion preferences so outfit generation and persistence remain unchanged.
 - Saved A5 cards use a shared label-free, worn-position garment arrangement with edge-background cutouts; PDF rasterization follows DOM stacking and the same cutout canvases, with names and styling text below.
+- The public app address lives only in src/lib/site.ts; cards, Story images, sitemap and canonicals read it so a domain change is one edit.
+- Social sign-ups answer the source and email-consent questions once on a welcome dialog, shown while their profile has no email_consent_at; Skip records it so it never repeats.
+- Visible copy and page titles use no em dashes; use a colon, comma or full stop.

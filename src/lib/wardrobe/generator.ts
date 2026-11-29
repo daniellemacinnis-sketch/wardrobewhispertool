@@ -260,7 +260,7 @@ function buildRationale(
   const parts: string[] = [];
 
   if (occasion === "Client meeting") {
-    parts.push("Reads as considered without trying too hard — right register for a client room.");
+    parts.push("Reads as considered without trying too hard, right register for a client room.");
   } else if (occasion === "Work") {
     parts.push("Polished enough for the office, still comfortable at 5pm.");
   } else if (occasion === "Travel") {
@@ -279,7 +279,7 @@ function buildRationale(
   const printCount = items.filter((i) => i.pattern === "print").length;
   if (printCount === 0 && mood === "Minimal") parts.push("Solid palette, nothing shouting.");
   if (printCount === 1) parts.push("One print anchors the look; everything else steps back.");
-  if (printCount > 1 && mood === "Creative") parts.push("Two prints intentionally — trust the mix.");
+  if (printCount > 1 && mood === "Creative") parts.push("Two prints intentionally. Trust the mix.");
 
   if (has("scarf")) parts.push("The scarf softens the neckline and pulls the colours together.");
   if (has("poncho")) parts.push("Poncho adds warmth without bulk under the arms.");

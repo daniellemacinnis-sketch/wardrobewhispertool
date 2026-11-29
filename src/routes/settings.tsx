@@ -24,14 +24,14 @@ import { ManageShares } from '@/components/wardrobe/ManageShares';
 export const Route = createFileRoute("/settings")({
   head: () => ({
     meta: [
-      { title: "Settings — Wardrobe Whisper" },
+      { title: "Settings: Wardrobe Whisper" },
       {
         name: "description",
         content: "Your styling preferences, comfort priority and default Melbourne weather.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:title", content: "Settings — Wardrobe Whisper" },
+      { property: "og:title", content: "Settings: Wardrobe Whisper" },
       {
         property: "og:description",
         content: "Your styling preferences, comfort priority and default Melbourne weather.",
@@ -127,9 +127,9 @@ function SettingsPage() {
           >
             <SelectTrigger className="max-w-xs"><SelectValue /></SelectTrigger>
             <SelectContent>
-              <SelectItem value="low">Low — polish first</SelectItem>
-              <SelectItem value="medium">Medium — balanced</SelectItem>
-              <SelectItem value="high">High — comfort first</SelectItem>
+              <SelectItem value="low">Low: polish first</SelectItem>
+              <SelectItem value="medium">Medium: balanced</SelectItem>
+              <SelectItem value="high">High: comfort first</SelectItem>
             </SelectContent>
           </Select>
         </Card>

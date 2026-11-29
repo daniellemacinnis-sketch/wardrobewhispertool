@@ -94,16 +94,16 @@ export const Route = createFileRoute("/api/enhance")({
         if (!upstream.ok) {
           const text = await upstream.text().catch(() => "");
           if (upstream.status === 429)
-            return Response.json({ error: "Rate limit reached — try again in a moment." }, { status: 429 });
+            return Response.json({ error: "Rate limit reached. Try again in a moment." }, { status: 429 });
           if (upstream.status === 402)
-            return Response.json({ error: "AI credits exhausted — top up in Settings → Workspace to keep enhancing." }, { status: 402 });
+            return Response.json({ error: "AI credits exhausted. Top up in Settings → Workspace to keep enhancing." }, { status: 402 });
           return Response.json({ error: `Enhance failed (${upstream.status}): ${text.slice(0, 200)}` }, { status: 500 });
         }
 
         const data = (await upstream.json()) as { data?: Array<{ b64_json?: string }> };
         const b64 = data.data?.[0]?.b64_json;
         if (!b64) {
-          return Response.json({ error: "The model didn't return an image — please try again." }, { status: 502 });
+          return Response.json({ error: "The model didn't return an image. Please try again." }, { status: 502 });
         }
 
         return Response.json({ image: `data:image/png;base64,${b64}` });

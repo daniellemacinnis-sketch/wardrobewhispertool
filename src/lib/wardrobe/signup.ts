@@ -123,3 +123,24 @@ export async function completePendingSocialSignup(userId: string) {
     // Keep the pending answers so a later refresh can retry without losing them.
   }
 }
+
+/** Social sign-ups skip the sign-up questions; they answer them once on the welcome screen. */
+export async function needsWelcomeQuestions(userId: string, provider: string | undefined) {
+  if (!provider || provider === 'email') return false;
+  const { data, error } = await supabase.from('profiles').select('email_consent_at').eq('id', userId).maybeSingle();
+  if (error || !data) return false;
+  return !data.email_consent_at;
+}
+
+export async function saveWelcomeAnswers(userId: string, howHeard: string, emailConsent: boolean) {
+  const metadata = createSignupMetadata(howHeard, emailConsent);
+  const { error } = await supabase.from('profiles').update({
+    how_heard: metadata.how_heard || null,
+    utm_source: metadata.utm_source || null,
+    utm_medium: metadata.utm_medium || null,
+    utm_campaign: metadata.utm_campaign || null,
+    email_consent: metadata.email_consent,
+    email_consent_at: new Date().toISOString(),
+  }).eq('id', userId);
+  if (error) throw error;
+}

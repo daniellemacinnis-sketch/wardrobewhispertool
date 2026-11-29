@@ -1,3 +1,4 @@
+import { SITE_URL } from '@/lib/site';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { AppShell } from '@/components/wardrobe/AppShell';
 import { Button } from '@/components/ui/button';
@@ -5,15 +6,15 @@ import { Button } from '@/components/ui/button';
 export const Route = createFileRoute('/privacy')({
   head: () => ({
     meta: [
-      { title: 'Privacy — Wardrobe Whisper' },
+      { title: 'Privacy: Wardrobe Whisper' },
       { name: 'description', content: 'How Wardrobe Whisper handles your account, wardrobe photos, outfit choices and visit statistics.' },
-      { property: 'og:title', content: 'Privacy — Wardrobe Whisper' },
+      { property: 'og:title', content: 'Privacy: Wardrobe Whisper' },
       { property: 'og:description', content: 'Plain-English privacy information for Wardrobe Whisper.' },
       { property: 'og:type', content: 'website' },
-      { property: 'og:url', content: 'https://closet-muse-helper.lovable.app/privacy' },
+      { property: 'og:url', content: `${SITE_URL}/privacy` },
       { name: 'twitter:card', content: 'summary' },
     ],
-    links: [{ rel: 'canonical', href: 'https://closet-muse-helper.lovable.app/privacy' }],
+    links: [{ rel: 'canonical', href: `${SITE_URL}/privacy` }],
   }),
   component: PrivacyPage,
 });

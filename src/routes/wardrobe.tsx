@@ -41,12 +41,12 @@ import type {
 export const Route = createFileRoute("/wardrobe")({
   head: () => ({
     meta: [
-      { title: "Wardrobe — Wardrobe Whisper" },
+      { title: "Wardrobe: Wardrobe Whisper" },
       {
         name: "description",
         content: "Your clothing collection, presented as polished catalogue flat-lays with filter, edit and photo enhance controls.",
       },
-      { property: "og:title", content: "Wardrobe — Wardrobe Whisper" },
+      { property: "og:title", content: "Wardrobe: Wardrobe Whisper" },
       {
         property: "og:description",
         content: "Your clothing collection, presented as polished catalogue flat-lays with filter, edit and photo enhance controls.",
@@ -310,7 +310,7 @@ function ItemDialog({
   const handleFile = (f: File | undefined) => {
     if (!f) return;
     if (f.size > 6_000_000) {
-      setError("Image is over 6 MB — try a smaller version.");
+      setError("Image is over 6 MB. Try a smaller version.");
       return;
     }
     setError(null);
@@ -519,7 +519,7 @@ function ItemDialog({
         </div>
 
         <Field label="Notes">
-          <Textarea rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Anything worth remembering — fit, pairings, quirks." />
+          <Textarea rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Anything worth remembering: fit, pairings, quirks." />
         </Field>
 
         {error && <div className="text-sm text-destructive">{error}</div>}

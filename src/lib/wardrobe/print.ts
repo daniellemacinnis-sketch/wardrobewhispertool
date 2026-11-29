@@ -1,10 +1,11 @@
+import { SITE_HOST } from '@/lib/site';
 import type { WardrobeItem } from './types';
 import { createWardrobeBoard } from './export';
 import { A5 } from './tools';
 
 export const INSTAGRAM_STORY_SIZE = { width: 1080, height: 1920 } as const;
 export const CARD_FOOTER = 'Made with Wardrobe Whisper';
-export const APP_ADDRESS = 'closet-muse-helper.lovable.app';
+export const APP_ADDRESS = SITE_HOST;
 
 function canvasColor(token: string) {
   const sample = document.createElement('canvas');

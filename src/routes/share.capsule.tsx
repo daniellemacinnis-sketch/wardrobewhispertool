@@ -16,12 +16,12 @@ export const Route = createFileRoute("/share/capsule")({
   validateSearch: (search) => searchSchema.parse(search),
   head: ({ match }) => {
     const encoded = (match.search as { d?: string })?.d;
-    let title = "Shared capsule — Wardrobe Whisper";
+    let title = "Shared capsule: Wardrobe Whisper";
     let description = "A read-only preview of a capsule from Wardrobe Whisper.";
     try {
       const c = encoded ? decodeSharePayload(encoded) : null;
       if (c) {
-        title = `${c.name} — Shared capsule`;
+        title = `${c.name}: Shared capsule`;
         description = c.description || `A ${c.items.length}-piece capsule shared from Wardrobe Whisper.`;
       }
     } catch {
@@ -131,7 +131,7 @@ function SharedCapsulePage() {
         ))}
 
         <footer className="mt-14 border-t border-border/60 pt-6 text-center text-xs text-muted-foreground">
-          Shared from Wardrobe Whisper — a calm styling app.
+          Shared from Wardrobe Whisper, a calm styling app.
         </footer>
       </section>
     </main>

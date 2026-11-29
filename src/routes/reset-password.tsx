@@ -7,8 +7,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 
 export const Route = createFileRoute('/reset-password')({ head: () => ({ meta: [
-  { title: 'Reset password — Wardrobe Whisper' }, { name: 'description', content: 'Securely choose a new password for your Wardrobe Whisper account.' },
-  { property: 'og:title', content: 'Reset password — Wardrobe Whisper' }, { property: 'og:description', content: 'Recover access to your personal wardrobe.' },
+  { title: 'Reset password: Wardrobe Whisper' }, { name: 'description', content: 'Securely choose a new password for your Wardrobe Whisper account.' },
+  { property: 'og:title', content: 'Reset password: Wardrobe Whisper' }, { property: 'og:description', content: 'Recover access to your personal wardrobe.' },
   { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary' },
 ] }), component: ResetPassword });
 

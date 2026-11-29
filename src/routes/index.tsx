@@ -31,13 +31,13 @@ const MOODS: Mood[] = ["Polished", "Relaxed", "Creative", "Minimal"];
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Wardrobe Whisper — What should I wear today?" },
+      { title: "Wardrobe Whisper: What should I wear today?" },
       {
         name: "description",
         content:
           "Your personal styling desk: plan outfits, discover your style and find inspiration from your wardrobe.",
       },
-      { property: "og:title", content: "Wardrobe Whisper — What should I wear today?" },
+      { property: "og:title", content: "Wardrobe Whisper: What should I wear today?" },
       {
         property: "og:description",
         content: "Your personal styling desk: plan outfits, discover your style and find inspiration from your wardrobe.",
@@ -78,7 +78,7 @@ function Dashboard() {
       avoidSignatures: avoid,
     });
     if (!next) {
-      toast("Not enough items to build that outfit yet — add a few more pieces.");
+      toast("Not enough items to build that outfit yet. Add a few more pieces.");
       return;
     }
     setOutfit(next);
@@ -151,7 +151,7 @@ function Dashboard() {
                   <Button
                     onClick={() => {
                       markWorn({ outfit });
-                      toast("Nice — logged as worn today.");
+                      toast("Nice, logged as worn today.");
                     }}
                   >
                     <CheckCircle2 className="mr-2 h-4 w-4" /> Mark as worn

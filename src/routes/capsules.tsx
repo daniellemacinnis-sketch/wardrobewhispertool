@@ -33,15 +33,15 @@ const MOODS: Mood[] = ["Polished", "Relaxed", "Creative", "Minimal"];
 export const Route = createFileRoute("/capsules")({
   head: () => ({
     meta: [
-      { title: "Capsules — Wardrobe Whisper" },
+      { title: "Capsules: Wardrobe Whisper" },
       {
         name: "description",
-        content: "Build focused capsule sets from your wardrobe — travel edits, work rotations, seasonal capsules.",
+        content: "Build focused capsule sets from your wardrobe: travel edits, work rotations, seasonal capsules.",
       },
-      { property: "og:title", content: "Capsules — Wardrobe Whisper" },
+      { property: "og:title", content: "Capsules: Wardrobe Whisper" },
       {
         property: "og:description",
-        content: "Build focused capsule sets from your wardrobe — travel edits, work rotations, seasonal capsules.",
+        content: "Build focused capsule sets from your wardrobe: travel edits, work rotations, seasonal capsules.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -169,7 +169,7 @@ function CapsulesPage() {
           </div>
           <h1 className="mt-1 font-serif text-3xl sm:text-4xl">Capsules</h1>
           <p className="mt-1 max-w-xl text-sm text-muted-foreground">
-            Group a handful of pieces that travel, mix and layer well together — a Milan long weekend, a Monday-to-Thursday work rotation, a Sunday-slow palette.
+            Group a handful of pieces that travel, mix and layer well together: a Milan long weekend, a Monday-to-Thursday work rotation, a Sunday-slow palette.
           </p>
         </div>
         <Dialog open={creating} onOpenChange={setCreating}>
@@ -421,7 +421,7 @@ function CapsuleSuggest({
       avoidSignatures: avoid,
     });
     if (!next) {
-      toast("Not enough pieces in this capsule for that combination — try a different occasion, weather or mood.");
+      toast("Not enough pieces in this capsule for that combination. Try a different occasion, weather or mood.");
       return;
     }
     setOutfit(next);
@@ -475,7 +475,7 @@ function CapsuleSuggest({
             <Button
               onClick={() => {
                 markWorn({ outfit });
-                toast("Nice — logged as worn today.");
+                toast("Nice, logged as worn today.");
               }}
             >
               <CheckCircle2 className="mr-2 h-4 w-4" /> Mark as worn
@@ -565,10 +565,10 @@ function ShareCapsuleButton({
     try {
       await navigator.clipboard.writeText(shareUrl);
       setCopied(true);
-      toast("Link copied — anyone with it can view this capsule.");
+      toast("Link copied. Anyone with it can view this capsule.");
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      toast("Couldn't copy — long-press the link to share manually.");
+      toast("Couldn't copy. Long-press the link to share manually.");
     }
   };
 
@@ -586,7 +586,7 @@ function ShareCapsuleButton({
         <div className="space-y-4">
           <p className="text-sm text-muted-foreground">
             A read-only preview board of{" "}
-            <span className="font-medium text-foreground">{capsule.name}</span> — the {capsuleItems.length} pieces with their flat-lay images. Anyone with the link can view; nothing syncs back.
+            <span className="font-medium text-foreground">{capsule.name}</span>: the {capsuleItems.length} pieces with their flat-lay images. Anyone with the link can view; nothing syncs back.
           </p>
           <div className="flex items-center gap-2">
             <Input readOnly value={shareUrl} onFocus={(e) => e.currentTarget.select()} className="text-xs" />
@@ -596,7 +596,7 @@ function ShareCapsuleButton({
             </Button>
           </div>
           <div className="text-[11px] text-muted-foreground">
-            The whole capsule is encoded in the link itself — long URLs are normal.
+            The whole capsule is encoded in the link itself, so long URLs are normal.
           </div>
         </div>
         <DialogFooter>

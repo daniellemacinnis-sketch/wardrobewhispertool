@@ -13,12 +13,12 @@ import { SavePrintCard } from '@/components/wardrobe/SavePrintCard';
 export const Route = createFileRoute("/looks")({
   head: () => ({
     meta: [
-      { title: "Looks — Wardrobe Whisper" },
+      { title: "Looks: Wardrobe Whisper" },
       {
         name: "description",
         content: "Editorial outfit boards you've saved and worn, built from your own wardrobe.",
       },
-      { property: "og:title", content: "Looks — Wardrobe Whisper" },
+      { property: "og:title", content: "Looks: Wardrobe Whisper" },
       {
         property: "og:description",
         content: "Editorial outfit boards you've saved and worn, built from your own wardrobe.",
@@ -57,7 +57,7 @@ function LooksPage() {
         </div>
         <h1 className="mt-1 font-serif text-3xl sm:text-4xl">Looks</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Saved outfits and the ones you've actually worn — styled from your enhanced wardrobe images.
+          Saved outfits and the ones you've actually worn, styled from your enhanced wardrobe images.
         </p>
       </div>
 

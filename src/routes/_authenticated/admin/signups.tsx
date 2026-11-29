@@ -18,10 +18,10 @@ export const Route = createFileRoute('/_authenticated/admin/signups')({
   loader: ({ context }) => context.queryClient.ensureQueryData(reportQuery),
   head: () => ({
     meta: [
-      { title: 'Signup insights — Wardrobe Whisper' },
+      { title: 'Signup insights: Wardrobe Whisper' },
       { name: 'description', content: 'Private account and signup-source insights for the Wardrobe Whisper owner.' },
       { name: 'robots', content: 'noindex' },
-      { property: 'og:title', content: 'Signup insights — Wardrobe Whisper' },
+      { property: 'og:title', content: 'Signup insights: Wardrobe Whisper' },
       { property: 'og:description', content: 'Private Wardrobe Whisper signup insights.' },
       { property: 'og:type', content: 'website' },
       { name: 'twitter:card', content: 'summary' },
