@@ -20,6 +20,7 @@
 - Showcase rows default to unpublished; public reads require publication consent, while owners retain read access to their own rows, so private drafts cannot leak.
 - Printable collections persist item references and generate an A5 PDF on demand, using the current signed photos instead of storing expired image URLs.
 - Style quiz answers stay in the private account store; a pure scoring module ranks the shared ten-style catalogue and complete generator candidates without treating wishlist items as owned.
+- Style-brand examples live in a presentation-only catalogue keyed to the shared styles, with research sources and no effect on quiz scoring or outfit generation.
 - Use a shared local inspiration-details dialog for social and retailer sources; never iframe blocked websites or imply saved notes are live provider content.
 - Keep homepage shortcuts and illustrative imagery in a presentation-only module so existing outfit generation and account persistence remain unchanged.
 - Saved A5 cards use a shared label-free, worn-position garment arrangement with edge-background cutouts; PDF rasterization follows DOM stacking and the same cutout canvases, with names and styling text below.
