@@ -1,5 +1,6 @@
 # Current request
 - [x] Published the user's saved five-piece Smoke capsule; verified all five pieces and the Hey girl greeting as a signed-out friend, plus the public showcase listing.
+- [ ] Make the Smoke showcase available on the live website: current live version returns 404 for showcase pages; waiting for the user to publish the latest app.
 - [x] User reaffirmed manual Pinterest sharing after reviewing custom setup; no Pinterest account connection or automatic posting requested now.
 - [x] User chose manual Pinterest and Instagram sharing; retain saved-link boards and downloadable outfit images, with no custom connections or automatic posting.
 - [x] Add a saved style quiz using the ten existing styles with wardrobe outfit recommendations; verified all ten matches, account answer persistence, saved Looks and phone layout.
