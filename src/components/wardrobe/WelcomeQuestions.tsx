@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { syncBrevo } from '@/lib/wardrobe/brevo.functions';
 import { useAuth } from '@/lib/auth';
 import { HOW_HEARD_OPTIONS, needsWelcomeQuestions, saveWelcomeAnswers } from '@/lib/wardrobe/signup';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -32,6 +33,7 @@ export function WelcomeQuestions() {
     try {
       await saveWelcomeAnswers(user.id, answer ? howHeard : '', answer ? emailConsent : false);
       setOpen(false);
+      void syncBrevo({ data: {} }).catch(() => {});
     } catch {
       setError('Your answers could not be saved. Please try again.');
     } finally { setBusy(false); }

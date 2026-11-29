@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
+import { EmailTipsSetting } from './EmailTipsSetting';
 import { useAuth } from '@/lib/auth';
 import { flushAccount, importDeviceWardrobe, saveDisplayName, useAccountState } from '@/lib/wardrobe/account-store';
 
@@ -29,6 +30,7 @@ export function AccountPanel() {
         <Button variant="outline" disabled={busy || !account.ready} onClick={() => action(async () => { importDeviceWardrobe(); await flushAccount(); }, 'Device wardrobe added to your account.')}>Import wardrobe from this device</Button>
         <Button variant="ghost" disabled={busy} onClick={() => action(signOut, 'Signed out.')}>Sign out</Button>
       </div>
+      <EmailTipsSetting userId={user.id} />
       <div className="rounded-lg border border-destructive/30 p-4">
         <h3 className="text-sm font-medium">Delete your data</h3>
         <p className="mt-1 text-xs leading-relaxed text-muted-foreground">Permanently remove your account, wardrobe, saved outfits, shares and uploaded photos.</p>

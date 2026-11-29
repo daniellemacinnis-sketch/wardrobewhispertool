@@ -62,7 +62,7 @@ function Report({ report }: { report: SignupReport }) {
       <p className="mt-1 text-sm text-muted-foreground">Email consent and its answer date are included here and in the CSV.</p>
       <div className="mt-4 overflow-x-auto rounded-lg border border-border">
         <table className="w-full min-w-[1100px] text-left text-xs">
-          <thead className="bg-muted text-muted-foreground"><tr>{['Email', 'Joined', 'How heard', 'UTM source', 'Items', 'Returned', 'Email consent', 'Consent date'].map((heading) => <th key={heading} className="px-3 py-3 font-medium">{heading}</th>)}</tr></thead>
+          <thead className="bg-muted text-muted-foreground"><tr>{['Email', 'Joined', 'How heard', 'UTM source', 'Items', 'Returned', 'Email consent', 'Consent date', 'Brevo sync'].map((heading) => <th key={heading} className="px-3 py-3 font-medium">{heading}</th>)}</tr></thead>
           <tbody className="divide-y divide-border">{report.rows.map((row) => <tr key={row.userId}>
             <td className="px-3 py-3">{row.email || 'No email'}<span className="block text-muted-foreground">{row.displayName}</span></td>
             <td className="px-3 py-3">{new Date(row.createdAt).toLocaleDateString()}</td>
@@ -72,6 +72,7 @@ function Report({ report }: { report: SignupReport }) {
             <td className="px-3 py-3">{row.returnedWithin7Days ? 'Yes' : 'No'}</td>
             <td className="px-3 py-3">{row.emailConsent ? 'Yes' : 'No'}</td>
             <td className="px-3 py-3">{row.emailConsentAt ? new Date(row.emailConsentAt).toLocaleString() : 'Not recorded'}</td>
+            <td className="px-3 py-3">{row.brevoSync === 'synced' ? 'Synced' : row.brevoSync === 'failed' ? 'Failed' : 'Not opted in'}</td>
           </tr>)}</tbody>
         </table>
       </div>

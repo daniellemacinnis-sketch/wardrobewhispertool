@@ -37,6 +37,7 @@ export type Database = {
       }
       profiles: {
         Row: {
+          brevo_sync: string
           created_at: string
           display_name: string
           email_consent: boolean
@@ -49,6 +50,7 @@ export type Database = {
           utm_source: string | null
         }
         Insert: {
+          brevo_sync?: string
           created_at?: string
           display_name?: string
           email_consent?: boolean
@@ -61,6 +63,7 @@ export type Database = {
           utm_source?: string | null
         }
         Update: {
+          brevo_sync?: string
           created_at?: string
           display_name?: string
           email_consent?: boolean

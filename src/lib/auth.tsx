@@ -5,6 +5,7 @@ import { useRouter } from '@tanstack/react-router';
 import { supabase } from '@/integrations/supabase/client';
 import { flushAccount, initializeAccount, refreshAccountPhotos, useAccountState } from '@/lib/wardrobe/account-store';
 import { deleteMyAccount, recordAccountActivity } from '@/lib/wardrobe/account.functions';
+import { syncBrevo } from '@/lib/wardrobe/brevo.functions';
 import { captureFirstLandingAttribution, completePendingSocialSignup } from '@/lib/wardrobe/signup';
 
 type AuthContextValue = {
@@ -48,6 +49,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
       }
       await completePendingSocialSignup(data.user.id);
+      try { await syncBrevo({ data: {} }); } catch { /* Brevo problems never block access. */ }
     };
     void refresh();
     const { data: subscription } = supabase.auth.onAuthStateChange((event) => {

@@ -9,6 +9,7 @@ export type SignupAccount = {
   utmCampaign: string | null;
   emailConsent: boolean;
   emailConsentAt: string | null;
+  brevoSync: 'synced' | 'not_opted_in' | 'failed';
   wardrobeItems: number;
   activityAt: string[];
 };
@@ -71,10 +72,10 @@ function csvCell(value: string | number | boolean | null) {
 }
 
 export function signupReportCsv(rows: SignupReportRow[]) {
-  const header = ['email', 'display_name', 'created_at', 'how_heard', 'utm_source', 'utm_medium', 'utm_campaign', 'email_consent', 'email_consent_at', 'wardrobe_items', 'returned_within_7_days'];
+  const header = ['email', 'display_name', 'created_at', 'how_heard', 'utm_source', 'utm_medium', 'utm_campaign', 'email_consent', 'email_consent_at', 'brevo_sync', 'wardrobe_items', 'returned_within_7_days'];
   const lines = rows.map((row) => [
     row.email, row.displayName, row.createdAt, row.howHeard, row.utmSource, row.utmMedium,
-    row.utmCampaign, row.emailConsent, row.emailConsentAt, row.wardrobeItems, row.returnedWithin7Days,
+    row.utmCampaign, row.emailConsent, row.emailConsentAt, row.brevoSync, row.wardrobeItems, row.returnedWithin7Days,
   ].map(csvCell).join(','));
   return `\uFEFF${header.map(csvCell).join(',')}\n${lines.join('\n')}`;
 }
