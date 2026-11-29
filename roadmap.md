@@ -1,4 +1,5 @@
 # Current request
+- [x] Refresh the home page with rose, olive, blue and yellow accents, six prominent styling shortcuts and three outfit inspiration pictures; checked desktop/phone layout, loaded images, quiz navigation and outfit suggestions.
 - [x] Keep Pinterest and shop inspiration interactions inside the app using local details panels; verified style, saved Pinterest and retailer panels open without new tabs, with no phone overflow or runtime errors.
 - [x] Published the user's saved five-piece Smoke capsule; verified all five pieces and the Hey girl greeting as a signed-out friend, plus the public showcase listing.
 - [ ] Make the Smoke showcase available on the live website: current live version returns 404 for showcase pages; waiting for the user to publish the latest app.

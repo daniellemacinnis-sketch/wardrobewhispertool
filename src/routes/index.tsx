@@ -7,6 +7,7 @@ import { AppShell } from "@/components/wardrobe/AppShell";
 import { OutfitCard } from "@/components/wardrobe/OutfitCard";
 import { WeekPlanner } from "@/components/wardrobe/WeekPlanner";
 import { SavePrintCard } from '@/components/wardrobe/SavePrintCard';
+import { HomeTools, HomeInspiration } from '@/components/wardrobe/HomeExtras';
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Toaster } from "@/components/ui/sonner";
@@ -33,12 +34,12 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "A calm, grown-up styling app for Dan. Catalogue your wardrobe and get outfit suggestions tuned to occasion, weather and mood.",
+          "Your personal styling desk: plan outfits, discover your style and find inspiration from your wardrobe.",
       },
       { property: "og:title", content: "Wardrobe Whisper — What should I wear today?" },
       {
         property: "og:description",
-        content: "A calm, grown-up styling app for Dan. Catalogue your wardrobe and get outfit suggestions tuned to occasion, weather and mood.",
+        content: "Your personal styling desk: plan outfits, discover your style and find inspiration from your wardrobe.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -85,26 +86,28 @@ function Dashboard() {
   return (
     <AppShell>
       <Toaster />
-      <section className="space-y-2">
-        <div className="text-xs uppercase tracking-[0.18em] text-muted-foreground">
+      <section className="-mx-4 space-y-2 border-y border-secondary bg-secondary/50 px-4 py-6 sm:-mx-6 sm:px-6">
+        <div className="text-sm font-medium text-secondary-foreground">
           Hey girl, watcha wearing today?
         </div>
         <h1 className="font-serif text-3xl leading-tight sm:text-5xl">
           What should I wear today?
         </h1>
         <p className="max-w-xl text-sm text-muted-foreground sm:text-base">
-          Pick the register for the day and I'll compose something from your wardrobe.
+          A fresh day. A look that feels like you.
         </p>
       </section>
 
-      <Tabs defaultValue="today" className="mt-8">
+      <HomeTools />
+      <div className="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]">
+      <Tabs defaultValue="today" className="min-w-0">
         <TabsList>
           <TabsTrigger value="today">Today</TabsTrigger>
           <TabsTrigger value="week">Week</TabsTrigger>
         </TabsList>
 
         <TabsContent value="today" className="mt-6 space-y-8">
-          <section className="space-y-6 card-elevated p-5 sm:p-7">
+          <section className="space-y-6 border-y border-border bg-accent/20 px-4 py-6 sm:px-5">
             <ChipRow label="Occasion" options={OCCASIONS} value={occasion} onChange={setOccasion} />
             <ChipRow label="Weather" options={WEATHERS} value={weather} onChange={setWeather} />
             <ChipRow label="Mood" options={MOODS} value={mood} onChange={setMood} />
@@ -167,6 +170,8 @@ function Dashboard() {
           <WeekPlanner occasion={occasion} weather={weather} mood={mood} />
         </TabsContent>
       </Tabs>
+      <HomeInspiration />
+      </div>
 
     </AppShell>
   );
