@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { A5, STYLES, RETAILERS, findGaps, socialUrl } from '../src/lib/wardrobe/tools';
+import { A5, STYLES, RETAILERS, findGaps, socialUrl, shoppingPieces } from '../src/lib/wardrobe/tools';
 import type { WardrobeItem } from '../src/lib/wardrobe/types';
 import { publicPiece } from '../src/lib/wardrobe/public-piece';
 
@@ -35,3 +35,11 @@ test('public sharing omits originals, private notes, favourite status and storag
  expect(projected).not.toHaveProperty('imageStoragePath');
  expect(projected).not.toHaveProperty('originalStoragePath');
 });
+ test('wishlist pieces become searchable gaps without adding owned wishlist entries',()=>{
+ const wishes=[{id:'tunic',name:'Printed tunic',style:'Boho',owned:false},{id:'scarf',name:'Soft scarf',style:'Boho',owned:true}];
+ expect(shoppingPieces(['Printed tunic'],['Everyday shoes'],wishes,[], '')).toEqual(['Printed tunic','Everyday shoes']);
+ });
+ test('explicit wishlist search restores a dismissed piece for that search',()=>{
+ expect(shoppingPieces([],[],[],['Printed tunic'],'Printed tunic')).toEqual(['Printed tunic']);
+ expect(shoppingPieces(['Printed tunic'],[],[],['Printed tunic'],'')).toEqual([]);
+ });

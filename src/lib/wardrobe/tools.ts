@@ -49,3 +49,6 @@ export type Inspiration = { id: string; title: string; url: string; notes: strin
 export type Wish = { id: string; name: string; style: string; owned: boolean };
 export type PrintCard = { id: string; title: string; itemIds: string[]; rationale: string };
 export const A5 = { width: 148, height: 210 } as const;
+export function shoppingPieces(manual: string[], suggested: string[], wishes: Wish[], dismissed: string[], selected: string) {
+  return [...new Set([...wishes.filter(w => !w.owned).map(w => w.name), ...manual, ...suggested, ...(selected ? [selected] : [])])].filter(name => name === selected || !dismissed.includes(name));
+}

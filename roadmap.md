@@ -1,4 +1,5 @@
 # Current request
+- [x] Added Missing pieces below the wishlist heading and per-piece search buttons; wishlist pieces appear in shopping with selected retailer queries ready. Verified a signed-in saved wishlist, in-app query panel, reload, phone width and eight tests; no live retailer products are loaded.
 - [x] Arranged saved A5 garments together without image labels, with names and styling text underneath; verified real saved cards, downloaded/rendered PDF, phone layout and 10 export/account tests.
 - [x] Home inspiration switches between Casual, Romantic and Boho pictures with matching style details; verified all three switches and Explore Boho opening the matching in-app style page, including phone layout.
 - [x] Refresh the home page with rose, olive, blue and yellow accents, six prominent styling shortcuts and three outfit inspiration pictures; checked desktop/phone layout, loaded images, quiz navigation and outfit suggestions.
