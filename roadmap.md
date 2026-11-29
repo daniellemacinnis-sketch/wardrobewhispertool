@@ -7,4 +7,4 @@
 - [x] Brand A5 cards and add Instagram Story PNG export; downloaded PNG verified at exactly 1080 × 1920 and A5 PDF verified with the brand and app address.
 - [x] Run TypeScript, all 32 tests, guest/owner/temporary-account preview flows and phone-width checks with no runtime errors.
 - [ ] Publish the completed changes after the user approves publishing.
-- [ ] Optional custom account-email templates await the user's choice about connecting smallbizpromptshop.com.au as a sending domain; the project itself has already been renamed Wardrobe Whisper, and no live confirmation email was sent during testing.
+- [x] Keep the current account emails for now; the user declined custom email-domain setup, no domain changes were made, and the project remains named Wardrobe Whisper.
