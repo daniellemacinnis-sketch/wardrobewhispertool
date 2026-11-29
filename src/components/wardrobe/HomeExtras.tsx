@@ -64,25 +64,29 @@ export function HomeInspiration() {
   const style = STYLES[activeIndex];
   if (!style) return null;
   const trend = HOME_TRENDS[style.name];
-  return <aside className="mt-8 lg:mt-0" aria-labelledby="home-inspo-title"
+  return <aside className="mt-6" aria-labelledby="home-inspo-title"
     onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
     onFocusCapture={() => setFocused(true)}
     onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}>
     <div className="mb-4 flex items-center justify-between"><h2 id="home-inspo-title" className="font-serif text-2xl">A little outfit inspo</h2><Palette className="h-5 w-5 text-olive" /></div>
-    <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-3" role="group" aria-label="Inspiration style">{STYLES.map((item, index) => <Button key={item.name} className="min-w-0 px-2 text-xs" variant={index === activeIndex ? 'secondary' : 'outline'} aria-pressed={index === activeIndex} onClick={() => select(index)}>{item.name}</Button>)}</div>
-    <div className="mb-3 flex items-center justify-between gap-3">
-      <span className="text-xs text-muted-foreground">{activeIndex + 1} / {STYLES.length}</span>
-      <div className="flex gap-1">
-        <Button variant="ghost" size="icon" aria-label="Previous inspiration" title="Previous inspiration" onClick={() => select(activeIndex - 1)}><ChevronLeft /></Button>
-        <Button variant="ghost" size="icon" aria-label={playing ? 'Pause inspiration' : 'Play inspiration'} title={playing ? 'Pause inspiration' : 'Play inspiration'} onClick={() => setPlaying(value => !value)}>{playing ? <Pause /> : <Play />}</Button>
-        <Button variant="ghost" size="icon" aria-label="Next inspiration" title="Next inspiration" onClick={() => select(activeIndex + 1)}><ChevronRight /></Button>
+    <div className="grid items-start gap-5 sm:grid-cols-[minmax(0,280px)_minmax(0,1fr)] lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)]">
+      <img src={trend.image} alt={`${style.name} flat lay: ${trend.title}`} width={1024} height={1280} loading="lazy" className="aspect-[4/5] w-full rounded-lg bg-secondary object-cover" />
+      <div className="min-w-0 space-y-4">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3" role="group" aria-label="Inspiration style">{STYLES.map((item, index) => <Button key={item.name} className="min-w-0 px-2 text-xs" variant={index === activeIndex ? 'secondary' : 'outline'} aria-pressed={index === activeIndex} onClick={() => select(index)}>{item.name}</Button>)}</div>
+        <div className="flex items-center justify-between gap-3">
+          <span className="text-xs text-muted-foreground">{activeIndex + 1} / {STYLES.length}</span>
+          <div className="flex gap-1">
+            <Button variant="ghost" size="icon" aria-label="Previous inspiration" title="Previous inspiration" onClick={() => select(activeIndex - 1)}><ChevronLeft /></Button>
+            <Button variant="ghost" size="icon" aria-label={playing ? 'Pause inspiration' : 'Play inspiration'} title={playing ? 'Pause inspiration' : 'Play inspiration'} onClick={() => setPlaying(value => !value)}>{playing ? <Pause /> : <Play />}</Button>
+            <Button variant="ghost" size="icon" aria-label="Next inspiration" title="Next inspiration" onClick={() => select(activeIndex + 1)}><ChevronRight /></Button>
+          </div>
+        </div>
+        <article aria-live={playing ? 'off' : 'polite'}>
+          <div className="border-l-4 border-rose pl-4"><p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">2026 trend edit · {style.name}</p><h3 className="mt-1 font-serif text-2xl">{trend.title}</h3><p className="mt-2 text-sm text-muted-foreground">{trend.detail}</p><p className="mt-3 text-sm">{trend.pieces.join(' · ')}</p></div>
+        </article>
+        <p className="text-xs text-muted-foreground">Summer 2026 · Clothing-first outfit ideas</p>
+        <Button asChild variant="outline" className="w-full sm:w-auto"><Link to="/style" onClick={() => setStyle(style.name)}>Explore {style.name} <ArrowUpRight className="h-4 w-4" /></Link></Button>
       </div>
     </div>
-    <article aria-live={playing ? 'off' : 'polite'}>
-      <img src={trend.image} alt={`${style.name} flat lay: ${trend.title}`} width={1024} height={1280} loading="lazy" className="aspect-[4/5] w-full rounded-lg bg-secondary object-cover" />
-      <div className="mt-4 border-l-4 border-rose pl-4"><p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">2026 trend edit · {style.name}</p><h3 className="mt-1 font-serif text-2xl">{trend.title}</h3><p className="mt-2 text-sm text-muted-foreground">{trend.detail}</p><p className="mt-3 text-sm">{trend.pieces.join(' · ')}</p></div>
-    </article>
-    <p className="mt-3 text-xs text-muted-foreground">Summer 2026 · Clothing-first outfit ideas</p>
-    <Button asChild variant="outline" className="mt-4 w-full"><Link to="/style" onClick={() => setStyle(style.name)}>Explore {style.name} <ArrowUpRight className="h-4 w-4" /></Link></Button>
   </aside>;
 }

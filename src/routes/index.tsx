@@ -98,9 +98,10 @@ function Dashboard() {
         </p>
       </section>
 
+      <HomeInspiration />
       <HomeIntroduction />
       <HomeTools />
-      <div className="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]">
+      <div className="mt-8">
       <Tabs defaultValue="today" className="min-w-0">
         <TabsList>
           <TabsTrigger value="today">Today</TabsTrigger>
@@ -171,7 +172,6 @@ function Dashboard() {
           <WeekPlanner occasion={occasion} weather={weather} mood={mood} />
         </TabsContent>
       </Tabs>
-      <HomeInspiration />
       </div>
 
     </AppShell>
