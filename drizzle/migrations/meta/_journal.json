@@ -15,6 +15,13 @@
       "when": 1795931454042,
       "tag": "0001_wardrobe_showcase",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795932018431,
+      "tag": "0002_restrict_showcase_to_published_shares",
+      "breakpoints": true
     }
   ]
 }

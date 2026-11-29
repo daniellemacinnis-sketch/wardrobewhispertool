@@ -16,4 +16,5 @@
 - Keep Bun-run account isolation and export-selection tests in tests/ outside the browser TypeScript compilation, because the test runtime is not an app dependency.
 - Planning tools store private collections and wishlists through the account store; suggested purchases remain wishlist items rather than owned garments to avoid corrupting outfit generation.
 - Public showcases publish explicitly selected server-resolved garment snapshots in a separate public table; copy only enhanced image bytes and never publish private paths, originals, notes or account identities.
+- Showcase rows default to unpublished; public reads require publication consent, while owners retain read access to their own rows, so private drafts cannot leak.
 - Printable collections persist item references and generate an A5 PDF on demand, using the current signed photos instead of storing expired image URLs.

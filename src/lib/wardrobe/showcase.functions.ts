@@ -10,7 +10,7 @@ export const readShowcase = createServerFn({method:'GET'}).inputValidator((input
   const url=process.env['SUPABASE_URL']; const key=process.env['SUPABASE_PUBLISHABLE_KEY'];
   if (!url || !key) throw new Error('Showcase is temporarily unavailable.');
   const client=createClient<Database>(url,key,{auth:{persistSession:false,autoRefreshToken:false},global:{fetch:(input,init)=>{const headers=new Headers(init?.headers); if(key.startsWith('sb_'))headers.delete('Authorization');headers.set('apikey',key);return fetch(input,{...init,headers});}}});
-  let query=client.from('wardrobe_shares').select('id,title,items,created_at').order('created_at',{ascending:false});
+  let query=client.from('wardrobe_shares').select('id,title,items,created_at').eq('is_published',true).order('created_at',{ascending:false});
   if(data.id) query=query.eq('id',data.id);
   const result=await query.range(data.page*12,data.page*12+11);
   if(result.error)throw result.error;
@@ -37,7 +37,7 @@ export const publishWardrobe = createServerFn({method:'POST'}).middleware([requi
     }
     return safe;
   }));
-  const share=await context.supabase.from('wardrobe_shares').insert({user_id:context.userId,title:data.title,items:items as unknown as Json}).select('id').single();
+  const share=await context.supabase.from('wardrobe_shares').insert({user_id:context.userId,title:data.title,items:items as unknown as Json,is_published:true}).select('id').single();
   if(share.error)throw share.error;return share.data;
 });
 
