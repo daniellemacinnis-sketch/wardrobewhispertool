@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { Sparkles, Layers, ShoppingBag, Palette, Pin, Printer, ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { STYLES, useToolState } from '@/lib/wardrobe/tools';
-import { STYLE_INFLUENCERS } from '@/lib/wardrobe/style-influencers';
+import { HOME_TRENDS } from '@/lib/wardrobe/home-trends';
 
 const shortcuts = [
   { to: '/quiz', title: 'Style quiz', icon: Sparkles, tone: 'bg-secondary text-secondary-foreground' },
@@ -63,9 +63,7 @@ export function HomeInspiration() {
   };
   const style = STYLES[activeIndex];
   if (!style) return null;
-  const gallery = STYLE_INFLUENCERS[style.name];
-  const look = gallery.images[0];
-  if (!look) return null;
+  const trend = HOME_TRENDS[style.name];
   return <aside className="mt-8 lg:mt-0" aria-labelledby="home-inspo-title"
     onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
     onFocusCapture={() => setFocused(true)}
@@ -81,10 +79,10 @@ export function HomeInspiration() {
       </div>
     </div>
     <article aria-live={playing ? 'off' : 'polite'}>
-      <img src={look.url} alt={`${gallery.featured.name}: ${look.caption}`} className="aspect-[2/3] w-full rounded-lg object-cover" />
-      <div className="mt-4 border-l-4 border-rose pl-4"><p className="text-xs font-medium uppercase text-muted-foreground">{look.caption}</p><h3 className="mt-1 font-serif text-2xl">{style.name} inspiration</h3><p className="mt-2 text-sm text-muted-foreground">{style.influences}</p><p className="mt-3 text-sm">{style.pieces.join(' · ')}</p></div>
+      <img src={trend.image} alt={`${style.name} flat lay: ${trend.title}`} width={1024} height={1280} loading="lazy" className="aspect-[4/5] w-full rounded-lg bg-secondary object-cover" />
+      <div className="mt-4 border-l-4 border-rose pl-4"><p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">2026 trend edit · {style.name}</p><h3 className="mt-1 font-serif text-2xl">{trend.title}</h3><p className="mt-2 text-sm text-muted-foreground">{trend.detail}</p><p className="mt-3 text-sm">{trend.pieces.join(' · ')}</p></div>
     </article>
-    <p className="mt-3 text-xs text-muted-foreground">Photo: {gallery.featured.name} · Outfit archive</p>
+    <p className="mt-3 text-xs text-muted-foreground">Summer 2026 · Clothing-first outfit ideas</p>
     <Button asChild variant="outline" className="mt-4 w-full"><Link to="/style" onClick={() => setStyle(style.name)}>Explore {style.name} <ArrowUpRight className="h-4 w-4" /></Link></Button>
   </aside>;
 }
