@@ -16,6 +16,21 @@ const shortcuts = [
   { to: '/cards', title: 'Outfit cards', icon: Printer, tone: 'bg-accent text-accent-foreground' },
 ] as const;
 
+export function HomeIntroduction() {
+  return <section className="mt-6 border-b border-border pb-6" aria-labelledby="home-intro-title">
+    <h2 id="home-intro-title" className="font-serif text-xl">Welcome to Wardrobe Whisper</h2>
+    <p className="mt-2 text-sm text-muted-foreground">Your personal wardrobe and outfit planner.</p>
+    <ol className="mt-4 grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2 lg:grid-cols-3">
+      <li><span className="font-semibold">1. Sign in</span> to save your wardrobe and preferences for next time.</li>
+      <li><span className="font-semibold">2. Add your clothes</span> in Wardrobe, upload photos and favourite pieces you love.</li>
+      <li><span className="font-semibold">3. Plan a look</span> on Today: choose your occasion, weather and mood, then suggest an outfit.</li>
+      <li><span className="font-semibold">4. Find your style</span> with the quiz or explore ten styles, with Australian brands listed first.</li>
+      <li><span className="font-semibold">5. Keep and share</span> your favourites, plan your week, create capsules or download A5 outfit cards.</li>
+    </ol>
+    <p className="mt-4 text-xs leading-relaxed text-muted-foreground">Use Missing pieces to explore wishlist shopping ideas; only pieces you deliberately publish appear on the public showcase.</p>
+  </section>;
+}
+
 export function HomeTools() {
   return <section className="mt-7" aria-labelledby="home-tools-title">
     <div className="mb-3 flex items-center justify-between gap-3"><h2 id="home-tools-title" className="font-serif text-xl">Your styling desk</h2><Button asChild variant="ghost" size="sm"><Link to="/tools">All tools <ArrowUpRight className="h-4 w-4" /></Link></Button></div>

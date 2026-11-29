@@ -7,7 +7,7 @@ import { AppShell } from "@/components/wardrobe/AppShell";
 import { OutfitCard } from "@/components/wardrobe/OutfitCard";
 import { WeekPlanner } from "@/components/wardrobe/WeekPlanner";
 import { SavePrintCard } from '@/components/wardrobe/SavePrintCard';
-import { HomeTools, HomeInspiration } from '@/components/wardrobe/HomeExtras';
+import { HomeTools, HomeInspiration, HomeIntroduction } from '@/components/wardrobe/HomeExtras';
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Toaster } from "@/components/ui/sonner";
@@ -98,6 +98,7 @@ function Dashboard() {
         </p>
       </section>
 
+      <HomeIntroduction />
       <HomeTools />
       <div className="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]">
       <Tabs defaultValue="today" className="min-w-0">
