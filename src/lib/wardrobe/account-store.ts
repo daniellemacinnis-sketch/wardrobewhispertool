@@ -34,7 +34,19 @@ export function accountWrite<T>(key: string, value: T) {
   timer = setTimeout(() => { void flushAccount().catch(() => {}); }, 350);
 }
 
-async function signItems(items: WardrobeItem[]) {
+type PhotoRecord = { imageStoragePath?: string; imageUrl?: string; originalStoragePath?: string; originalImageUrl?: string };
+const PHOTO_LIST_KEYS = ['ww:items:v1', 'ww:instagram-ideas:v1', 'ww:pinterest-ideas:v1'] as const;
+async function signAll(source: Values) {
+  const out: Values = {};
+  for (const key of PHOTO_LIST_KEYS) if (Array.isArray(source[key])) out[key] = await signItems(source[key] as PhotoRecord[]);
+  return out;
+}
+async function uploadAll(source: Values, userId: string) {
+  const out: Values = {};
+  for (const key of PHOTO_LIST_KEYS) if (Array.isArray(source[key])) out[key] = await uploadItems(source[key] as PhotoRecord[], userId);
+  return out;
+}
+async function signItems<T extends PhotoRecord>(items: T[]) {
   return Promise.all(items.map(async (item) => {
     const next = { ...item };
     for (const [pathKey, urlKey] of [['imageStoragePath', 'imageUrl'], ['originalStoragePath', 'originalImageUrl']] as const) {
@@ -48,7 +60,7 @@ async function signItems(items: WardrobeItem[]) {
   }));
 }
 
-async function uploadItems(items: WardrobeItem[], userId: string) {
+async function uploadItems<T extends PhotoRecord>(items: T[], userId: string) {
   return Promise.all(items.map(async (item) => {
     const next = { ...item };
     for (const [pathKey, urlKey] of [['imageStoragePath', 'imageUrl'], ['originalStoragePath', 'originalImageUrl']] as const) {
@@ -83,9 +95,9 @@ export async function initializeAccount(userId: string | null) {
     if (wardrobe.error) throw wardrobe.error;
     if (profile.error) throw profile.error;
     const contents = (wardrobe.data?.contents ?? {}) as Values;
-    const items = await signItems((contents['ww:items:v1'] ?? []) as WardrobeItem[]);
+    const signed = await signAll({ 'ww:items:v1': [], ...contents });
     if (generation !== current) return;
-    values = { ...contents, 'ww:items:v1': items, 'ww:prefs:v1': profile.data.preferences };
+    values = { ...contents, ...signed, 'ww:prefs:v1': profile.data.preferences };
     status = { ...status, ready: true, displayName: profile.data.display_name }; notify();
   } catch (error) {
     if (generation !== current) return;
@@ -106,9 +118,9 @@ export async function flushAccount(): Promise<void> {
       while (status.saving && generation === current) {
         const version = revision;
         const snapshot = { ...values };
-        const items = await uploadItems((snapshot['ww:items:v1'] ?? []) as WardrobeItem[], userId);
-        const { ['ww:prefs:v1']: preferences, ...contents } = snapshot;
-        contents['ww:items:v1'] = items;
+        const uploaded = await uploadAll(snapshot, userId);
+        const { ['ww:prefs:v1']: preferences, ...rest } = snapshot;
+        const contents: Values = { ...rest, ...uploaded };
         if (generation !== current) return;
         const wardrobe = await supabase.from('wardrobes').upsert({ user_id: userId, contents: contents as Json, updated_at: new Date().toISOString() });
         if (wardrobe.error) throw wardrobe.error;
@@ -118,9 +130,9 @@ export async function flushAccount(): Promise<void> {
         }
         if (generation !== current) return;
         if (revision === version) {
-          const signedItems = await signItems(items);
+          const signedLists = await signAll(uploaded);
           if (revision !== version || generation !== current) continue;
-          values = { ...values, 'ww:items:v1': signedItems };
+          values = { ...values, ...signedLists };
           status.saving = false; status.error = ''; notify();
         }
       }
@@ -158,6 +170,6 @@ export async function refreshAccountPhotos() {
   if (!status.userId || !status.ready || status.saving) return;
   const current = generation;
   const version = revision;
-  const items = await signItems((values['ww:items:v1'] ?? []) as WardrobeItem[]);
-  if (generation === current && revision === version) { values = { ...values, 'ww:items:v1': items }; notify(); }
+  const signed = await signAll(values);
+  if (generation === current && revision === version) { values = { ...values, ...signed }; notify(); }
 }

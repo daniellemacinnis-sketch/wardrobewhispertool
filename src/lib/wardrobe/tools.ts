@@ -45,7 +45,7 @@ export function socialUrl(raw: string, provider: 'pinterest' | 'instagram') {
   if (url.protocol !== 'https:' || !domains.some(domain => url.hostname === domain || url.hostname === `www.${domain}`)) throw new Error(`Enter a valid ${provider === 'pinterest' ? 'Pinterest' : 'Instagram'} link.`);
   return url.href;
 }
-export type Inspiration = { id: string; title: string; url: string; notes: string; board: string };
+export type Inspiration = { id: string; title: string; url: string; notes: string; board: string; imageUrl?: string; imageStoragePath?: string };
 export type Wish = { id: string; name: string; style: string; owned: boolean };
 export type PrintCard = { id: string; title: string; itemIds: string[]; rationale: string };
 export const A5 = { width: 148, height: 210 } as const;
