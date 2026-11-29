@@ -1,5 +1,5 @@
 # Current request
-- [ ] Connect Pinterest and Instagram publishing: awaiting account ownership choice, supported publishing connection and original/authorised media.
+- [ ] Connect Pinterest and Instagram publishing using each user's own accounts: awaiting custom-setup consent, supported publishing connection and original/authorised media.
 - [x] Add a saved style quiz using the ten existing styles with wardrobe outfit recommendations; verified all ten matches, account answer persistence, saved Looks and phone layout.
 - [x] Fix selected showcase read-access finding; verified private defaults, owner access, deliberate public publication and revocation.
 - [x] Public opt-in wardrobe showcase with the Hey girl greeting and revocable sharing.
