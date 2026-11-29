@@ -1,11 +1,9 @@
 import { Link } from '@tanstack/react-router';
-import { useState } from 'react';
-import { Sparkles, Layers, ShoppingBag, Palette, Pin, Printer, ArrowUpRight } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Sparkles, Layers, ShoppingBag, Palette, Pin, Printer, ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { STYLES, useToolState } from '@/lib/wardrobe/tools';
-import oliveImage from '@/assets/inspiration/olive-everyday.jpg';
-import roseImage from '@/assets/inspiration/rose-polished.jpg';
-import blueImage from '@/assets/inspiration/blue-creative.jpg';
+import { STYLE_INFLUENCERS } from '@/lib/wardrobe/style-influencers';
 
 const shortcuts = [
   { to: '/quiz', title: 'Style quiz', icon: Sparkles, tone: 'bg-secondary text-secondary-foreground' },
@@ -39,26 +37,54 @@ export function HomeTools() {
   </section>;
 }
 
-const inspiration = [
-  { image: oliveImage, title: 'Everyday olive', style: 'Casual', alt: 'Olive vest, white shirt and wide-leg jeans with a rose scarf' },
-  { image: roseImage, title: 'A little polished', style: 'Romantic', alt: 'Dusty rose satin jacket with burgundy trousers and nude shoes' },
-  { image: blueImage, title: 'Creative spirit', style: 'Boho', alt: 'Navy floral tunic with charcoal trousers and blue boots' },
-];
-
 export function HomeInspiration() {
-  const [active, setActive] = useState('Casual');
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
   const [, setStyle] = useToolState('ww:style:v1', 'Casual');
-  const look = inspiration.find(item => item.style === active) ?? inspiration[0];
-  const style = STYLES.find(item => item.name === active);
-  if (!look || !style) return null;
-  return <aside className="mt-8 lg:mt-0" aria-labelledby="home-inspo-title">
+  useEffect(() => {
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setPlaying(!preference.matches);
+    const update = () => setPlaying(!preference.matches);
+    preference.addEventListener('change', update);
+    return () => preference.removeEventListener('change', update);
+  }, []);
+  useEffect(() => {
+    if (!playing || hovered || focused) return;
+    const timer = window.setInterval(() => {
+      if (!document.hidden) setActiveIndex(index => (index + 1) % STYLES.length);
+    }, 6000);
+    return () => window.clearInterval(timer);
+  }, [playing, hovered, focused]);
+  const select = (index: number) => {
+    setActiveIndex((index + STYLES.length) % STYLES.length);
+    setPlaying(false);
+  };
+  const style = STYLES[activeIndex];
+  if (!style) return null;
+  const gallery = STYLE_INFLUENCERS[style.name];
+  const look = gallery.images[0];
+  if (!look) return null;
+  return <aside className="mt-8 lg:mt-0" aria-labelledby="home-inspo-title"
+    onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
+    onFocusCapture={() => setFocused(true)}
+    onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}>
     <div className="mb-4 flex items-center justify-between"><h2 id="home-inspo-title" className="font-serif text-2xl">A little outfit inspo</h2><Palette className="h-5 w-5 text-olive" /></div>
-    <div className="mb-4 grid grid-cols-3 gap-2" role="group" aria-label="Inspiration style">{inspiration.map(item => <Button key={item.style} variant={item.style === active ? 'secondary' : 'outline'} aria-pressed={item.style === active} onClick={() => setActive(item.style)}>{item.style}</Button>)}</div>
-    <article aria-live="polite">
-      <img src={look.image} alt={look.alt} className="aspect-[2/3] w-full rounded-lg object-cover" />
-      <div className="mt-4 border-l-4 border-rose pl-4"><p className="text-xs font-medium uppercase text-muted-foreground">{look.title}</p><h3 className="mt-1 font-serif text-2xl">{style.name} inspiration</h3><p className="mt-2 text-sm text-muted-foreground">{style.influences}</p><p className="mt-3 text-sm">{style.pieces.join(' · ')}</p></div>
+    <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-3" role="group" aria-label="Inspiration style">{STYLES.map((item, index) => <Button key={item.name} className="min-w-0 px-2 text-xs" variant={index === activeIndex ? 'secondary' : 'outline'} aria-pressed={index === activeIndex} onClick={() => select(index)}>{item.name}</Button>)}</div>
+    <div className="mb-3 flex items-center justify-between gap-3">
+      <span className="text-xs text-muted-foreground">{activeIndex + 1} / {STYLES.length}</span>
+      <div className="flex gap-1">
+        <Button variant="ghost" size="icon" aria-label="Previous inspiration" title="Previous inspiration" onClick={() => select(activeIndex - 1)}><ChevronLeft /></Button>
+        <Button variant="ghost" size="icon" aria-label={playing ? 'Pause inspiration' : 'Play inspiration'} title={playing ? 'Pause inspiration' : 'Play inspiration'} onClick={() => setPlaying(value => !value)}>{playing ? <Pause /> : <Play />}</Button>
+        <Button variant="ghost" size="icon" aria-label="Next inspiration" title="Next inspiration" onClick={() => select(activeIndex + 1)}><ChevronRight /></Button>
+      </div>
+    </div>
+    <article aria-live={playing ? 'off' : 'polite'}>
+      <img src={look.url} alt={`${gallery.featured.name}: ${look.caption}`} className="aspect-[2/3] w-full rounded-lg object-cover" />
+      <div className="mt-4 border-l-4 border-rose pl-4"><p className="text-xs font-medium uppercase text-muted-foreground">{look.caption}</p><h3 className="mt-1 font-serif text-2xl">{style.name} inspiration</h3><p className="mt-2 text-sm text-muted-foreground">{style.influences}</p><p className="mt-3 text-sm">{style.pieces.join(' · ')}</p></div>
     </article>
-    <p className="mt-3 text-xs text-muted-foreground">Illustrative style inspiration</p>
-    <Button asChild variant="outline" className="mt-4 w-full"><Link to="/style" onClick={() => setStyle(active)}>Explore {active} <ArrowUpRight className="h-4 w-4" /></Link></Button>
+    <p className="mt-3 text-xs text-muted-foreground">Photo: {gallery.featured.name} · Outfit archive</p>
+    <Button asChild variant="outline" className="mt-4 w-full"><Link to="/style" onClick={() => setStyle(style.name)}>Explore {style.name} <ArrowUpRight className="h-4 w-4" /></Link></Button>
   </aside>;
 }

@@ -23,5 +23,5 @@
 - Style-brand examples live in a presentation-only catalogue keyed to the shared styles, with research sources and no effect on quiz scoring or outfit generation.
 - Style influencer galleries use credited archived photos stored through asset pointers, with in-app profile references rather than live social feeds or follow actions.
 - Use a shared local inspiration-details dialog for social and retailer sources; never iframe blocked websites or imply saved notes are live provider content.
-- Keep homepage shortcuts and illustrative imagery in a presentation-only module so existing outfit generation and account persistence remain unchanged.
+- Keep homepage shortcuts and rotating inspiration in a presentation-only module using the shared style catalogue and credited archive images; pause rotation for focus, pointer interaction and reduced-motion preferences so outfit generation and persistence remain unchanged.
 - Saved A5 cards use a shared label-free, worn-position garment arrangement with edge-background cutouts; PDF rasterization follows DOM stacking and the same cutout canvases, with names and styling text below.

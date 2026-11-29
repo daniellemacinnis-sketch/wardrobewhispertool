@@ -1,4 +1,5 @@
 # Current request
+- [x] Home inspiration rotates through all ten styles using matching credited archive photos; verified automatic rotation, pause/play, previous/next wrap, every image, matching Explore link, phone width and reduced-motion behaviour.
 - [x] Added researched influencer recommendations under all ten styles with 20 credited archive images from Kate Waterhouse and Elle Ferguson; verified every image, style switching, in-app profiles, phone width and no runtime errors. Photos are featured examples rather than a gallery for every recommended creator.
 - [x] Prioritised Australian brands and retailers in every style, with international examples separately below; verified all ten styles, in-app sources, phone width and priority test.
 - [x] Added three researched clothing-brand examples with signature pieces and source details for each of the ten styles, noting brands can span styles; checked every style, in-app sources, phone width and no runtime errors.
