@@ -1,4 +1,6 @@
 # Current request
+- [ ] Turn off Brevo API IP blocking; blocked: list 23 read returned Brevo 401 for an unrecognised IP, and the security page redirects to Brevo login. Owner must deactivate API-key blocking under Security → Authorised IPs.
+- [ ] Verify a real opted-in sign-up in Brevo list 23 and the owner’s admin sync column; waiting for a confirmable email address.
 - [x] Show one shared signed-out sample banner below the app header and label sample clothing and outfit suggestions, with all labels hidden when signed in.
 - [x] Verify banner navigation, sample tags and signed-in visibility without changing wardrobe behaviour; checked 14 app pages, generated outfits and week suggestions, phone layout and signed-in account visibility.
 - [x] Use Wardrobe Whisper consistently and add the Small Biz Prompt Shop byline; project renamed, page/header/sign-in/card branding checked, byline opens the supplied site in a new tab.
