@@ -1,4 +1,5 @@
 # Current request
+- [x] Added researched influencer recommendations under all ten styles with 20 credited archive images from Kate Waterhouse and Elle Ferguson; verified every image, style switching, in-app profiles, phone width and no runtime errors. Photos are featured examples rather than a gallery for every recommended creator.
 - [x] Prioritised Australian brands and retailers in every style, with international examples separately below; verified all ten styles, in-app sources, phone width and priority test.
 - [x] Added three researched clothing-brand examples with signature pieces and source details for each of the ten styles, noting brands can span styles; checked every style, in-app sources, phone width and no runtime errors.
 - [x] Composed A5 garments as worn with intentional overlap, neckline scarves, upper earrings and lower shoes; removed light image-edge backgrounds for clean overlaps. Verified six real saved garment cutouts, matching downloaded/rendered PDF, phone width, no runtime errors and 12 account/export tests.
