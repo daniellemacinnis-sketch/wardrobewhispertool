@@ -1,9 +1,10 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
-import { ShoppingBag, Pin, Camera, Printer, Palette, ArrowUpRight, Globe } from 'lucide-react';
+import { ShoppingBag, Pin, Camera, Printer, Palette, ArrowUpRight, Globe, Sparkles } from 'lucide-react';
 import { AppShell } from '@/components/wardrobe/AppShell';
 import { Button } from '@/components/ui/button';
 import { pageMeta } from '@/lib/wardrobe/meta';
 const tools = [
+  {to:'/quiz',title:'Style quiz',description:'Your instincts. Your style. Your next outfit.',icon:Sparkles},
   {to:'/shopping',title:'Missing pieces',description:'Find the gaps. Shop closer to home.',icon:ShoppingBag},
   {to:'/pinterest',title:'Pinterest inspiration',description:'A home for pins, designers and ideas.',icon:Pin},
   {to:'/instagram',title:'Fashion feed',description:'Keep the accounts and posts you love.',icon:Camera},

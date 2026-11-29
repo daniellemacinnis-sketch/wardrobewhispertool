@@ -1,4 +1,5 @@
 # Current request
+- [x] Add a saved style quiz using the ten existing styles with wardrobe outfit recommendations; verified all ten matches, account answer persistence, saved Looks and phone layout.
 - [x] Fix selected showcase read-access finding; verified private defaults, owner access, deliberate public publication and revocation.
 - [x] Public opt-in wardrobe showcase with the Hey girl greeting and revocable sharing.
 - [x] Missing-piece finder with country-specific retailer links and search options; retailer sites checked.

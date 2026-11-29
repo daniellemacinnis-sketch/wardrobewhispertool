@@ -17,6 +17,7 @@ import { Route as InsightsRouteImport } from './routes/insights'
 import { Route as InstagramRouteImport } from './routes/instagram'
 import { Route as LooksRouteImport } from './routes/looks'
 import { Route as PinterestRouteImport } from './routes/pinterest'
+import { Route as QuizRouteImport } from './routes/quiz'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as ShoppingRouteImport } from './routes/shopping'
@@ -68,6 +69,11 @@ const LooksRoute = LooksRouteImport.update({
 const PinterestRoute = PinterestRouteImport.update({
   id: '/pinterest',
   path: '/pinterest',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuizRoute = QuizRouteImport.update({
+  id: '/quiz',
+  path: '/quiz',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
@@ -140,6 +146,7 @@ export interface FileRoutesByFullPath {
   '/instagram': typeof InstagramRoute
   '/looks': typeof LooksRoute
   '/pinterest': typeof PinterestRoute
+  '/quiz': typeof QuizRoute
   '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
   '/shopping': typeof ShoppingRoute
@@ -162,6 +169,7 @@ export interface FileRoutesByTo {
   '/instagram': typeof InstagramRoute
   '/looks': typeof LooksRoute
   '/pinterest': typeof PinterestRoute
+  '/quiz': typeof QuizRoute
   '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
   '/shopping': typeof ShoppingRoute
@@ -184,6 +192,7 @@ export interface FileRoutesById {
   '/instagram': typeof InstagramRoute
   '/looks': typeof LooksRoute
   '/pinterest': typeof PinterestRoute
+  '/quiz': typeof QuizRoute
   '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
   '/shopping': typeof ShoppingRoute
@@ -208,6 +217,7 @@ export interface FileRouteTypes {
     | '/instagram'
     | '/looks'
     | '/pinterest'
+    | '/quiz'
     | '/reset-password'
     | '/settings'
     | '/shopping'
@@ -230,6 +240,7 @@ export interface FileRouteTypes {
     | '/instagram'
     | '/looks'
     | '/pinterest'
+    | '/quiz'
     | '/reset-password'
     | '/settings'
     | '/shopping'
@@ -251,6 +262,7 @@ export interface FileRouteTypes {
     | '/instagram'
     | '/looks'
     | '/pinterest'
+    | '/quiz'
     | '/reset-password'
     | '/settings'
     | '/shopping'
@@ -274,6 +286,7 @@ export interface RootRouteChildren {
   InstagramRoute: typeof InstagramRoute
   LooksRoute: typeof LooksRoute
   PinterestRoute: typeof PinterestRoute
+  QuizRoute: typeof QuizRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SettingsRoute: typeof SettingsRoute
   ShoppingRoute: typeof ShoppingRoute
@@ -342,6 +355,13 @@ declare module '@tanstack/react-router' {
       path: '/pinterest'
       fullPath: '/pinterest'
       preLoaderRoute: typeof PinterestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quiz': {
+      id: '/quiz'
+      path: '/quiz'
+      fullPath: '/quiz'
+      preLoaderRoute: typeof QuizRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -454,6 +474,7 @@ const rootRouteChildren: RootRouteChildren = {
   InstagramRoute: InstagramRoute,
   LooksRoute: LooksRoute,
   PinterestRoute: PinterestRoute,
+  QuizRoute: QuizRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SettingsRoute: SettingsRoute,
   ShoppingRoute: ShoppingRoute,
