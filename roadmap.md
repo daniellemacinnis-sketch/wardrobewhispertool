@@ -1,4 +1,9 @@
 # Current request
+- [ ] Add private feedback collection with anonymous or signed-in submission, a one-time third-day prompt, an owner-only admin tab and CSV export.
+- [ ] Add the public Founding testers page and footer links, listing only consented first names oldest first so the newest appears last.
+- [ ] Show one signed-out founding-tester nudge per visit beneath sample outfits.
+- [ ] Add the signed-in Today checklist for five pieces, a first generated outfit and submitted feedback, hiding it when complete.
+- [ ] Test validation, permissions, ordering, third-day prompting, checklist progress and the guest nudge; verify the main flows in the preview.
 - [x] Verify Brevo access is no longer blocked for the app's existing API key; contact lookup returned HTTP 200. No security setting was changed by the agent.
 - [x] Verify the supplied real email in Brevo list 23 and the owner’s admin sync column; existing confirmed, opted-in account is in list 23 and the signed-in admin row shows Synced. No duplicate account was created.
 - [x] Show one shared signed-out sample banner below the app header and label sample clothing and outfit suggestions, with all labels hidden when signed in.

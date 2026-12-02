@@ -1,43 +1,18 @@
-# Weekly outfit planner
+# Feedback and founding testers
 
-Add a **Week** view on the Today screen where you plan an outfit for each day Mon–Sun, generate suggestions on demand, and drag an outfit from one day onto another to swap them.
+Add the four requested features without changing existing wardrobe behaviour.
 
-## What you'll see
+## What you will see
 
-Today screen gains a two-tab header:
-
-- **Today** — the current single-day board (unchanged)
-- **Week** — horizontal strip of 7 day cards (Mon → Sun, current week)
-
-Each day card shows:
-- Day label + date ("Mon 27")
-- Either the planned outfit board (compact) or an empty "Plan a look" tile
-- On the outfit: a small drag handle, a "Shuffle" button (regenerate), and a "Clear" button
-- Week navigation: ‹ prev week · **This week** · next week ›
-
-## Interactions
-
-- **Plan a look** on an empty day → generates an outfit using current weather/mood defaults and pins it to that date.
-- **Drag** an outfit card from one day onto another day → the two outfits swap positions (empty target = move).
-- **Shuffle** → regenerates that day's outfit while keeping the date pinned.
-- **Wore this** → marks worn (existing history flow), keeps the plan.
-- Plans persist across page reloads and appear on the single-day Today card when the plan matches today's date.
+- A **Give feedback** button in every page footer opens the three-question form, with both consent boxes unticked. Signed-in members also see it automatically once on their third separate day of use.
+- The existing admin page gains **Signups** and **Feedback** tabs. Feedback includes every answer, consent choice, date, page and UTM source, plus a CSV download.
+- A public **Founding testers** page at `/founding-testers` shows consented first names, oldest first so the newest is last. Its empty message appears until someone opts in.
+- A signed-out visitor sees one small founding-tester invitation per visit beneath a sample outfit.
+- A signed-in Today checklist tracks **Add 5 pieces**, **Get your first outfit** and **Tell us one thing**, then disappears when all three are complete.
 
 ## Technical details
 
-Data:
-- New localStorage bucket `ww:plans:v1` = `Record<isoDate, Outfit>`.
-- New store hook `useWeekPlan()` in `src/lib/wardrobe/store.ts`: `{ plans, planFor(date), setPlan(date, outfit), clearPlan(date), swapPlans(a, b) }`. Emits via the existing `emit()` cross-tab sync.
-- ISO date helpers (`toISODate`, `startOfWeekMon`, `addDays`) in a small `src/lib/wardrobe/date.ts` — no new deps.
-
-UI:
-- New component `src/components/wardrobe/WeekPlanner.tsx` renders the 7-day strip.
-- New compact variant `OutfitCardCompact` (or a `compact` prop on `OutfitCard`) — thumbnail flat-lay row, occasion/weather chips only, no rationale body.
-- Drag & drop uses **native HTML5 DnD** (draggable div + `onDragOver`/`onDrop`) — no new dependency. Touch fallback: long-press → "Move to…" popover listing the other 6 days.
-- Today route (`src/routes/index.tsx`) wraps existing content in shadcn `<Tabs>` with `Today` / `Week`; default tab = `Today`.
-
-Generator wiring:
-- Reuses `generateOutfit()` with current mood/weather/occasion selection and existing `avoidSignatures` set so a week of plans stays varied.
-
-Out of scope:
-- No monthly calendar, no recurring plans, no cross-week drag, no server sync (localStorage only, consistent with the rest of the app).
+- Create a private `feedback` table with insert-only access for visitors, owner-linked inserts for signed-in users and admin-only row reads.
+- Use validated server functions for anonymous and signed-in submissions, third-day status, the admin report and the consented public name list. Anonymous submissions never accept a user ID.
+- Reuse the existing account activity and account storage for third-day prompting and checklist progress. Include feedback in account deletion.
+- Add focused tests for validation, consent, name ordering, third-day eligibility, checklist progress and CSV escaping, then verify the main browser flows.
