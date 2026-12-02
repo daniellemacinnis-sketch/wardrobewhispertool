@@ -3,7 +3,8 @@ import type { User } from '@supabase/supabase-js';
 import { useQueryClient } from '@tanstack/react-query';
 import { useRouter } from '@tanstack/react-router';
 import { supabase } from '@/integrations/supabase/client';
-import { flushAccount, initializeAccount, refreshAccountPhotos, useAccountState } from '@/lib/wardrobe/account-store';
+import { accountRead, accountWrite, flushAccount, initializeAccount, refreshAccountPhotos, useAccountState } from '@/lib/wardrobe/account-store';
+import { FIRST_WIN_STARTED_KEY } from '@/lib/wardrobe/first-win';
 import { deleteMyAccount, recordAccountActivity } from '@/lib/wardrobe/account.functions';
 import { syncBrevo } from '@/lib/wardrobe/brevo.functions';
 import { captureFirstLandingAttribution, completePendingSocialSignup } from '@/lib/wardrobe/signup';
@@ -38,6 +39,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setUser(data.user); setLoading(false);
       await initializeAccount(data.user?.id ?? null);
       if (!live || !data.user || request !== sequence) return;
+      const items = accountRead<unknown[]>('ww:items:v1', []);
+      if (!accountRead(FIRST_WIN_STARTED_KEY, false) && items.length === 0) accountWrite(FIRST_WIN_STARTED_KEY, true);
       const today = new Date().toISOString().slice(0, 10);
       const activityKey = `ww:activity:${data.user.id}`;
       if (window.localStorage.getItem(activityKey) !== today) {

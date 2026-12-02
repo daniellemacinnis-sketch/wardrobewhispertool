@@ -8,6 +8,7 @@ import { OutfitCard } from "@/components/wardrobe/OutfitCard";
 import { WeekPlanner } from "@/components/wardrobe/WeekPlanner";
 import { SavePrintCard } from '@/components/wardrobe/SavePrintCard';
 import { HomeTools, HomeInspiration, HomeIntroduction } from '@/components/wardrobe/HomeExtras';
+import { FirstWinChecklist } from '@/components/wardrobe/FirstWinChecklist';
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Toaster } from "@/components/ui/sonner";
@@ -21,6 +22,7 @@ import {
   usePreferences,
   useTodaySelections,
   useWardrobe,
+  recordFirstOutfit,
 } from "@/lib/wardrobe/store";
 import type { Mood, Occasion, Outfit, Weather } from "@/lib/wardrobe/types";
 
@@ -82,6 +84,7 @@ function Dashboard() {
       return;
     }
     setOutfit(next);
+    recordFirstOutfit();
   };
 
   return (
@@ -97,6 +100,7 @@ function Dashboard() {
         </p>
       </section>
 
+      <FirstWinChecklist itemCount={items.length} />
       <HomeInspiration />
       <HomeIntroduction />
       <HomeTools />

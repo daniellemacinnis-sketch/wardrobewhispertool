@@ -7,6 +7,7 @@ import { useAuth } from "@/lib/auth";
 import { initializeAccount, retryAccountSave, useAccountState } from "@/lib/wardrobe/account-store";
 import { BrandByline } from "./BrandByline";
 import { SampleBanner, SampleScope } from "./SampleLabels";
+import { SiteFooter } from "./SiteFooter";
 
 const NAV = [
   { to: "/", label: "Today", icon: Sun },
@@ -65,10 +66,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         {account.ready ? children : <p className="py-8 text-sm text-muted-foreground">Loading wardrobe…</p>}
       </main>
 
-      <footer className="mx-auto mb-20 flex max-w-6xl flex-wrap items-center justify-between gap-3 border-t border-border px-4 py-6 text-xs text-muted-foreground sm:px-6 xl:mb-0">
-        <span>Wardrobe Whisper</span>
-        <Link to="/privacy" className="underline underline-offset-4 hover:text-foreground">Privacy</Link>
-      </footer>
+      <SiteFooter className="mb-20 xl:mb-0" />
 
       {/* mobile bottom nav */}
       <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-border/60 bg-background/95 backdrop-blur-md xl:hidden">

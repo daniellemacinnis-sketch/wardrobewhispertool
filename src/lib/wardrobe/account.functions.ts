@@ -47,7 +47,7 @@ export const deleteMyAccount = createServerFn({ method: 'POST' })
       }
     }
 
-    for (const table of ['wardrobe_shares', 'wardrobes', 'account_activity', 'user_roles'] as const) {
+    for (const table of ['wardrobe_shares', 'wardrobes', 'account_activity', 'feedback', 'user_roles'] as const) {
       const { error } = await supabaseAdmin.from(table).delete().eq('user_id', userId);
       if (error) throw error;
     }

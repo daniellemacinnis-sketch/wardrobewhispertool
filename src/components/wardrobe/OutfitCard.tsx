@@ -2,6 +2,7 @@ import type { Outfit, WardrobeItem } from "@/lib/wardrobe/types";
 import { GarmentVisual } from "./GarmentVisual";
 import { Badge } from "@/components/ui/badge";
 import { SampleTag } from "./SampleLabels";
+import { SampleOutfitNudge } from "./SampleOutfitNudge";
 
 const CATEGORY_LABEL: Record<string, string> = {
   top: "Top",
@@ -29,6 +30,7 @@ export function OutfitCard({
   const rest = items.filter((i) => i !== hero);
 
   return (
+    <div className="space-y-3">
     <article className="card-elevated overflow-hidden">
       <div className="grid gap-0 md:grid-cols-[1.4fr_1fr]">
         {/* Hero panel */}
@@ -73,5 +75,7 @@ export function OutfitCard({
         </div>
       </div>
     </article>
+    <SampleOutfitNudge itemIds={outfit.itemIds} />
+    </div>
   );
 }

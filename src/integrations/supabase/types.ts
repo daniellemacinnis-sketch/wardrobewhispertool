@@ -21,6 +21,7 @@ export type Database = {
           last_seen_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           activity_date?: string
           first_seen_at?: string
@@ -35,6 +36,46 @@ export type Database = {
         }
         Relationships: []
       }
+      feedback: {
+        Row: {
+          annoyance: string
+          created_at: string
+          founding_tester: boolean
+          hoped_for: string
+          id: string
+          page_path: string
+          quote_with_first_name: boolean
+          recommendation: number
+          user_id: string | null
+          utm_source: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          annoyance?: string
+          created_at?: string
+          founding_tester?: boolean
+          hoped_for?: string
+          id?: string
+          page_path: string
+          quote_with_first_name?: boolean
+          recommendation: number
+          user_id?: string | null
+          utm_source?: string | null
+        }
+        Update: {
+          annoyance?: string
+          created_at?: string
+          founding_tester?: boolean
+          hoped_for?: string
+          id?: string
+          page_path?: string
+          quote_with_first_name?: boolean
+          recommendation?: number
+          user_id?: string | null
+          utm_source?: string | null
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           brevo_sync: string
@@ -44,11 +85,12 @@ export type Database = {
           email_consent_at: string | null
           how_heard: string | null
           id: string
-          preferences: Json
+          preferences: NonNullable<Json>
           utm_campaign: string | null
           utm_medium: string | null
           utm_source: string | null
         }
+        ComputedFields: never
         Insert: {
           brevo_sync?: string
           created_at?: string
@@ -57,7 +99,7 @@ export type Database = {
           email_consent_at?: string | null
           how_heard?: string | null
           id: string
-          preferences?: Json
+          preferences?: NonNullable<Json>
           utm_campaign?: string | null
           utm_medium?: string | null
           utm_source?: string | null
@@ -70,7 +112,7 @@ export type Database = {
           email_consent_at?: string | null
           how_heard?: string | null
           id?: string
-          preferences?: Json
+          preferences?: NonNullable<Json>
           utm_campaign?: string | null
           utm_medium?: string | null
           utm_source?: string | null
@@ -83,6 +125,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -100,15 +143,16 @@ export type Database = {
           created_at: string
           id: string
           is_published: boolean
-          items: Json
+          items: NonNullable<Json>
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
           is_published?: boolean
-          items?: Json
+          items?: NonNullable<Json>
           title: string
           user_id: string
         }
@@ -116,7 +160,7 @@ export type Database = {
           created_at?: string
           id?: string
           is_published?: boolean
-          items?: Json
+          items?: NonNullable<Json>
           title?: string
           user_id?: string
         }
@@ -124,17 +168,18 @@ export type Database = {
       }
       wardrobes: {
         Row: {
-          contents: Json
+          contents: NonNullable<Json>
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
-          contents?: Json
+          contents?: NonNullable<Json>
           updated_at?: string
           user_id: string
         }
         Update: {
-          contents?: Json
+          contents?: NonNullable<Json>
           updated_at?: string
           user_id?: string
         }

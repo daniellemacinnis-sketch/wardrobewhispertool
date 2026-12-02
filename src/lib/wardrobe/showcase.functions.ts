@@ -37,7 +37,7 @@ export const publishWardrobe = createServerFn({method:'POST'}).middleware([requi
     }
     return safe;
   }));
-  const share=await context.supabase.from('wardrobe_shares').insert({user_id:context.userId,title:data.title,items:items as unknown as Json,is_published:true}).select('id').single();
+  const share=await context.supabase.from('wardrobe_shares').insert({user_id:context.userId,title:data.title,items:items as unknown as NonNullable<Json>,is_published:true}).select('id').single();
   if(share.error)throw share.error;return share.data;
 });
 

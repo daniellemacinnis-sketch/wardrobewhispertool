@@ -21,7 +21,7 @@ import {
 } from "@/components/ui/dialog";
 import { Toaster } from "@/components/ui/sonner";
 import { cn } from "@/lib/utils";
-import { useWardrobe, useCapsules, usePreferences, useHistory, type Capsule } from "@/lib/wardrobe/store";
+import { useWardrobe, useCapsules, usePreferences, useHistory, recordFirstOutfit, type Capsule } from "@/lib/wardrobe/store";
 import { generateOutfit } from "@/lib/wardrobe/generator";
 import { encodeSharePayload, type SharedItem } from "@/lib/wardrobe/share";
 import type { Category, Mood, Occasion, Outfit, WardrobeItem, Weather } from "@/lib/wardrobe/types";
@@ -425,6 +425,7 @@ function CapsuleSuggest({
       return;
     }
     setOutfit(next);
+    recordFirstOutfit();
     setAvoid((prev) => {
       const n = new Set(prev);
       n.add([...next.itemIds].sort().join("|"));

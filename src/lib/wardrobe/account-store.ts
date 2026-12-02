@@ -122,10 +122,10 @@ export async function flushAccount(): Promise<void> {
         const { ['ww:prefs:v1']: preferences, ...rest } = snapshot;
         const contents: Values = { ...rest, ...uploaded };
         if (generation !== current) return;
-        const wardrobe = await supabase.from('wardrobes').upsert({ user_id: userId, contents: contents as Json, updated_at: new Date().toISOString() });
+        const wardrobe = await supabase.from('wardrobes').upsert({ user_id: userId, contents: contents as NonNullable<Json>, updated_at: new Date().toISOString() });
         if (wardrobe.error) throw wardrobe.error;
         if (preferences) {
-          const profile = await supabase.from('profiles').update({ preferences: preferences as Json }).eq('id', userId);
+          const profile = await supabase.from('profiles').update({ preferences: preferences as NonNullable<Json> }).eq('id', userId);
           if (profile.error) throw profile.error;
         }
         if (generation !== current) return;

@@ -4,6 +4,7 @@ import { z } from "zod";
 
 import { GarmentVisual } from "@/components/wardrobe/GarmentVisual";
 import { Button } from "@/components/ui/button";
+import { SiteFooter } from "@/components/wardrobe/SiteFooter";
 import { Badge } from "@/components/ui/badge";
 import type { Category, WardrobeItem } from "@/lib/wardrobe/types";
 import { decodeSharePayload, type SharedCapsule, type SharedItem } from "@/lib/wardrobe/share";
@@ -69,6 +70,7 @@ function SharedCapsulePage() {
         <Button asChild className="mt-6">
           <Link to="/">Open Wardrobe Whisper</Link>
         </Button>
+        <SiteFooter showBrand={false} className="mt-12 px-0" />
       </main>
     );
   }
@@ -130,9 +132,7 @@ function SharedCapsulePage() {
           </section>
         ))}
 
-        <footer className="mt-14 border-t border-border/60 pt-6 text-center text-xs text-muted-foreground">
-          Shared from Wardrobe Whisper, a calm styling app.
-        </footer>
+        <SiteFooter showBrand={false} className="mt-14 border-border/60 px-0" />
       </section>
     </main>
   );

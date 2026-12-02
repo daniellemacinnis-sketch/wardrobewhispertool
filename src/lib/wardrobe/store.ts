@@ -16,6 +16,7 @@ const KEYS = {
   capsules: "ww:capsules:v1",
   today: "ww:today:v1",
   seeded: "ww:seeded:v3",
+  firstOutfit: "ww:first-outfit-generated:v1",
 } as const;
 
 
@@ -69,6 +70,12 @@ function ensureSeed() {
 
 export function canEditWardrobe(userId: string | null) {
   return userId !== null;
+}
+
+export function recordFirstOutfit() {
+  if (typeof window === "undefined") return;
+  write(KEYS.firstOutfit, true);
+  emit();
 }
 
 export function useWardrobe() {

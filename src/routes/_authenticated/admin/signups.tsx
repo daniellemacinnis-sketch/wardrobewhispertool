@@ -4,9 +4,12 @@ import { Download, ShieldCheck, Users, Shirt, CalendarCheck } from 'lucide-react
 import { AppShell } from '@/components/wardrobe/AppShell';
 import { ToolHeader } from '@/components/wardrobe/ToolHeader';
 import { Button } from '@/components/ui/button';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { getSignupAnalytics } from '@/lib/wardrobe/account.functions';
+import { getAdminFeedback } from '@/lib/wardrobe/feedback.functions';
 import { downloadBlob } from '@/lib/wardrobe/export';
 import { signupReportCsv, type CountEntry, type SignupReport } from '@/lib/wardrobe/signup-report';
+import { feedbackCsv, type FeedbackAdminRow } from '@/lib/wardrobe/feedback';
 
 const reportQuery = queryOptions({
   queryKey: ['admin-signup-report'],
@@ -14,8 +17,19 @@ const reportQuery = queryOptions({
   staleTime: 30_000,
 });
 
+const feedbackQuery = queryOptions({
+  queryKey: ['admin-feedback'],
+  queryFn: () => getAdminFeedback(),
+  staleTime: 30_000,
+});
+
 export const Route = createFileRoute('/_authenticated/admin/signups')({
-  loader: ({ context }) => context.queryClient.ensureQueryData(reportQuery),
+  loader: async ({ context }) => {
+    await Promise.all([
+      context.queryClient.ensureQueryData(reportQuery),
+      context.queryClient.ensureQueryData(feedbackQuery),
+    ]);
+  },
   head: () => ({
     meta: [
       { title: 'Signup insights: Wardrobe Whisper' },
@@ -32,10 +46,18 @@ export const Route = createFileRoute('/_authenticated/admin/signups')({
 
 function SignupInsights() {
   const { data } = useSuspenseQuery(reportQuery);
-  if (!data.allowed) {
-    return <AppShell><section className="mx-auto max-w-xl py-16 text-center"><ShieldCheck className="mx-auto h-8 w-8 text-muted-foreground" /><h1 className="mt-4 font-serif text-3xl">Owner access only</h1><p className="mt-3 text-sm text-muted-foreground">This signup report is visible only to the Wardrobe Whisper owner.</p></section></AppShell>;
+  const { data: feedback } = useSuspenseQuery(feedbackQuery);
+  if (!data.allowed || !feedback.allowed) {
+    return <AppShell><section className="mx-auto max-w-xl py-16 text-center"><ShieldCheck className="mx-auto h-8 w-8 text-muted-foreground" /><h1 className="mt-4 font-serif text-3xl">Owner access only</h1><p className="mt-3 text-sm text-muted-foreground">This report is visible only to the Wardrobe Whisper owner.</p></section></AppShell>;
   }
-  return <AppShell><Report report={data.report} /></AppShell>;
+  return <AppShell>
+    <ToolHeader title="Signup insights" subtitle="Private account, discovery, early-return and feedback reporting." />
+    <Tabs defaultValue="signups" className="mt-6">
+      <TabsList><TabsTrigger value="signups">Signups</TabsTrigger><TabsTrigger value="feedback">Feedback</TabsTrigger></TabsList>
+      <TabsContent value="signups" className="mt-6"><Report report={data.report} /></TabsContent>
+      <TabsContent value="feedback" className="mt-6"><FeedbackReport rows={feedback.rows} /></TabsContent>
+    </Tabs>
+  </AppShell>;
 }
 
 function Report({ report }: { report: SignupReport }) {
@@ -44,7 +66,6 @@ function Report({ report }: { report: SignupReport }) {
     downloadBlob(blob, `wardrobe-whisper-signups-${new Date().toISOString().slice(0, 10)}.csv`);
   };
   return <>
-    <ToolHeader title="Signup insights" subtitle="Private account, discovery and early-return reporting." />
     <div className="mb-6 flex justify-end"><Button onClick={download}><Download className="h-4 w-4" />Download CSV</Button></div>
     <div className="grid gap-4 sm:grid-cols-3">
       <Metric icon={Users} label="Total accounts" value={report.totalAccounts} />
@@ -78,6 +99,35 @@ function Report({ report }: { report: SignupReport }) {
       </div>
     </section>
   </>;
+}
+
+function FeedbackReport({ rows }: { rows: FeedbackAdminRow[] }) {
+  const download = () => {
+    const blob = new Blob([feedbackCsv(rows)], { type: 'text/csv;charset=utf-8' });
+    downloadBlob(blob, `wardrobe-whisper-feedback-${new Date().toISOString().slice(0, 10)}.csv`);
+  };
+  return <section>
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <div><h2 className="font-serif text-2xl">Feedback responses</h2><p className="mt-1 text-sm text-muted-foreground">Newest first, with the page and source captured at submission.</p></div>
+      <Button onClick={download} disabled={!rows.length}><Download className="h-4 w-4" />Download CSV</Button>
+    </div>
+    {!rows.length ? <p className="mt-6 border-y border-border py-10 text-center text-sm text-muted-foreground">No feedback yet.</p> : <div className="mt-6 overflow-x-auto rounded-lg border border-border">
+      <table className="w-full min-w-[1500px] text-left text-xs">
+        <thead className="bg-muted text-muted-foreground"><tr>{['Date', 'Person', 'Page', 'UTM source', 'Hoped for', 'Annoyed or stopped', 'Score', 'Quote', 'Founding tester'].map((heading) => <th key={heading} className="px-3 py-3 font-medium">{heading}</th>)}</tr></thead>
+        <tbody className="divide-y divide-border">{rows.map((row) => <tr key={row.id} className="align-top">
+          <td className="whitespace-nowrap px-3 py-3">{new Date(row.createdAt).toLocaleString()}</td>
+          <td className="px-3 py-3">{row.userId ? row.displayName || 'Signed-in user' : 'Anonymous'}<span className="mt-1 block max-w-40 break-all text-muted-foreground">{row.userId ?? ''}</span></td>
+          <td className="px-3 py-3">{row.pagePath}</td>
+          <td className="px-3 py-3">{row.utmSource || 'Direct / unknown'}</td>
+          <td className="min-w-56 whitespace-pre-wrap px-3 py-3">{row.hopedFor}</td>
+          <td className="min-w-56 whitespace-pre-wrap px-3 py-3">{row.annoyance}</td>
+          <td className="px-3 py-3">{row.recommendation}/10</td>
+          <td className="px-3 py-3">{row.quoteWithFirstName ? 'Yes' : 'No'}</td>
+          <td className="px-3 py-3">{row.foundingTester ? 'Yes' : 'No'}</td>
+        </tr>)}</tbody>
+      </table>
+    </div>}
+  </section>;
 }
 
 function Metric({ icon: Icon, label, value }: { icon: typeof Users; label: string; value: number }) {

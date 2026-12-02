@@ -11,9 +11,11 @@ import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { BrandByline } from '@/components/wardrobe/BrandByline';
+import { SiteFooter } from '@/components/wardrobe/SiteFooter';
 import { createSignupMetadata, HOW_HEARD_OPTIONS, savePendingSocialSignup } from '@/lib/wardrobe/signup';
 
 export const Route = createFileRoute('/auth')({
+  validateSearch: (search): { mode?: 'signup' } => search['mode'] === 'signup' ? { mode: 'signup' } : {},
   head: () => ({ meta: [
     { title: 'Your account: Wardrobe Whisper' },
     { name: 'description', content: 'Sign in to keep your wardrobe, favourite looks and styling preferences with you.' },
@@ -25,8 +27,9 @@ export const Route = createFileRoute('/auth')({
 
 function AuthPage() {
   const { user, loading } = useAuth();
+  const { mode: requestedMode } = Route.useSearch();
   const navigate = useNavigate();
-  const [mode, setMode] = useState<'signin' | 'signup' | 'forgot'>('signin');
+  const [mode, setMode] = useState<'signin' | 'signup' | 'forgot'>(requestedMode === 'signup' ? 'signup' : 'signin');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
@@ -36,6 +39,7 @@ function AuthPage() {
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
   useEffect(() => { if (!loading && user) void navigate({ to: '/wardrobe', replace: true }); }, [loading, user, navigate]);
+  useEffect(() => { if (requestedMode === 'signup') setMode('signup'); }, [requestedMode]);
   const submit = async (e: React.FormEvent) => {
     e.preventDefault(); setBusy(true); setError(''); setMessage('');
     try {
@@ -64,7 +68,7 @@ function AuthPage() {
     finally { setBusy(false); }
   };
   const switchMode = (next: typeof mode) => { setMode(next); setMessage(''); setError(''); };
-  return <main className="mx-auto min-h-screen max-w-md px-6 py-12 sm:py-20">
+  return <div className="min-h-screen bg-background"><main className="mx-auto min-h-screen max-w-md px-6 py-12 sm:py-20">
     <div>
       <Link to="/" className="flex items-center gap-3 font-serif text-2xl"><Shirt className="h-7 w-7" />Wardrobe Whisper</Link>
       <div className="ml-10 mt-1"><BrandByline /></div>
@@ -108,5 +112,5 @@ function AuthPage() {
       <Button variant="ghost" asChild><Link to="/wardrobe">Continue without an account</Link></Button>
       <Link to="/privacy" className="px-3 text-xs text-muted-foreground underline underline-offset-4">Privacy</Link>
     </div>
-  </main>;
+  </main><SiteFooter /></div>;
 }

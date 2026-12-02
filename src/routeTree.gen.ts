@@ -14,6 +14,7 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CapsulesRouteImport } from './routes/capsules'
 import { Route as CardsRouteImport } from './routes/cards'
+import { Route as FoundingTestersRouteImport } from './routes/founding-testers'
 import { Route as InsightsRouteImport } from './routes/insights'
 import { Route as InstagramRouteImport } from './routes/instagram'
 import { Route as LooksRouteImport } from './routes/looks'
@@ -56,6 +57,11 @@ const CapsulesRoute = CapsulesRouteImport.update({
 const CardsRoute = CardsRouteImport.update({
   id: '/cards',
   path: '/cards',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FoundingTestersRoute = FoundingTestersRouteImport.update({
+  id: '/founding-testers',
+  path: '/founding-testers',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InsightsRoute = InsightsRouteImport.update({
@@ -160,6 +166,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/capsules': typeof CapsulesRoute
   '/cards': typeof CardsRoute
+  '/founding-testers': typeof FoundingTestersRoute
   '/insights': typeof InsightsRoute
   '/instagram': typeof InstagramRoute
   '/looks': typeof LooksRoute
@@ -185,6 +192,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/capsules': typeof CapsulesRoute
   '/cards': typeof CardsRoute
+  '/founding-testers': typeof FoundingTestersRoute
   '/insights': typeof InsightsRoute
   '/instagram': typeof InstagramRoute
   '/looks': typeof LooksRoute
@@ -211,6 +219,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/capsules': typeof CapsulesRoute
   '/cards': typeof CardsRoute
+  '/founding-testers': typeof FoundingTestersRoute
   '/insights': typeof InsightsRoute
   '/instagram': typeof InstagramRoute
   '/looks': typeof LooksRoute
@@ -238,6 +247,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/capsules'
     | '/cards'
+    | '/founding-testers'
     | '/insights'
     | '/instagram'
     | '/looks'
@@ -263,6 +273,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/capsules'
     | '/cards'
+    | '/founding-testers'
     | '/insights'
     | '/instagram'
     | '/looks'
@@ -288,6 +299,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/capsules'
     | '/cards'
+    | '/founding-testers'
     | '/insights'
     | '/instagram'
     | '/looks'
@@ -315,6 +327,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   CapsulesRoute: typeof CapsulesRoute
   CardsRoute: typeof CardsRoute
+  FoundingTestersRoute: typeof FoundingTestersRoute
   InsightsRoute: typeof InsightsRoute
   InstagramRoute: typeof InstagramRoute
   LooksRoute: typeof LooksRoute
@@ -368,6 +381,13 @@ declare module '@tanstack/react-router' {
       path: '/cards'
       fullPath: '/cards'
       preLoaderRoute: typeof CardsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/founding-testers': {
+      id: '/founding-testers'
+      path: '/founding-testers'
+      fullPath: '/founding-testers'
+      preLoaderRoute: typeof FoundingTestersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/insights': {
@@ -537,6 +557,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   CapsulesRoute: CapsulesRoute,
   CardsRoute: CardsRoute,
+  FoundingTestersRoute: FoundingTestersRoute,
   InsightsRoute: InsightsRoute,
   InstagramRoute: InstagramRoute,
   LooksRoute: LooksRoute,

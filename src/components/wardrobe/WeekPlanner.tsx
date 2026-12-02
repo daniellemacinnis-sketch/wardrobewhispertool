@@ -6,12 +6,14 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { GarmentVisual } from "./GarmentVisual";
 import { SampleTag } from "./SampleLabels";
+import { SampleOutfitNudge } from "./SampleOutfitNudge";
 import { generateOutfit } from "@/lib/wardrobe/generator";
 import {
   useWardrobe,
   usePreferences,
   useWeekPlan,
   getRecentWornSignatures,
+  recordFirstOutfit,
 } from "@/lib/wardrobe/store";
 import {
   addDays,
@@ -68,6 +70,7 @@ export function WeekPlanner({ occasion, weather, mood }: Props) {
       return;
     }
     setPlan(iso, outfit);
+    recordFirstOutfit();
   };
 
   const weekLabel = `${weekStart.toLocaleDateString(undefined, { month: "short", day: "numeric" })} to ${addDays(weekStart, 6).toLocaleDateString(undefined, { month: "short", day: "numeric" })}`;
@@ -218,6 +221,7 @@ function CompactOutfit({
         </div>
       )}
       <div className="line-clamp-1 font-serif text-sm leading-tight">{hero?.name}</div>
+      <SampleOutfitNudge itemIds={outfit.itemIds} />
     </div>
   );
 }

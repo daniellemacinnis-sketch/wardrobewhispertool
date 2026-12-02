@@ -43,6 +43,13 @@
       "when": 1795982025705,
       "tag": "0005_brevo_sync_status",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796242264644,
+      "tag": "0006_add_private_feedback",
+      "breakpoints": true
     }
   ]
 }
