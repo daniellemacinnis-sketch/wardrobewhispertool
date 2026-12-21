@@ -31,3 +31,4 @@
 - Visible copy and page titles use no em dashes; use a colon, comma or full stop.
 - Brevo contact sync runs only in server code (brevo.server.ts) with BREVO_API_KEY; profiles.brevo_sync is writable only by the service role, and sync is retried on each sign-in until it matches consent, never blocking sign-up.
 - AppShell owns the signed-out sample presentation scope, shared banner and seeded-piece labels so account wardrobes and public shared wardrobes are not mislabelled.
+- Colour palette quiz answers and result live in profiles.colour_palette, surfaced through the account store under one key and never written for guests; scoring, the 12 palettes and nearest-colour badges stay in one pure module shared by Wardrobe, Insights, the planner, Missing pieces and the A5 palette card, so every screen agrees on a piece's badge.

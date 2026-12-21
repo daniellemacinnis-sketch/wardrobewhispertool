@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
-import { Sparkles, Layers, ShoppingBag, Palette, Pin, Printer, ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
+import { Sparkles, Layers, ShoppingBag, Palette, Pin, Printer, ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play, SwatchBook } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { STYLES, useToolState } from '@/lib/wardrobe/tools';
 import { HOME_TRENDS } from '@/lib/wardrobe/home-trends';
@@ -12,6 +12,7 @@ const shortcuts = [
   { to: '/style', title: 'Find your style', icon: Palette, tone: 'bg-home-yellow text-home-yellow-foreground' },
   { to: '/pinterest', title: 'Inspiration boards', icon: Pin, tone: 'bg-secondary text-secondary-foreground' },
   { to: '/cards', title: 'Outfit cards', icon: Printer, tone: 'bg-accent text-accent-foreground' },
+  { to: '/colour-palette', title: 'Colour palette', icon: SwatchBook, tone: 'bg-home-blue text-home-blue-foreground' },
 ] as const;
 
 export function HomeIntroduction() {
@@ -33,7 +34,7 @@ export function HomeIntroduction() {
 export function HomeTools() {
   return <section className="mt-7" aria-labelledby="home-tools-title">
     <div className="mb-3 flex items-center justify-between gap-3"><h2 id="home-tools-title" className="font-serif text-xl">Your styling desk</h2><Button asChild variant="ghost" size="sm"><Link to="/tools">All tools <ArrowUpRight className="h-4 w-4" /></Link></Button></div>
-    <div className="grid grid-cols-3 gap-2 lg:grid-cols-6">{shortcuts.map(tool => <Button key={tool.to} asChild variant="ghost" className={`h-24 flex-col gap-2 whitespace-normal rounded-lg px-2 text-center hover:opacity-80 ${tool.tone}`}><Link to={tool.to}><tool.icon className="h-6 w-6" /><span className="text-xs font-medium sm:text-sm">{tool.title}</span></Link></Button>)}</div>
+    <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-7">{shortcuts.map(tool => <Button key={tool.to} asChild variant="ghost" className={`h-24 flex-col gap-2 whitespace-normal rounded-lg px-2 text-center hover:opacity-80 ${tool.tone}`}><Link to={tool.to}><tool.icon className="h-6 w-6" /><span className="text-xs font-medium sm:text-sm">{tool.title}</span></Link></Button>)}</div>
   </section>;
 }
 

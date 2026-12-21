@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo } from "react";
 import { Shirt, Palette, Thermometer, Flame } from "lucide-react";
 
@@ -6,6 +6,8 @@ import { AppShell } from "@/components/wardrobe/AppShell";
 import { GarmentVisual } from "@/components/wardrobe/GarmentVisual";
 import { useHistory, useWardrobe } from "@/lib/wardrobe/store";
 import type { Category, WardrobeItem } from "@/lib/wardrobe/types";
+import { useSavedPalette } from "@/lib/wardrobe/tools";
+import { paletteShare } from "@/lib/wardrobe/colour-palette";
 
 export const Route = createFileRoute("/insights")({
   head: () => ({
@@ -32,6 +34,8 @@ const CATEGORY_ORDER: Category[] = ["top", "tunic", "bottom", "dress", "layer", 
 function InsightsPage() {
   const { items } = useWardrobe();
   const { worn } = useHistory();
+  const { palette, signedIn } = useSavedPalette();
+  const share = palette ? paletteShare(items, palette) : null;
 
   const wearCount = useMemo(() => {
     const m = new Map<string, number>();
@@ -88,6 +92,28 @@ function InsightsPage() {
         <StatTile icon={<Palette className="h-4 w-4" />} label="Rotation" value={`${rotationPct}%`} hint={`${distinctPieces}/${items.length} pieces`} />
         <StatTile icon={<Thermometer className="h-4 w-4" />} label="Colour families" value={colorGroups.length.toString()} />
       </div>
+
+      {(share || signedIn) && (
+        <section className="mt-6 card-elevated p-5 sm:p-6" aria-labelledby="palette-share-title">
+          <h2 id="palette-share-title" className="font-serif text-xl">In my palette</h2>
+          {share && palette ? (
+            <>
+              <p className="mt-2 font-serif text-4xl">{share.percent}%</p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {share.in} of {share.total} pieces are in your {palette.name} palette. {share.neutral} are neutral and {share.away} are best away from the face.
+              </p>
+              <div className="mt-3 h-2 overflow-hidden rounded-full bg-muted">
+                <div className="h-full rounded-full bg-primary/80" style={{ width: `${share.percent}%` }} />
+              </div>
+            </>
+          ) : (
+            <p className="mt-2 text-sm text-muted-foreground">
+              Find your colour palette to see how much of your wardrobe suits it.{" "}
+              <Link to="/colour-palette" className="underline underline-offset-4">Take the Colour palette quiz</Link>
+            </p>
+          )}
+        </section>
+      )}
 
       {/* Category balance */}
       <section className="mt-10">

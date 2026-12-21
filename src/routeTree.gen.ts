@@ -14,6 +14,7 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CapsulesRouteImport } from './routes/capsules'
 import { Route as CardsRouteImport } from './routes/cards'
+import { Route as ColourPaletteRouteImport } from './routes/colour-palette'
 import { Route as FoundingTestersRouteImport } from './routes/founding-testers'
 import { Route as InsightsRouteImport } from './routes/insights'
 import { Route as InstagramRouteImport } from './routes/instagram'
@@ -57,6 +58,11 @@ const CapsulesRoute = CapsulesRouteImport.update({
 const CardsRoute = CardsRouteImport.update({
   id: '/cards',
   path: '/cards',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ColourPaletteRoute = ColourPaletteRouteImport.update({
+  id: '/colour-palette',
+  path: '/colour-palette',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FoundingTestersRoute = FoundingTestersRouteImport.update({
@@ -166,6 +172,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/capsules': typeof CapsulesRoute
   '/cards': typeof CardsRoute
+  '/colour-palette': typeof ColourPaletteRoute
   '/founding-testers': typeof FoundingTestersRoute
   '/insights': typeof InsightsRoute
   '/instagram': typeof InstagramRoute
@@ -192,6 +199,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/capsules': typeof CapsulesRoute
   '/cards': typeof CardsRoute
+  '/colour-palette': typeof ColourPaletteRoute
   '/founding-testers': typeof FoundingTestersRoute
   '/insights': typeof InsightsRoute
   '/instagram': typeof InstagramRoute
@@ -219,6 +227,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/capsules': typeof CapsulesRoute
   '/cards': typeof CardsRoute
+  '/colour-palette': typeof ColourPaletteRoute
   '/founding-testers': typeof FoundingTestersRoute
   '/insights': typeof InsightsRoute
   '/instagram': typeof InstagramRoute
@@ -247,6 +256,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/capsules'
     | '/cards'
+    | '/colour-palette'
     | '/founding-testers'
     | '/insights'
     | '/instagram'
@@ -273,6 +283,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/capsules'
     | '/cards'
+    | '/colour-palette'
     | '/founding-testers'
     | '/insights'
     | '/instagram'
@@ -299,6 +310,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/capsules'
     | '/cards'
+    | '/colour-palette'
     | '/founding-testers'
     | '/insights'
     | '/instagram'
@@ -327,6 +339,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   CapsulesRoute: typeof CapsulesRoute
   CardsRoute: typeof CardsRoute
+  ColourPaletteRoute: typeof ColourPaletteRoute
   FoundingTestersRoute: typeof FoundingTestersRoute
   InsightsRoute: typeof InsightsRoute
   InstagramRoute: typeof InstagramRoute
@@ -381,6 +394,13 @@ declare module '@tanstack/react-router' {
       path: '/cards'
       fullPath: '/cards'
       preLoaderRoute: typeof CardsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/colour-palette': {
+      id: '/colour-palette'
+      path: '/colour-palette'
+      fullPath: '/colour-palette'
+      preLoaderRoute: typeof ColourPaletteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/founding-testers': {
@@ -557,6 +577,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   CapsulesRoute: CapsulesRoute,
   CardsRoute: CardsRoute,
+  ColourPaletteRoute: ColourPaletteRoute,
   FoundingTestersRoute: FoundingTestersRoute,
   InsightsRoute: InsightsRoute,
   InstagramRoute: InstagramRoute,

@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { queryOptions, useSuspenseQuery } from '@tanstack/react-query';
-import { Download, ShieldCheck, Users, Shirt, CalendarCheck } from 'lucide-react';
+import { Download, ShieldCheck, Users, Shirt, CalendarCheck, Palette } from 'lucide-react';
 import { AppShell } from '@/components/wardrobe/AppShell';
 import { ToolHeader } from '@/components/wardrobe/ToolHeader';
 import { Button } from '@/components/ui/button';
@@ -67,10 +67,11 @@ function Report({ report }: { report: SignupReport }) {
   };
   return <>
     <div className="mb-6 flex justify-end"><Button onClick={download}><Download className="h-4 w-4" />Download CSV</Button></div>
-    <div className="grid gap-4 sm:grid-cols-3">
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       <Metric icon={Users} label="Total accounts" value={report.totalAccounts} />
       <Metric icon={Shirt} label="5+ wardrobe items" value={report.fiveOrMoreItems} />
       <Metric icon={CalendarCheck} label="Returned within 7 days" value={report.returnedWithin7Days} />
+      <Metric icon={Palette} label="Finished the colour quiz" value={report.colourQuizFinished} />
     </div>
     <p className="mt-3 text-xs text-muted-foreground">A return means a visit on a later calendar day, no more than seven days after signup.</p>
     <div className="mt-8 grid gap-6 lg:grid-cols-3">

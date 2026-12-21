@@ -79,6 +79,8 @@ export type Database = {
       profiles: {
         Row: {
           brevo_sync: string
+          colour_palette: Json | null
+          colour_quiz_completed_at: string | null
           created_at: string
           display_name: string
           email_consent: boolean
@@ -93,6 +95,8 @@ export type Database = {
         ComputedFields: never
         Insert: {
           brevo_sync?: string
+          colour_palette?: Json | null
+          colour_quiz_completed_at?: string | null
           created_at?: string
           display_name?: string
           email_consent?: boolean
@@ -106,6 +110,8 @@ export type Database = {
         }
         Update: {
           brevo_sync?: string
+          colour_palette?: Json | null
+          colour_quiz_completed_at?: string | null
           created_at?: string
           display_name?: string
           email_consent?: boolean

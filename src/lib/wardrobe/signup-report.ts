@@ -11,6 +11,7 @@ export type SignupAccount = {
   emailConsentAt: string | null;
   brevoSync: 'synced' | 'not_opted_in' | 'failed';
   wardrobeItems: number;
+  colourQuizCompletedAt: string | null;
   activityAt: string[];
 };
 
@@ -27,6 +28,7 @@ export type SignupReport = {
   byUtmSource: CountEntry[];
   fiveOrMoreItems: number;
   returnedWithin7Days: number;
+  colourQuizFinished: number;
   rows: SignupReportRow[];
 };
 
@@ -62,6 +64,7 @@ export function buildSignupReport(accounts: SignupAccount[]): SignupReport {
     byUtmSource: counts(rows.map((row) => row.utmSource || 'Direct / unknown')),
     fiveOrMoreItems: rows.filter((row) => row.wardrobeItems >= 5).length,
     returnedWithin7Days: rows.filter((row) => row.returnedWithin7Days).length,
+    colourQuizFinished: rows.filter((row) => row.colourQuizCompletedAt).length,
     rows,
   };
 }

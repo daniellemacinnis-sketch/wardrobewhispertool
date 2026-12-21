@@ -1,6 +1,15 @@
 import { useEffect, useState } from 'react';
 import { accountRead, accountWrite, useAccountState } from './account-store';
 import type { WardrobeItem } from './types';
+import { PALETTE_KEY, paletteBadge, paletteFor, paletteGapNames, type Palette, type SavedPalette } from './colour-palette';
+
+/** The signed-in person's saved colour palette; always null for signed-out visitors. */
+export function useSavedPalette() {
+  const account = useAccountState();
+  const [saved, setSaved] = useToolState<SavedPalette | null>(PALETTE_KEY, null);
+  const mine = account.userId ? saved : null;
+  return { saved: mine, palette: paletteFor(mine), save: setSaved, signedIn: Boolean(account.userId), ready: account.ready };
+}
 
 export function useToolState<T>(key: string, fallback: T) {
   const account = useAccountState();
@@ -30,13 +39,15 @@ export const RETAILERS: Record<Country, { name: string; url: string }[]> = {
   Canada: [{ name: 'Simons', url: 'https://www.simons.ca/' }, { name: 'Aritzia', url: 'https://www.aritzia.com/en/' }],
   'New Zealand': [{ name: 'Farmers', url: 'https://www.farmers.co.nz/' }, { name: 'Country Road NZ', url: 'https://www.countryroad.co.nz/' }],
 };
-export function findGaps(items: WardrobeItem[]) {
+export function findGaps(items: WardrobeItem[], palette?: Palette | null) {
+  const names = palette ? paletteGapNames(palette) : { shirt: 'White shirt', trousers: 'Everyday trousers', jacket: 'Versatile jacket', shoes: 'Everyday shoes', scarf: 'Scarf or jewellery', cardigan: '' };
   const gaps: string[] = [];
-  if (!items.some(i => ['top','tunic'].includes(i.category) && /white|ivory|cream/i.test(i.color))) gaps.push('White shirt');
-  if (!items.some(i => i.category === 'bottom')) gaps.push('Everyday trousers');
-  if (!items.some(i => i.category === 'layer')) gaps.push('Versatile jacket');
-  if (!items.some(i => i.category === 'footwear')) gaps.push('Everyday shoes');
-  if (!items.some(i => i.category === 'accessory')) gaps.push('Scarf or jewellery');
+  if (!items.some(i => ['top','tunic'].includes(i.category) && /white|ivory|cream/i.test(i.color))) gaps.push(names.shirt);
+  if (!items.some(i => i.category === 'bottom')) gaps.push(names.trousers);
+  if (!items.some(i => i.category === 'layer')) gaps.push(names.jacket);
+  if (!items.some(i => i.category === 'footwear')) gaps.push(names.shoes);
+  if (!items.some(i => i.category === 'accessory')) gaps.push(names.scarf);
+  if (palette && !items.some(i => ['top','tunic','dress','layer'].includes(i.category) && paletteBadge(i.colorHex, palette) === 'in')) gaps.push(names.cardigan);
   return gaps;
 }
 export function socialUrl(raw: string, provider: 'pinterest' | 'instagram') {

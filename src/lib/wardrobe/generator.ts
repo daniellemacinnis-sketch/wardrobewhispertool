@@ -15,6 +15,8 @@ interface GenerateArgs {
   prefs: Preferences;
   avoidSignatures?: Set<string>;
   seed?: number;
+  /** Ids of pieces to use first for tops, dresses and layers, when any exist. */
+  preferNearFace?: Set<string> | undefined;
 }
 
 const rid = () =>
@@ -119,16 +121,21 @@ export function generateOutfit(args: GenerateArgs): Outfit | null {
   const { items, occasion, weather, mood, prefs, avoidSignatures } = args;
   const rng = mulberry32(args.seed ?? Math.floor(Math.random() * 1e9));
 
+  const nearFace = (pool: WardrobeItem[]) => {
+    if (!args.preferNearFace) return pool;
+    const preferred = pool.filter((i) => args.preferNearFace?.has(i.id));
+    return preferred.length ? preferred : pool;
+  };
   const tunics = items.filter((i) => i.category === "tunic");
   const tops = items.filter((i) => i.category === "top");
   const bottoms = items.filter((i) => i.category === "bottom");
   // Tunics can also stand in for a dress
-  const dresses = [...items.filter((i) => i.category === "dress"), ...tunics];
-  const layers = items.filter((i) => i.category === "layer");
+  const dresses = nearFace([...items.filter((i) => i.category === "dress"), ...tunics]);
+  const layers = nearFace(items.filter((i) => i.category === "layer"));
   const accessories = items.filter((i) => i.category === "accessory");
   const footwears = items.filter((i) => i.category === "footwear");
   // Tunics also work as tops over bottoms
-  const topsAndTunics = [...tops, ...tunics];
+  const topsAndTunics = nearFace([...tops, ...tunics]);
 
   const wantsThirdPiece =
     mood === "Polished" ||

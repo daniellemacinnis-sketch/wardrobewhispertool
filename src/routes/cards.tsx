@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, Link } from '@tanstack/react-router';
 import { useRef, useState } from 'react';
 import { Printer, Download, Trash2, Plus, Loader2, Smartphone } from 'lucide-react';
 import { AppShell } from '@/components/wardrobe/AppShell';
@@ -9,9 +9,10 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Toaster } from '@/components/ui/sonner';
-import { useToolState, type PrintCard } from '@/lib/wardrobe/tools';
+import { useToolState, useSavedPalette, type PrintCard } from '@/lib/wardrobe/tools';
+import { PALETTE_BYLINE, type Palette } from '@/lib/wardrobe/colour-palette';
 import { useWardrobe } from '@/lib/wardrobe/store';
-import { APP_ADDRESS, CARD_FOOTER, createA5Pdf, createInstagramStory } from '@/lib/wardrobe/print';
+import { APP_ADDRESS, CARD_FOOTER, createA5Pdf, createInstagramStory, createPaletteCardPdf } from '@/lib/wardrobe/print';
 import { downloadBlob } from '@/lib/wardrobe/export';
 import { pageMeta } from '@/lib/wardrobe/meta';
 import type { WardrobeItem } from '@/lib/wardrobe/types';
@@ -34,7 +35,39 @@ function Cards() {
     </section>
     <div className="grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">{cards.map((card) => <Card key={card.id} card={card} items={items.filter((item) => card.itemIds.includes(item.id))} remove={() => setCards(cards.filter((saved) => saved.id !== card.id))} />)}</div>
     {!cards.length && <p className="py-6 font-serif text-xl">Your card collection is waiting for its first look.</p>}
+    <PaletteCardSection />
   </AppShell>;
+}
+
+function PaletteCardSection() {
+  const { palette } = useSavedPalette();
+  return <section className="mt-10 border-t border-border pt-6" aria-labelledby="palette-card-title">
+    <h2 id="palette-card-title" className="font-serif text-xl">Colour palette card</h2>
+    {palette ? <PaletteCard palette={palette} /> : <p className="mt-3 text-sm text-muted-foreground">Find your colour palette to print it as an A5 card. <Link to="/colour-palette" className="underline underline-offset-4">Take the Colour palette quiz</Link></p>}
+  </section>;
+}
+
+function PaletteCard({ palette }: { palette: Palette }) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const download = async () => {
+    setBusy(true); setError('');
+    try { downloadBlob(await createPaletteCardPdf(palette), `${palette.name.replace(/\s+/g, '-')}-palette-A5.pdf`); }
+    catch (e) { setError(e instanceof Error ? e.message : 'The palette card could not be prepared.'); }
+    finally { setBusy(false); }
+  };
+  return <article className="mt-4 max-w-sm rounded-lg border border-border bg-card p-4">
+    <p className="text-xs uppercase text-muted-foreground">My colour palette</p>
+    <h3 className="mt-1 font-serif text-2xl">{palette.name}</h3>
+    <p className="mt-1 text-xs text-muted-foreground">A5 · 148 × 210 mm · full colour · free to download</p>
+    <ul className="mt-4 grid grid-cols-4 gap-2">{palette.best.map((swatch) => <li key={swatch.name}><div className="h-9 rounded-sm border border-border" style={{ background: swatch.hex }} /><p className="mt-1 text-[9px] leading-tight">{swatch.name}</p></li>)}</ul>
+    <h4 className="mt-4 text-xs font-medium">Best neutrals</h4>
+    <ul className="mt-2 grid grid-cols-4 gap-2">{palette.neutrals.map((swatch) => <li key={swatch.name}><div className="h-7 rounded-sm border border-border" style={{ background: swatch.hex }} /><p className="mt-1 text-[9px] leading-tight">{swatch.name}</p></li>)}</ul>
+    <p className="mt-4 text-xs"><span className="font-medium">Best metal:</span> {palette.metal}</p>
+    {error && <p role="alert" className="mt-3 text-sm text-destructive">{error}</p>}
+    <Button className="mt-4" variant="outline" disabled={busy} onClick={() => void download()}>{busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}{busy ? 'Preparing…' : 'Download A5 palette card'}</Button>
+    <footer className="mt-5 border-t border-border pt-3 text-[10px] text-muted-foreground">{PALETTE_BYLINE}</footer>
+  </article>;
 }
 
 function Card({ card, items, remove }: { card: PrintCard; items: WardrobeItem[]; remove: () => void }) {

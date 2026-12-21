@@ -34,6 +34,7 @@ function PrivacyPage() {
       <Section title="Your photos and outfits">
         <p>Your original and enhanced photos are stored in private Lovable Cloud storage in an area for your account. Your wardrobe and outfit choices are saved to your account too.</p>
         <p>Your photos are private to your account unless you deliberately choose to share or publish them. A published showcase contains only the pieces you select. We never sell personal information.</p>
+        <p>If you take the Colour palette quiz, your answers and your palette result are stored only on your account. They are deleted when you delete your account.</p>
       </Section>
 
       <Section title="Account, email and photo services">
@@ -52,7 +53,7 @@ function PrivacyPage() {
         <p>Sign in, open Settings and choose “Delete my account and photos”. This permanently deletes your account, saved wardrobe and outfits, published shares and uploaded photos. It cannot be undone.</p>
         <Button asChild className="mt-4" variant="outline"><Link to="/settings">Open account settings</Link></Button>
       </Section>
-      <p className="mt-8 text-xs text-muted-foreground">Last updated 30 November 2026.</p>
+      <p className="mt-8 text-xs text-muted-foreground">Last updated 21 December 2026.</p>
     </article>
   </AppShell>;
 }

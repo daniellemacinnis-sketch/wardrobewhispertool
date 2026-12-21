@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { Sparkles, RefreshCcw, Bookmark, CheckCircle2 } from "lucide-react";
@@ -25,6 +25,8 @@ import {
   recordFirstOutfit,
 } from "@/lib/wardrobe/store";
 import type { Mood, Occasion, Outfit, Weather } from "@/lib/wardrobe/types";
+import { useSavedPalette, useToolState } from "@/lib/wardrobe/tools";
+import { FAVOUR_PALETTE_KEY, faceFriendlyIds } from "@/lib/wardrobe/colour-palette";
 
 const OCCASIONS: Occasion[] = ["Work", "Client meeting", "Casual", "Dinner", "Travel"];
 const WEATHERS: Weather[] = ["Cold", "Mild", "Warm", "Rainy"];
@@ -63,6 +65,13 @@ function Dashboard() {
   const setMood = (v: Mood) => updateToday({ mood: v });
   const [outfit, setOutfit] = useState<Outfit | null>(null);
   const [ignoreRecent, setIgnoreRecent] = useState(false);
+  const { palette } = useSavedPalette();
+  const [favourSetting, setFavourPalette] = useToolState(FAVOUR_PALETTE_KEY, false);
+  const favourPalette = Boolean(palette) && favourSetting;
+  const preferNearFace = useMemo(
+    () => (palette && favourPalette ? faceFriendlyIds(items, palette) : undefined),
+    [items, palette, favourPalette],
+  );
 
   const itemsById = useMemo(
     () => Object.fromEntries(items.map((i) => [i.id, i])),
@@ -78,6 +87,7 @@ function Dashboard() {
       mood,
       prefs,
       avoidSignatures: avoid,
+      preferNearFace,
     });
     if (!next) {
       toast("Not enough items to build that outfit yet. Add a few more pieces.");
@@ -118,6 +128,7 @@ function Dashboard() {
             <ChipRow label="Mood" options={MOODS} value={mood} onChange={setMood} />
 
             <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
+              <div className="space-y-2">
               <label className="flex items-center gap-2 text-xs text-muted-foreground">
                 <input
                   type="checkbox"
@@ -127,6 +138,18 @@ function Dashboard() {
                 />
                 Allow repeats from the last 7 days
               </label>
+              <label className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                <input
+                  type="checkbox"
+                  className="h-4 w-4 rounded border-border accent-foreground"
+                  checked={favourPalette}
+                  disabled={!palette || !ready}
+                  onChange={(e) => setFavourPalette(e.target.checked)}
+                />
+                Favour my palette near my face
+                {!palette && <Link to="/colour-palette" className="underline underline-offset-4">Find my colour palette first</Link>}
+              </label>
+              </div>
               <Button size="lg" onClick={suggest} disabled={!ready} className="sm:w-auto">
                 <Sparkles className="mr-2 h-4 w-4" />
                 Suggest an outfit
@@ -172,7 +195,7 @@ function Dashboard() {
           <div className="mb-4 text-sm text-muted-foreground">
             Plan outfits for the week. Tap an empty day to generate a look, drag any planned look onto another day to swap.
           </div>
-          <WeekPlanner occasion={occasion} weather={weather} mood={mood} />
+          <WeekPlanner occasion={occasion} weather={weather} mood={mood} preferNearFace={preferNearFace} />
         </TabsContent>
       </Tabs>
       </div>

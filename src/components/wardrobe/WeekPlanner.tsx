@@ -27,9 +27,10 @@ interface Props {
   occasion: Occasion;
   weather: Weather;
   mood: Mood;
+  preferNearFace?: Set<string> | undefined;
 }
 
-export function WeekPlanner({ occasion, weather, mood }: Props) {
+export function WeekPlanner({ occasion, weather, mood, preferNearFace }: Props) {
   const { items } = useWardrobe();
   const { prefs } = usePreferences();
   const { plans, setPlan, clearPlan, swapPlans } = useWeekPlan();
@@ -63,6 +64,7 @@ export function WeekPlanner({ occasion, weather, mood }: Props) {
       mood,
       prefs,
       avoidSignatures: avoid,
+      preferNearFace,
       seed: Math.floor(Math.random() * 1e9),
     });
     if (!outfit) {

@@ -29,6 +29,8 @@ import {
 } from "@/components/ui/select";
 import { Toaster } from "@/components/ui/sonner";
 import { useWardrobe } from "@/lib/wardrobe/store";
+import { useSavedPalette } from "@/lib/wardrobe/tools";
+import { BADGE_LABELS, paletteBadge, type PaletteBadge } from "@/lib/wardrobe/colour-palette";
 import type {
   Category,
   Formality,
@@ -69,6 +71,12 @@ function WardrobePage() {
   const [formality, setFormality] = useState<Formality | "any">("any");
   const [color, setColor] = useState("");
   const [favOnly, setFavOnly] = useState(false);
+  const { palette } = useSavedPalette();
+  const [paletteFilter, setPaletteFilter] = useState<PaletteBadge | "any">("any");
+  const badges = useMemo(
+    () => new Map(palette ? items.map((it) => [it.id, paletteBadge(it.colorHex, palette)] as const) : []),
+    [items, palette],
+  );
   const [editItem, setEditItem] = useState<WardrobeItem | null>(null);
   const [addOpen, setAddOpen] = useState(false);
 
@@ -79,9 +87,10 @@ function WardrobePage() {
       if (season !== "any" && it.season !== season) return false;
       if (formality !== "any" && it.formality !== formality) return false;
       if (color && !it.color.toLowerCase().includes(color.toLowerCase())) return false;
+      if (palette && paletteFilter !== "any" && badges.get(it.id) !== paletteFilter) return false;
       return true;
     });
-  }, [items, favOnly, category, season, formality, color]);
+  }, [items, favOnly, category, season, formality, color, palette, paletteFilter, badges]);
 
   return (
     <AppShell>
@@ -154,6 +163,26 @@ function WardrobePage() {
           </Label>
           <Input placeholder="e.g. burgundy" value={color} onChange={(e) => setColor(e.target.value)} />
         </div>
+        {palette && (
+          <div className="col-span-2 sm:col-span-4">
+            <Label className="mb-1 block text-xs uppercase tracking-[0.14em] text-muted-foreground">
+              My palette: {palette.name}
+            </Label>
+            <div role="group" aria-label="Filter by palette badge" className="flex flex-wrap gap-2">
+              {(["any", "in", "neutral", "away"] as const).map((option) => (
+                <Button
+                  key={option}
+                  size="sm"
+                  variant={paletteFilter === option ? "secondary" : "outline"}
+                  aria-pressed={paletteFilter === option}
+                  onClick={() => setPaletteFilter(option)}
+                >
+                  {option === "any" ? "All pieces" : BADGE_LABELS[option]}
+                </Button>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Grid */}
@@ -187,6 +216,11 @@ function WardrobePage() {
                   </div>
                 </div>
                 <div className="flex flex-wrap gap-1">
+                  {badges.get(it.id) && (
+                    <Badge variant={badges.get(it.id) === "in" ? "default" : "secondary"} className="text-[10px]">
+                      {BADGE_LABELS[badges.get(it.id) ?? "neutral"]}
+                    </Badge>
+                  )}
                   <Badge variant="outline" className="text-[10px]">{it.formality}</Badge>
                   <Badge variant="outline" className="text-[10px]">{it.season}</Badge>
                   {it.pattern !== "solid" && (

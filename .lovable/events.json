@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "events": {
+    "project.colour_quiz_finished": {
+      "event_schema_version": 1,
+      "description": "A signed-in person answered all seven Colour palette questions and saw their palette result.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      }
+    }
+  }
+}

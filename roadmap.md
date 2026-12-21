@@ -1,4 +1,5 @@
 # Current request
+- [x] Add the Colour palette tool: seven-question quiz, 12 seasonal palettes, save to profile, signed-out sample, wardrobe badges and filter, Insights share, planner tick box, palette-named missing pieces, A5 palette card, privacy line and admin count. Verified the quiz, save, badges, filter, Insights, Missing pieces, planner, PDF, phone layout and guest sample with a temporary account; 54 tests pass. The admin count tile was not opened in the browser.
 - [x] Add private feedback collection with anonymous or signed-in submission, a one-time third-day prompt, an owner-only admin tab and CSV export.
 - [x] Add the public Founding testers page and footer links, listing only consented first names oldest first so the newest appears last.
 - [x] Show one signed-out founding-tester nudge per visit beneath sample outfits.

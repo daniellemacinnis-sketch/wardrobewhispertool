@@ -2,6 +2,7 @@ import { useSyncExternalStore } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import type { Json } from '@/integrations/supabase/types';
 import type { WardrobeItem } from './types';
+import { PALETTE_KEY } from './colour-palette';
 
 type Values = Record<string, unknown>;
 type Status = { userId: string | null; ready: boolean; saving: boolean; error: string; displayName: string };
@@ -90,14 +91,14 @@ export async function initializeAccount(userId: string | null) {
   try {
     const [wardrobe, profile] = await Promise.all([
       supabase.from('wardrobes').select('contents').eq('user_id', userId).maybeSingle(),
-      supabase.from('profiles').select('display_name, preferences').eq('id', userId).single(),
+      supabase.from('profiles').select('display_name, preferences, colour_palette').eq('id', userId).single(),
     ]);
     if (wardrobe.error) throw wardrobe.error;
     if (profile.error) throw profile.error;
     const contents = (wardrobe.data?.contents ?? {}) as Values;
     const signed = await signAll({ 'ww:items:v1': [], ...contents });
     if (generation !== current) return;
-    values = { ...contents, ...signed, 'ww:prefs:v1': profile.data.preferences };
+    values = { ...contents, ...signed, 'ww:prefs:v1': profile.data.preferences, [PALETTE_KEY]: profile.data.colour_palette };
     status = { ...status, ready: true, displayName: profile.data.display_name }; notify();
   } catch (error) {
     if (generation !== current) return;
@@ -119,13 +120,16 @@ export async function flushAccount(): Promise<void> {
         const version = revision;
         const snapshot = { ...values };
         const uploaded = await uploadAll(snapshot, userId);
-        const { ['ww:prefs:v1']: preferences, ...rest } = snapshot;
+        const { ['ww:prefs:v1']: preferences, [PALETTE_KEY]: palette, ...rest } = snapshot;
         const contents: Values = { ...rest, ...uploaded };
         if (generation !== current) return;
         const wardrobe = await supabase.from('wardrobes').upsert({ user_id: userId, contents: contents as NonNullable<Json>, updated_at: new Date().toISOString() });
         if (wardrobe.error) throw wardrobe.error;
-        if (preferences) {
-          const profile = await supabase.from('profiles').update({ preferences: preferences as NonNullable<Json> }).eq('id', userId);
+        if (preferences || palette) {
+          const profile = await supabase.from('profiles').update({
+            ...(preferences ? { preferences: preferences as NonNullable<Json> } : {}),
+            ...(palette ? { colour_palette: palette as NonNullable<Json> } : {}),
+          }).eq('id', userId);
           if (profile.error) throw profile.error;
         }
         if (generation !== current) return;
@@ -172,4 +176,11 @@ export async function refreshAccountPhotos() {
   const version = revision;
   const signed = await signAll(values);
   if (generation === current && revision === version) { values = { ...values, ...signed }; notify(); }
+}
+
+/** Records, once per account, that the signed-in person finished the Colour palette quiz. */
+export async function recordColourQuizFinished() {
+  if (!status.userId) return;
+  const { error } = await supabase.from('profiles').update({ colour_quiz_completed_at: new Date().toISOString() }).eq('id', status.userId).is('colour_quiz_completed_at', null);
+  if (error) console.error('Colour quiz completion was not recorded.', error.message);
 }

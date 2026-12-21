@@ -2,6 +2,7 @@ import { SITE_HOST } from '@/lib/site';
 import type { WardrobeItem } from './types';
 import { createWardrobeBoard } from './export';
 import { A5 } from './tools';
+import { PALETTE_BYLINE, type Palette, type Swatch } from './colour-palette';
 
 export const INSTAGRAM_STORY_SIZE = { width: 1080, height: 1920 } as const;
 export const CARD_FOOTER = 'Made with Wardrobe Whisper';
@@ -124,4 +125,40 @@ export async function createA5Pdf(title: string, items: WardrobeItem[], board: H
   if (y >= 36 && line) page.drawText(line, { x: 20, y, size: 8, font, color: foreground });
   page.drawText(`${CARD_FOOTER} · ${APP_ADDRESS}`, { x: 20, y: 13, size: 7, font, color: muted, maxWidth: page.getWidth() - 40 });
   const bytes = await pdf.save(); return new Blob([new Uint8Array(bytes)], { type: 'application/pdf' });
+}
+
+
+/** A printable A5 card of a colour palette: name, 16 named swatches, neutrals, metal and the byline. */
+export async function createPaletteCardPdf(palette: Palette) {
+  const { PDFDocument, StandardFonts, rgb } = await import('pdf-lib');
+  const pdf = await PDFDocument.create();
+  pdf.setTitle(`${palette.name} colour palette`); pdf.setAuthor('Wardrobe Whisper');
+  const mm = 72 / 25.4;
+  const page = pdf.addPage([A5.width * mm, A5.height * mm]);
+  const width = page.getWidth();
+  const hex = (value: string) => { const n = parseInt(value.slice(1), 16); return rgb(((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255); };
+  const ink = hex('#2B2B2B'); const muted = hex('#6F6A63'); const line = hex('#D9D2C5');
+  page.drawRectangle({ x: 0, y: 0, width, height: page.getHeight(), color: hex('#FAF6EE') });
+  const font = await pdf.embedFont(StandardFonts.Helvetica);
+  const bold = await pdf.embedFont(StandardFonts.HelveticaBold);
+  const margin = 22; const gap = 8; const cell = (width - margin * 2 - gap * 3) / 4;
+  const row = (swatches: Swatch[], top: number, height: number) => swatches.forEach((swatch, index) => {
+    const x = margin + (index % 4) * (cell + gap);
+    const y = top - Math.floor(index / 4) * (height + 22) - height;
+    page.drawRectangle({ x, y, width: cell, height, color: hex(swatch.hex), borderColor: line, borderWidth: 0.5 });
+    page.drawText(swatch.name, { x, y: y - 10, size: 7, font, color: ink, maxWidth: cell });
+  });
+  page.drawText('MY COLOUR PALETTE', { x: margin, y: 560, size: 8, font, color: muted });
+  page.drawText(palette.name, { x: margin, y: 532, size: 24, font: bold, color: ink });
+  page.drawText('16 best colours', { x: margin, y: 508, size: 9, font: bold, color: ink });
+  row(palette.best, 500, 46);
+  page.drawText('Best neutrals', { x: margin, y: 214, size: 9, font: bold, color: ink });
+  row(palette.neutrals, 206, 40);
+  page.drawText('Best metal', { x: margin, y: 128, size: 9, font: bold, color: ink });
+  page.drawText(palette.metal, { x: margin, y: 114, size: 11, font, color: ink });
+  page.drawText('A starting point from your answers, not a professional colour draping.', { x: margin, y: 60, size: 7, font, color: muted });
+  page.drawLine({ start: { x: margin, y: 44 }, end: { x: width - margin, y: 44 }, thickness: 0.5, color: line });
+  page.drawText(PALETTE_BYLINE, { x: (width - bold.widthOfTextAtSize(PALETTE_BYLINE, 9)) / 2, y: 26, size: 9, font: bold, color: ink });
+  const bytes = await pdf.save();
+  return new Blob([new Uint8Array(bytes)], { type: 'application/pdf' });
 }

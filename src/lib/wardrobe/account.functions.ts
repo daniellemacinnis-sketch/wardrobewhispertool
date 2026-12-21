@@ -84,7 +84,7 @@ export const getSignupAnalytics = createServerFn({ method: 'GET' })
     const activities = [];
     for (let from = 0; ; from += 1000) {
       const { data, error } = await supabaseAdmin.from('profiles')
-        .select('id, display_name, created_at, how_heard, utm_source, utm_medium, utm_campaign, email_consent, email_consent_at, brevo_sync')
+        .select('id, display_name, created_at, how_heard, utm_source, utm_medium, utm_campaign, email_consent, email_consent_at, brevo_sync, colour_quiz_completed_at')
         .range(from, from + 999);
       if (error) throw error;
       profiles.push(...data);
@@ -129,6 +129,7 @@ export const getSignupAnalytics = createServerFn({ method: 'GET' })
         emailConsentAt: profile?.email_consent_at ?? null,
         brevoSync: (profile?.brevo_sync ?? 'not_opted_in') as SignupAccount['brevoSync'],
         wardrobeItems: Array.isArray(items) ? items.length : 0,
+        colourQuizCompletedAt: profile?.colour_quiz_completed_at ?? null,
         activityAt: activityById.get(account.id) ?? [],
       };
     });
