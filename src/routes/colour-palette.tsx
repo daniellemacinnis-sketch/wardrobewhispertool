@@ -7,7 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { AppShell } from '@/components/wardrobe/AppShell';
 import { ToolHeader } from '@/components/wardrobe/ToolHeader';
-import { PaletteResult } from '@/components/wardrobe/PaletteResult';
+import { PaletteExample, PaletteResult } from '@/components/wardrobe/PaletteResult';
 import { flushAccount, recordColourQuizFinished, useAccountState } from '@/lib/wardrobe/account-store';
 import { useSavedPalette } from '@/lib/wardrobe/tools';
 import {
@@ -84,6 +84,11 @@ function ColourQuiz() {
   const title = question?.title ?? COMPLIMENT_TITLE;
 
   return <section className="max-w-3xl">
+    {step === 0 && <details className="mb-7 rounded-lg border border-border bg-secondary/20 p-4">
+      <summary className="cursor-pointer text-sm font-medium">See an example result</summary>
+      <p className="mt-2 text-sm text-muted-foreground">This is what your answers could reveal. Your own result may be different.</p>
+      <div className="mt-4"><PaletteExample full /></div>
+    </details>}
     <div className="flex items-center justify-between text-xs uppercase text-muted-foreground"><span>Question {step + 1} of {QUESTION_COUNT}</span>{saved && <Button variant="ghost" size="sm" onClick={() => { setRetaking(false); setFresh(null); }}>Keep my saved palette</Button>}</div>
     <Progress className="mt-3" value={((step + 1) / QUESTION_COUNT) * 100} aria-label={`Question ${step + 1} of ${QUESTION_COUNT}`} />
     <h2 className="mt-6 font-serif text-2xl sm:text-3xl">{title}</h2>

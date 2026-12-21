@@ -7,7 +7,7 @@ import { AppShell } from "@/components/wardrobe/AppShell";
 import { OutfitCard } from "@/components/wardrobe/OutfitCard";
 import { WeekPlanner } from "@/components/wardrobe/WeekPlanner";
 import { SavePrintCard } from '@/components/wardrobe/SavePrintCard';
-import { HomeTools, HomeInspiration, HomeIntroduction } from '@/components/wardrobe/HomeExtras';
+import { HomeTools, HomeInspiration, HomeIntroduction, HomeColourPalette } from '@/components/wardrobe/HomeExtras';
 import { FirstWinChecklist } from '@/components/wardrobe/FirstWinChecklist';
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
@@ -112,6 +112,7 @@ function Dashboard() {
 
       <FirstWinChecklist itemCount={items.length} />
       <HomeInspiration />
+      <HomeColourPalette />
       <HomeIntroduction />
       <HomeTools />
       <div className="mt-8">

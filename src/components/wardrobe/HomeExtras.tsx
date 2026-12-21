@@ -4,6 +4,7 @@ import { Sparkles, Layers, ShoppingBag, Palette, Pin, Printer, ArrowUpRight, Che
 import { Button } from '@/components/ui/button';
 import { STYLES, useToolState } from '@/lib/wardrobe/tools';
 import { HOME_TRENDS } from '@/lib/wardrobe/home-trends';
+import { PaletteExample } from '@/components/wardrobe/PaletteResult';
 
 const shortcuts = [
   { to: '/quiz', title: 'Style quiz', icon: Sparkles, tone: 'bg-secondary text-secondary-foreground' },
@@ -28,6 +29,21 @@ export function HomeIntroduction() {
       <li><span className="font-semibold">6. Find inspo and shopping ideas</span> in Inspiration boards and Missing pieces, with a suggested shopping list based on wardrobe gaps and your wishlist.</li>
     </ol>
     <p className="mt-4 text-xs leading-relaxed text-muted-foreground">Use Missing pieces to explore wishlist shopping ideas; only pieces you deliberately publish appear on the public showcase.</p>
+  </section>;
+}
+
+export function HomeColourPalette() {
+  return <section className="mt-8 rounded-2xl border border-secondary bg-secondary/30 p-5 sm:p-7" aria-labelledby="home-colour-palette-title">
+    <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+      <div>
+        <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-secondary-foreground"><SwatchBook className="h-4 w-4" />Colour palette</div>
+        <h2 id="home-colour-palette-title" className="mt-3 font-serif text-2xl sm:text-3xl">Find the colours that love you back</h2>
+        <p className="mt-3 max-w-md text-sm text-muted-foreground">Answer seven short questions to discover your seasonal palette, your best neutrals and the colours to keep away from your face.</p>
+        <Button asChild className="mt-5"><Link to="/colour-palette">Try the colour quiz<ArrowUpRight className="h-4 w-4" /></Link></Button>
+        <p className="mt-3 text-xs text-muted-foreground">No photo upload and no face scan.</p>
+      </div>
+      <PaletteExample />
+    </div>
   </section>;
 }
 
