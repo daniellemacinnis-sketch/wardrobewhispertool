@@ -1,0 +1,43 @@
+import { router } from "expo-router";
+import { ScrollView, Text, View } from "react-native";
+
+import { Heading, LinkRow, useTabPadding } from "@/components/wardrobe/parts";
+import { readable } from "@/lib/layout";
+import { useSavedPalette, useWardrobe } from "@/lib/store";
+import { PALETTE_BYLINE } from "@/lib/wardrobe/colour-palette";
+
+export default function ToolsScreen() {
+  const padding = useTabPadding();
+  const { palette } = useSavedPalette();
+  const { items } = useWardrobe();
+  const starters = items.filter((item) => item.starter).length;
+
+  return (
+    <ScrollView className="flex-1 bg-background" contentInsetAdjustmentBehavior="automatic" contentContainerStyle={[padding, readable]}>
+      <View className="px-margin">
+        <Heading>Tools</Heading>
+      </View>
+      <View className="mx-margin mt-inset overflow-hidden rounded-card bg-card">
+        <LinkRow
+          icon="paintpalette"
+          title="Colour palette"
+          detail={palette ? `Your palette is ${palette.name}` : "Find the colours that love you back."}
+          onPress={() => router.push("/colour-palette")}
+        />
+        <LinkRow
+          icon="tshirt"
+          android="checkroom"
+          title="Starter basics"
+          detail={starters ? `${starters} added. Tick more that you own.` : "Tick the basics you own to fill your wardrobe."}
+          onPress={() => router.push("/starter-basics")}
+        />
+        <LinkRow icon="chart.bar" title="Insights" detail="What you own, what you wear and what is missing." onPress={() => router.push("/insights")} last />
+      </View>
+      <View className="mx-margin mt-group overflow-hidden rounded-card bg-card">
+        <LinkRow icon="gearshape" title="Settings" onPress={() => router.push("/settings")} />
+        <LinkRow icon="lock" title="Privacy" onPress={() => router.push("/privacy")} last />
+      </View>
+      <Text className="mt-group px-margin text-center text-[13px] text-muted-foreground">{PALETTE_BYLINE}</Text>
+    </ScrollView>
+  );
+}

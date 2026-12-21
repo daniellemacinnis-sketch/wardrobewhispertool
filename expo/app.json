@@ -7,7 +7,10 @@
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "scheme": "paea43646ed9849c5b5ecc576ce77c1d6",
-    "platforms": ["ios", "android", "web"],
+    "platforms": [
+      "ios",
+      "web"
+    ],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
@@ -24,7 +27,16 @@
       "expo-status-bar",
       "expo-web-browser",
       "expo-image",
-      "expo-font"
+      "expo-font",
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Wardrobe Whisper uses the photos you choose to add your clothes to your wardrobe.",
+          "cameraPermission": "Wardrobe Whisper uses the camera so you can photograph a piece of clothing and add it to your wardrobe.",
+          "microphonePermission": false
+        }
+      ]
     ],
     "android": {
       "package": "app.wardrobewhisper.tnxs9s"
