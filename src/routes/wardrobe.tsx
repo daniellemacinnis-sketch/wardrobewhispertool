@@ -1,6 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Plus, Trash2, Pencil, RotateCcw, Upload, Sparkles, Loader2, RefreshCw, Heart, Camera, Shirt } from "lucide-react";
+import { Plus, Trash2, Pencil, RotateCcw, Upload, Sparkles, Loader2, RefreshCw, Heart, Camera, Shirt, Palette } from "lucide-react";
 import { toast } from "sonner";
 
 import { AppShell } from "@/components/wardrobe/AppShell";
@@ -126,18 +126,10 @@ function WardrobePage() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <WardrobeExport items={items} />
-          <Button
-            variant={favOnly ? "default" : "outline"}
-            onClick={() => setFavOnly((v) => !v)}
-          >
-            <Heart className={`mr-2 h-4 w-4 ${favOnly ? "fill-current" : ""}`} />
-            Favourites
-          </Button>
           <Dialog open={basicsOpen} onOpenChange={setBasicsOpen}>
             <DialogTrigger asChild>
-              <Button variant="outline" disabled={!ready}>
-                <Shirt className="mr-2 h-4 w-4" /> Add basics
+              <Button disabled={!ready}>
+                <Shirt className="mr-2 h-4 w-4" /> Quick start
               </Button>
             </DialogTrigger>
             <DialogContent className="max-h-[92vh] overflow-y-auto pb-0 sm:max-w-3xl">
@@ -155,6 +147,11 @@ function WardrobePage() {
               />
             </DialogContent>
           </Dialog>
+          <Button variant="outline" asChild>
+            <Link to="/colour-palette">
+              <Palette className="mr-2 h-4 w-4" /> Colour quiz
+            </Link>
+          </Button>
           {!readOnly && <>
             <Button variant="ghost" onClick={() => { resetToSeed(); toast("Wardrobe reset to sample items."); }}>
               <RotateCcw className="mr-2 h-4 w-4" /> Reset
@@ -224,6 +221,17 @@ function WardrobePage() {
             </div>
           </div>
         )}
+      </div>
+
+      <div className="mt-4 flex flex-wrap gap-2">
+        <WardrobeExport items={items} />
+        <Button
+          variant={favOnly ? "default" : "outline"}
+          onClick={() => setFavOnly((v) => !v)}
+        >
+          <Heart className={`mr-2 h-4 w-4 ${favOnly ? "fill-current" : ""}`} />
+          Favourites
+        </Button>
       </div>
 
       {/* Grid */}
