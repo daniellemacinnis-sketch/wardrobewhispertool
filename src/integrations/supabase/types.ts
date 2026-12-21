@@ -150,6 +150,7 @@ export type Database = {
           id: string
           is_published: boolean
           items: NonNullable<Json>
+          listed: boolean
           title: string
           user_id: string
         }
@@ -159,6 +160,7 @@ export type Database = {
           id?: string
           is_published?: boolean
           items?: NonNullable<Json>
+          listed?: boolean
           title: string
           user_id: string
         }
@@ -167,6 +169,7 @@ export type Database = {
           id?: string
           is_published?: boolean
           items?: NonNullable<Json>
+          listed?: boolean
           title?: string
           user_id?: string
         }

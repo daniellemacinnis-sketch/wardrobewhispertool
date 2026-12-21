@@ -89,7 +89,7 @@ export default function SettingsScreen() {
             </Button>
             {deleting ? (
               <View className="gap-item rounded-card bg-card p-inset">
-                <Text className="text-[17px] leading-[22px] text-foreground">This deletes your account, your wardrobe and your photos from this app and the website. It cannot be undone.</Text>
+                <Text className="text-[17px] leading-[22px] text-foreground">This deletes your account, your wardrobe, your photos and your share links from this app and the website. It cannot be undone.</Text>
                 <View className="flex-row gap-stack">
                   <Button variant="tinted" className="flex-1" onPress={() => setDeleting(false)}>
                     Cancel
@@ -101,7 +101,7 @@ export default function SettingsScreen() {
               </View>
             ) : (
               <Button variant="ghost" onPress={() => setDeleting(true)}>
-                Delete my account
+                Delete my account and photos
               </Button>
             )}
           </>
@@ -177,6 +177,7 @@ export default function SettingsScreen() {
 
       <View className="mx-margin overflow-hidden rounded-card bg-card">
         <LinkRow icon="bubble.left" android="chat_bubble" title="Give feedback" onPress={() => router.push("/feedback")} />
+        <LinkRow icon="questionmark.circle" android="help" title="Support" onPress={() => router.push("/support")} />
         <LinkRow icon="lock" title="Privacy" onPress={() => router.push("/privacy")} last />
       </View>
 

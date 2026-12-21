@@ -123,6 +123,8 @@ export default function RootLayout() {
                     <Stack.Screen name="privacy" options={pushed("Privacy")} />
                     <Stack.Screen name="sign-in" options={pushed("Account")} />
                     <Stack.Screen name="feedback" options={pushed("Give feedback")} />
+                    <Stack.Screen name="support" options={pushed("Support")} />
+                    <Stack.Screen name="showcase" options={pushed("Share a showcase")} />
                   </Stack>
                   </LovableApiGate>
                 </ExpandHost>

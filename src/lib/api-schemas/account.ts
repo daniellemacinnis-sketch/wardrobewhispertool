@@ -32,4 +32,18 @@ export const PhoneFeedbackInput = z.object({
   screen: z.string().trim().regex(/^[a-z0-9-]{1,40}$/),
 });
 
-export const AppLinks = z.object({ siteUrl: z.string(), resetPasswordUrl: z.string(), privacyUrl: z.string() });
+export const AppLinks = z.object({
+  siteUrl: z.string(),
+  resetPasswordUrl: z.string(),
+  privacyUrl: z.string(),
+  supportUrl: z.string(),
+  contactEmail: z.string(),
+});
+
+export const PublishShowcaseInput = z.object({
+  title: z.string().trim().min(1).max(100),
+  itemIds: z.array(z.string().min(1).max(100)).min(1).max(30),
+});
+export const Showcase = z.object({ id: z.uuid(), title: z.string(), createdAt: z.iso.datetime({ offset: true }), url: z.string() });
+export const Showcases = z.object({ showcases: z.array(Showcase) });
+export const RemoveShowcaseInput = z.object({ id: z.uuid() });

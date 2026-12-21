@@ -1,4 +1,4 @@
-import { SITE_URL } from '@/lib/site';
+import { CONTACT_EMAIL, OPERATOR_NAME, SITE_URL } from '@/lib/site';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { AppShell } from '@/components/wardrobe/AppShell';
 import { Button } from '@/components/ui/button';
@@ -26,6 +26,11 @@ function PrivacyPage() {
       <h1 className="mt-2 font-serif text-4xl">Privacy at Wardrobe Whisper</h1>
       <p className="mt-4 text-base leading-relaxed text-muted-foreground">Your wardrobe is personal. This page explains what we collect and the choices you have.</p>
 
+      <Section title="Who runs Wardrobe Whisper">
+        <p>Wardrobe Whisper, on this website and in the iPhone app, is operated by {OPERATOR_NAME}.</p>
+        <p>For any privacy request, including a copy of your information, a correction or its removal, email <a href={`mailto:${CONTACT_EMAIL}`} className="break-all underline underline-offset-4">{CONTACT_EMAIL}</a>.</p>
+      </Section>
+
       <Section title="What we collect">
         <p>We collect your email address and display name, the photos you upload, your wardrobe pieces, outfit choices and styling preferences. At signup you may also tell us how you heard about us and whether you want tips and new-feature emails.</p>
         <p>We save the first page’s utm_source, utm_medium and utm_campaign values, when present, to understand how people find us. We also record account visit dates so the owner can measure whether new members return.</p>
@@ -33,12 +38,22 @@ function PrivacyPage() {
 
       <Section title="Your photos and outfits">
         <p>Your original and enhanced photos are stored in private Lovable Cloud storage in an area for your account. Your wardrobe and outfit choices are saved to your account too.</p>
-        <p>Your photos are private to your account unless you deliberately choose to share or publish them. A published showcase contains only the pieces you select. We never sell personal information.</p>
+        <p>Your photos are private to your account unless you deliberately choose to share or publish them. A published showcase contains only the pieces you select. A showcase published from the iPhone app is a private share link: only people you send the link to can open it, and it is not listed in the public gallery. We never sell personal information.</p>
         <p>If you take the Colour palette quiz, your answers and your palette result are stored only on your account. They are deleted when you delete your account.</p>
       </Section>
 
+      <Section title="Camera and photo library on iPhone">
+        <p>The iPhone app asks for your camera and your photo library only when you choose to take or pick a photo to add a piece to your wardrobe. It uses that one photo for that piece and nothing else.</p>
+        <p>The app does not browse your photo library, take photos in the background or use your microphone. You can turn camera or photo access off at any time in your iPhone's Settings, and you can still add pieces without a photo.</p>
+        <p>While you use the iPhone app without an account, your pieces and photos stay on your phone. Once you sign in, they are saved to your account as described on this page.</p>
+      </Section>
+
+      <Section title="How long we keep your information">
+        <p>We keep your account details, wardrobe, outfits and photos for as long as your account is open. When you delete your account, they are removed.</p>
+      </Section>
+
       <Section title="Account, email and photo services">
-        <p>Lovable Cloud provides sign-in, storage and hosting. Google or Lovable receives the details needed to sign you in when you choose one of those options. When you ask us to enhance a photo, Lovable’s AI service processes that photo to create the enhanced image.</p>
+        <p>Lovable Cloud provides sign-in, storage and hosting. On the website you can sign in with email and password, Google or Lovable, and Google or Lovable receives the details needed to sign you in when you choose one of those options. Google and Lovable sign-in are available on the website only. The iPhone app signs in with email and password, or you can use it without an account. When you ask us to enhance a photo, Lovable’s AI service processes that photo to create the enhanced image.</p>
         <p>We send tips and new-feature emails only if you opt in. You can unsubscribe at any time using the link in an email. Google Fonts supplies our typefaces, so your browser contacts Google to load them.</p>
       </Section>
 
@@ -50,7 +65,8 @@ function PrivacyPage() {
       </Section>
 
       <Section title="Delete your account and photos">
-        <p>Sign in, open Settings and choose “Delete my account and photos”. This permanently deletes your account, saved wardrobe and outfits, published shares and uploaded photos. It cannot be undone.</p>
+        <p>Sign in on the website or in the iPhone app, open Settings and choose “Delete my account and photos”. This permanently deletes your account, saved wardrobe and outfits, published shares and uploaded photos. It cannot be undone.</p>
+        <p>If you cannot sign in, email <a href={`mailto:${CONTACT_EMAIL}`} className="break-all underline underline-offset-4">{CONTACT_EMAIL}</a> and we will delete it for you.</p>
         <Button asChild className="mt-4" variant="outline"><Link to="/settings">Open account settings</Link></Button>
       </Section>
       <p className="mt-8 text-xs text-muted-foreground">Last updated 21 December 2026.</p>

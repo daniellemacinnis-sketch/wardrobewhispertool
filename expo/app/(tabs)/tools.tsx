@@ -32,7 +32,8 @@ export default function ToolsScreen() {
           detail={starters ? `${starters} added. Tick more that you own.` : "Tick the basics you own to fill your wardrobe."}
           onPress={() => router.push("/starter-basics")}
         />
-        <LinkRow icon="chart.bar" title="Insights" detail="What you own, what you wear and what is missing." onPress={() => router.push("/insights")} last />
+        <LinkRow icon="chart.bar" title="Insights" detail="What you own, what you wear and what is missing." onPress={() => router.push("/insights")} />
+        <LinkRow icon="square.and.arrow.up" android="share" title="Share a showcase" detail="A private link to pieces you choose." onPress={() => router.push("/showcase")} last />
       </View>
       <View className="mx-margin mt-group overflow-hidden rounded-card bg-card">
         {account.userId ? null : (
@@ -40,6 +41,7 @@ export default function ToolsScreen() {
         )}
         <LinkRow icon="bubble.left" android="chat_bubble" title="Give feedback" detail="Tell us one thing." onPress={() => router.push("/feedback")} />
         <LinkRow icon="gearshape" title="Settings" onPress={() => router.push("/settings")} />
+        <LinkRow icon="questionmark.circle" android="help" title="Support" onPress={() => router.push("/support")} />
         <LinkRow icon="lock" title="Privacy" onPress={() => router.push("/privacy")} last />
       </View>
       <Text className="mt-group px-margin text-center text-[13px] text-muted-foreground">{PALETTE_BYLINE}</Text>

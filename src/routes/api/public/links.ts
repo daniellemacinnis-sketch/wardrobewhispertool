@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { AppLinks } from "@/lib/api-schemas/account";
 import { apiGet, apiHandlers } from "@/lib/api-route";
-import { SITE_URL } from "@/lib/site";
+import { CONTACT_EMAIL, SITE_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/api/public/links")({
   server: {
@@ -14,7 +14,7 @@ export const Route = createFileRoute("/api/public/links")({
         output: AppLinks,
         handler: () => {
           const site = (process.env["LOVABLE_SITE_URL"] || SITE_URL).replace(/\/$/, "");
-          return { siteUrl: site, resetPasswordUrl: `${site}/reset-password`, privacyUrl: `${site}/privacy` };
+          return { siteUrl: site, resetPasswordUrl: `${site}/reset-password`, privacyUrl: `${site}/privacy`, supportUrl: `${site}/support`, contactEmail: CONTACT_EMAIL };
         },
       }),
     ),

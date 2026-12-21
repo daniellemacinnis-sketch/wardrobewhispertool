@@ -32,8 +32,8 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Wardrobe Whisper uses the photos you choose to add your clothes to your wardrobe.",
-          "cameraPermission": "Wardrobe Whisper uses the camera so you can photograph a piece of clothing and add it to your wardrobe.",
+          "photosPermission": "Wardrobe Whisper uses your camera and photos only to add pieces to your wardrobe.",
+          "cameraPermission": "Wardrobe Whisper uses your camera and photos only to add pieces to your wardrobe.",
           "microphonePermission": false
         }
       ]

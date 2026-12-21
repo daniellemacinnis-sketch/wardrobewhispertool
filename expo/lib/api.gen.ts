@@ -30,10 +30,56 @@ export interface GetAppLinksOutput {
   siteUrl: string;
   resetPasswordUrl: string;
   privacyUrl: string;
+  supportUrl: string;
+  contactEmail: string;
 }
 /** The website pages the phone app sends people to. */
 export function getAppLinks(): Promise<GetAppLinksOutput> {
   return api.get<GetAppLinksOutput>(`/api/public/links`);
+}
+
+export interface ListMyShowcasesOutput {
+  showcases: {
+    id: string;
+    title: string;
+    createdAt: string;
+    url: string;
+  }[];
+}
+/** The signed-in person's own showcases, each with its share link. Never anyone else's. */
+export function listMyShowcases(): Promise<ListMyShowcasesOutput> {
+  return api.get<ListMyShowcasesOutput>(`/api/public/showcases`);
+}
+
+export interface PublishShowcaseInput {
+  title: string;
+  /**
+   * @minItems 1
+   * @maxItems 30
+   */
+  itemIds: string[];
+}
+export interface PublishShowcaseOutput {
+  id: string;
+  title: string;
+  createdAt: string;
+  url: string;
+}
+/** Publishes chosen pieces as a private share link that is never listed in the public gallery. */
+export function publishShowcase(input: PublishShowcaseInput): Promise<PublishShowcaseOutput> {
+  return api.post<PublishShowcaseOutput>(`/api/public/showcases`, input);
+}
+
+export interface RemoveShowcaseInput {
+  id: string;
+}
+export interface RemoveShowcaseOutput {
+  saved: boolean;
+}
+/** Stops sharing one of the signed-in person's showcases, so its link no longer opens. */
+export function removeShowcase(input: RemoveShowcaseInput): Promise<RemoveShowcaseOutput> {
+  const { id, ...rest } = input;
+  return api.delete<RemoveShowcaseOutput>(`/api/public/showcases/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
 }
 
 export interface SaveAccountInput {

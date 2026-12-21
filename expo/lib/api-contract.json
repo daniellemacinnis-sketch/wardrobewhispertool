@@ -78,12 +78,167 @@
           },
           "privacyUrl": {
             "type": "string"
+          },
+          "supportUrl": {
+            "type": "string"
+          },
+          "contactEmail": {
+            "type": "string"
           }
         },
         "required": [
           "siteUrl",
           "resetPasswordUrl",
-          "privacyUrl"
+          "privacyUrl",
+          "supportUrl",
+          "contactEmail"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listMyShowcases",
+      "method": "GET",
+      "path": "/api/public/showcases",
+      "file": "src/routes/api/public/showcases.ts",
+      "summary": "The signed-in person's own showcases, each with its share link. Never anyone else's.",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "showcases": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "createdAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-]\\d{2}:\\d{2})))$"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "createdAt",
+                "url"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "showcases"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "publishShowcase",
+      "method": "POST",
+      "path": "/api/public/showcases",
+      "file": "src/routes/api/public/showcases.ts",
+      "summary": "Publishes chosen pieces as a private share link that is never listed in the public gallery.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "itemIds": {
+            "minItems": 1,
+            "maxItems": 30,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          }
+        },
+        "required": [
+          "title",
+          "itemIds"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-]\\d{2}:\\d{2})))$"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "createdAt",
+          "url"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "removeShowcase",
+      "method": "DELETE",
+      "path": "/api/public/showcases/$id",
+      "file": "src/routes/api/public/showcases.$id.ts",
+      "summary": "Stops sharing one of the signed-in person's showcases, so its link no longer opens.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "saved": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "saved"
         ],
         "additionalProperties": false
       }
@@ -264,18 +419,23 @@
     "src/integrations/supabase/client.server.ts": "sha256:f3b4c85383ade973fa5f5cb21e913beda4ac0d7205c536c53bc58e7f831dc580",
     "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
     "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
-    "src/lib/api-schemas/account.ts": "sha256:7c72703d6b2824341b2ad1185f0f79a82a98bee6a3eb0154ff8ac2dc767c3a8c",
-    "src/lib/site.ts": "sha256:16efb7047b81d3b3fdc84fcea77ce385a9a7d7b47908f2abde858f708cd92610",
+    "src/lib/api-schemas/account.ts": "sha256:e1d75a81826bdb53b321525efba32a747d4be5a357e3e5743932d888128c44c7",
+    "src/lib/site.ts": "sha256:f3155b322114da8441f17e5a9d808be5a03d2592038d18cb21f6dcf1430ece8f",
     "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
     "src/lib/wardrobe/account.server.ts": "sha256:1841dd94f9fe1a68d6b89edb24bd3945a6a913a9dc439c894dd0cc9ee1b0e115",
     "src/lib/wardrobe/brevo.server.ts": "sha256:0ace06b69555b8b4c5b71df67503a864549a35bcd61f31ce6b79dabbbcbe2c7d",
     "src/lib/wardrobe/brevo.ts": "sha256:d009d350cc08dea5f504622297478ded10a2d3599fbe41351b432d13a6063f50",
     "src/lib/wardrobe/phone-account.ts": "sha256:46cb1e9e389bc8f1e7136c538e4c5d0daaac64af7d33316df85290c1af6d6509",
+    "src/lib/wardrobe/public-piece.ts": "sha256:086d60f81791dd0818e12f74c6f44b350fbfc7acb3ca98d99c442fa9e21d9405",
+    "src/lib/wardrobe/showcase-rules.ts": "sha256:ecf384e1403f7d4f284b16214659738ec761120ba9130ff4270c107ce6437c2a",
+    "src/lib/wardrobe/showcase.server.ts": "sha256:f4c857e17785b45a1aa7b789fb0aba5249996266d3a13887e889b3e87e30ea21",
     "src/routes/api/public/account.photos.ts": "sha256:211690fe7eb4c1d978181069d5dd59877ab5f119e80d3c67795cd89be6a98dc9",
     "src/routes/api/public/account.session.ts": "sha256:a7f6452c16556855649a4770bbf2a8b04da560e18dba4d164e837a1052b13d6d",
     "src/routes/api/public/account.ts": "sha256:d9cdb64196844008b5013b4fb2928f29434712de2bb90304fbf04dec88377ed1",
     "src/routes/api/public/feedback.ts": "sha256:7804f041c113604bc5c93b581269cff02eaa949bcffad891b3a614bd677e4bef",
-    "src/routes/api/public/links.ts": "sha256:2b1b8f911674b8a85877a5f5eb8b571b7cadc41cd99cb1a624d3262a5f9145a3",
+    "src/routes/api/public/links.ts": "sha256:f6864458a748ea6633caf6340febcbef2eda0c4135922c7897f46f69eb067128",
+    "src/routes/api/public/showcases.$id.ts": "sha256:388cbc77402acd46e02d428914c1b8ab1a4aac95f4771ab49d09aac65a8d2057",
+    "src/routes/api/public/showcases.ts": "sha256:774b2d6f5fefdf16219bd23689ab42d715b75f201fb5d11bce118087a8f076ac",
     "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b"
   }
 }
