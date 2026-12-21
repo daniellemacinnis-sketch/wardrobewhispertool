@@ -97,7 +97,7 @@ function advance(id: number) {
   publish({ item: queue.shift() ?? null, leaving: false });
 }
 
-const toast = { show, dismiss };
+export const toast = { show, dismiss };
 
 /** `show()` a confirmation, with an optional Undo; one shows at a time and later ones wait their turn. */
 export function useToast() {

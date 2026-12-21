@@ -4,7 +4,7 @@ import { FlatList, Pressable, ScrollView, Text, View } from "react-native";
 
 import { Button } from "@/components/ui/Button";
 import { useToast } from "@/components/ui/Toast";
-import { Chip, GarmentPicture, Heading, pieceTag, useTabPadding } from "@/components/wardrobe/parts";
+import { AccountNotice, Chip, GarmentPicture, Heading, pieceTag, useTabPadding } from "@/components/wardrobe/parts";
 import { READABLE_WIDTH } from "@/lib/layout";
 import { useSavedPalette, useWardrobe } from "@/lib/store";
 import { space } from "@/lib/theme";
@@ -18,7 +18,7 @@ const BADGES: PaletteBadge[] = ["in", "neutral", "away"];
 export default function WardrobeScreen() {
   const padding = useTabPadding();
   const toast = useToast();
-  const { items, hasSample, clearSample, restoreItems } = useWardrobe();
+  const { items, ready, hasSample, clearSample, restoreItems } = useWardrobe();
   const { palette } = useSavedPalette();
   const [filter, setFilter] = useState<Filter>("all");
 
@@ -37,6 +37,7 @@ export default function WardrobeScreen() {
           {items.length} {items.length === 1 ? "piece" : "pieces"}
         </Text>
       </View>
+      <AccountNotice />
       <View className="flex-row gap-stack px-margin">
         <Button className="flex-1" onPress={() => router.push("/add-piece")}>
           Add a photo
@@ -81,7 +82,7 @@ export default function WardrobeScreen() {
       ListEmptyComponent={
         <View className="gap-item px-margin py-group">
           <Text className="text-[17px] text-muted-foreground">
-            {items.length ? "No pieces match this filter." : "Your pieces will appear here. Start with a photo or tick the basics you own."}
+            {items.length ? "No pieces match this filter." : ready ? "Your pieces will appear here. Start with a photo or tick the basics you own." : ""}
           </Text>
         </View>
       }

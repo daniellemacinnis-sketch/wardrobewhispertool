@@ -6,7 +6,7 @@ import { Pressable, ScrollView, Text, View } from "react-native";
 import { Toggle } from "@/components/native";
 import { Button } from "@/components/ui/Button";
 import { useToast } from "@/components/ui/Toast";
-import { ChoiceRow, Heading, OutfitBoard, SwingTag, useTabPadding } from "@/components/wardrobe/parts";
+import { AccountNotice, ChoiceRow, Heading, OutfitBoard, SwingTag, useTabPadding } from "@/components/wardrobe/parts";
 import { readable } from "@/lib/layout";
 import { recentWornSignatures, useHistory, usePreferences, useSavedPalette, useTodaySelections, useWardrobe } from "@/lib/store";
 import { symbolProps } from "@/lib/symbols";
@@ -68,6 +68,10 @@ export default function TodayScreen() {
         >
           <SymbolView {...symbolProps("gearshape")} size={24} tintColor={c.foreground} />
         </Pressable>
+      </View>
+
+      <View className="mt-stack">
+        <AccountNotice />
       </View>
 
       <View className="mt-inset gap-stack">

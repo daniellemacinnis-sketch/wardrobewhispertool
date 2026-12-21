@@ -18,6 +18,8 @@ import { platformStackOptions } from "../components/native/stackOptions";
 import { OSBridge } from "../components/os/OSBridge";
 import { ExpandHost } from "../components/ui/ExpandCard";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
+import { LovableApiGate } from "../components/lovable-api-gate";
+import { startAccountSync } from "../lib/account";
 import { hydrateStore } from "../lib/store";
 import { navigationThemes, useAppColorScheme, useThemeColors } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
@@ -64,6 +66,7 @@ export default function RootLayout() {
 
   useEffect(() => {
     void hydrateStore();
+    return startAccountSync();
   }, []);
 
   // Pushed screens share one header: the ground's colour, no line under it, the title in ink.
@@ -106,6 +109,7 @@ export default function RootLayout() {
                 <OSBridge />
                 <StatusBar style="auto" />
                 <ExpandHost>
+                  <LovableApiGate>
                   <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background }, ...platformStackOptions }}>
                     <Stack.Screen name="(tabs)" />
                     <Stack.Screen name="item/[id]" options={pushed("Piece")} />
@@ -117,7 +121,10 @@ export default function RootLayout() {
                     <Stack.Screen name="insights" options={pushed("Insights")} />
                     <Stack.Screen name="settings" options={pushed("Settings")} />
                     <Stack.Screen name="privacy" options={pushed("Privacy")} />
+                    <Stack.Screen name="sign-in" options={pushed("Account")} />
+                    <Stack.Screen name="feedback" options={pushed("Give feedback")} />
                   </Stack>
+                  </LovableApiGate>
                 </ExpandHost>
                 <ToastHost />
               </ThemeProvider>

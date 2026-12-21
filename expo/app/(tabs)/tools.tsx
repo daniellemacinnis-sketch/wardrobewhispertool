@@ -3,13 +3,14 @@ import { ScrollView, Text, View } from "react-native";
 
 import { Heading, LinkRow, useTabPadding } from "@/components/wardrobe/parts";
 import { readable } from "@/lib/layout";
-import { useSavedPalette, useWardrobe } from "@/lib/store";
+import { useAccount, useSavedPalette, useWardrobe } from "@/lib/store";
 import { PALETTE_BYLINE } from "@/lib/wardrobe/colour-palette";
 
 export default function ToolsScreen() {
   const padding = useTabPadding();
   const { palette } = useSavedPalette();
   const { items } = useWardrobe();
+  const account = useAccount();
   const starters = items.filter((item) => item.starter).length;
 
   return (
@@ -34,6 +35,10 @@ export default function ToolsScreen() {
         <LinkRow icon="chart.bar" title="Insights" detail="What you own, what you wear and what is missing." onPress={() => router.push("/insights")} last />
       </View>
       <View className="mx-margin mt-group overflow-hidden rounded-card bg-card">
+        {account.userId ? null : (
+          <LinkRow icon="person.crop.circle" android="account_circle" title="Sign in" detail="Share one wardrobe with the website." onPress={() => router.push("/sign-in")} />
+        )}
+        <LinkRow icon="bubble.left" android="chat_bubble" title="Give feedback" detail="Tell us one thing." onPress={() => router.push("/feedback")} />
         <LinkRow icon="gearshape" title="Settings" onPress={() => router.push("/settings")} />
         <LinkRow icon="lock" title="Privacy" onPress={() => router.push("/privacy")} last />
       </View>

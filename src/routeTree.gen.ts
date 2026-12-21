@@ -36,6 +36,12 @@ import { Route as ShareCapsuleRouteImport } from './routes/share.capsule'
 import { Route as ShowcaseIndexRouteImport } from './routes/showcase.index'
 import { Route as ShowcaseIdRouteImport } from './routes/showcase.$id'
 import { Route as AuthenticatedAdminSignupsRouteImport } from './routes/_authenticated/admin/signups'
+import { Route as ApiPublicAccountRouteImport } from './routes/api/public/account'
+import { Route as ApiPublicFeedbackRouteImport } from './routes/api/public/feedback'
+import { Route as ApiPublicLinksRouteImport } from './routes/api/public/links'
+import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
+import { Route as ApiPublicAccountPhotosRouteImport } from './routes/api/public/account.photos'
+import { Route as ApiPublicAccountSessionRouteImport } from './routes/api/public/account.session'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -173,6 +179,36 @@ const AuthenticatedAdminSignupsRoute =
     path: '/admin/signups',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const ApiPublicAccountRoute = ApiPublicAccountRouteImport.update({
+  id: '/api/public/account',
+  path: '/api/public/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicFeedbackRoute = ApiPublicFeedbackRouteImport.update({
+  id: '/api/public/feedback',
+  path: '/api/public/feedback',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicLinksRoute = ApiPublicLinksRouteImport.update({
+  id: '/api/public/links',
+  path: '/api/public/links',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
+  id: '/api/public/version',
+  path: '/api/public/version',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicAccountPhotosRoute = ApiPublicAccountPhotosRouteImport.update({
+  id: '/photos',
+  path: '/photos',
+  getParentRoute: () => ApiPublicAccountRoute,
+} as any)
+const ApiPublicAccountSessionRoute = ApiPublicAccountSessionRouteImport.update({
+  id: '/session',
+  path: '/session',
+  getParentRoute: () => ApiPublicAccountRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -201,6 +237,12 @@ export interface FileRoutesByFullPath {
   '/showcase/$id': typeof ShowcaseIdRoute
   '/showcase/': typeof ShowcaseIndexRoute
   '/admin/signups': typeof AuthenticatedAdminSignupsRoute
+  '/api/public/account': typeof ApiPublicAccountRouteWithChildren
+  '/api/public/feedback': typeof ApiPublicFeedbackRoute
+  '/api/public/links': typeof ApiPublicLinksRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/account/photos': typeof ApiPublicAccountPhotosRoute
+  '/api/public/account/session': typeof ApiPublicAccountSessionRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -228,6 +270,12 @@ export interface FileRoutesByTo {
   '/showcase/$id': typeof ShowcaseIdRoute
   '/showcase': typeof ShowcaseIndexRoute
   '/admin/signups': typeof AuthenticatedAdminSignupsRoute
+  '/api/public/account': typeof ApiPublicAccountRouteWithChildren
+  '/api/public/feedback': typeof ApiPublicFeedbackRoute
+  '/api/public/links': typeof ApiPublicLinksRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/account/photos': typeof ApiPublicAccountPhotosRoute
+  '/api/public/account/session': typeof ApiPublicAccountSessionRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -258,6 +306,12 @@ export interface FileRoutesById {
   '/showcase/$id': typeof ShowcaseIdRoute
   '/showcase/': typeof ShowcaseIndexRoute
   '/_authenticated/admin/signups': typeof AuthenticatedAdminSignupsRoute
+  '/api/public/account': typeof ApiPublicAccountRouteWithChildren
+  '/api/public/feedback': typeof ApiPublicFeedbackRoute
+  '/api/public/links': typeof ApiPublicLinksRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/account/photos': typeof ApiPublicAccountPhotosRoute
+  '/api/public/account/session': typeof ApiPublicAccountSessionRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -288,6 +342,12 @@ export interface FileRouteTypes {
     | '/showcase/$id'
     | '/showcase/'
     | '/admin/signups'
+    | '/api/public/account'
+    | '/api/public/feedback'
+    | '/api/public/links'
+    | '/api/public/version'
+    | '/api/public/account/photos'
+    | '/api/public/account/session'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -315,6 +375,12 @@ export interface FileRouteTypes {
     | '/showcase/$id'
     | '/showcase'
     | '/admin/signups'
+    | '/api/public/account'
+    | '/api/public/feedback'
+    | '/api/public/links'
+    | '/api/public/version'
+    | '/api/public/account/photos'
+    | '/api/public/account/session'
   id:
     | '__root__'
     | '/'
@@ -344,6 +410,12 @@ export interface FileRouteTypes {
     | '/showcase/$id'
     | '/showcase/'
     | '/_authenticated/admin/signups'
+    | '/api/public/account'
+    | '/api/public/feedback'
+    | '/api/public/links'
+    | '/api/public/version'
+    | '/api/public/account/photos'
+    | '/api/public/account/session'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -370,6 +442,10 @@ export interface RootRouteChildren {
   WardrobeRoute: typeof WardrobeRoute
   ApiEnhanceRoute: typeof ApiEnhanceRoute
   ShareCapsuleRoute: typeof ShareCapsuleRoute
+  ApiPublicAccountRoute: typeof ApiPublicAccountRouteWithChildren
+  ApiPublicFeedbackRoute: typeof ApiPublicFeedbackRoute
+  ApiPublicLinksRoute: typeof ApiPublicLinksRoute
+  ApiPublicVersionRoute: typeof ApiPublicVersionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -563,6 +639,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminSignupsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/public/account': {
+      id: '/api/public/account'
+      path: '/api/public/account'
+      fullPath: '/api/public/account'
+      preLoaderRoute: typeof ApiPublicAccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/feedback': {
+      id: '/api/public/feedback'
+      path: '/api/public/feedback'
+      fullPath: '/api/public/feedback'
+      preLoaderRoute: typeof ApiPublicFeedbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/links': {
+      id: '/api/public/links'
+      path: '/api/public/links'
+      fullPath: '/api/public/links'
+      preLoaderRoute: typeof ApiPublicLinksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/version': {
+      id: '/api/public/version'
+      path: '/api/public/version'
+      fullPath: '/api/public/version'
+      preLoaderRoute: typeof ApiPublicVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/account/photos': {
+      id: '/api/public/account/photos'
+      path: '/photos'
+      fullPath: '/api/public/account/photos'
+      preLoaderRoute: typeof ApiPublicAccountPhotosRouteImport
+      parentRoute: typeof ApiPublicAccountRoute
+    }
+    '/api/public/account/session': {
+      id: '/api/public/account/session'
+      path: '/session'
+      fullPath: '/api/public/account/session'
+      preLoaderRoute: typeof ApiPublicAccountSessionRouteImport
+      parentRoute: typeof ApiPublicAccountRoute
+    }
   }
 }
 
@@ -593,6 +711,19 @@ const ShowcaseRouteWithChildren = ShowcaseRoute._addFileChildren(
   ShowcaseRouteChildren,
 )
 
+interface ApiPublicAccountRouteChildren {
+  ApiPublicAccountPhotosRoute: typeof ApiPublicAccountPhotosRoute
+  ApiPublicAccountSessionRoute: typeof ApiPublicAccountSessionRoute
+}
+
+const ApiPublicAccountRouteChildren: ApiPublicAccountRouteChildren = {
+  ApiPublicAccountPhotosRoute: ApiPublicAccountPhotosRoute,
+  ApiPublicAccountSessionRoute: ApiPublicAccountSessionRoute,
+}
+
+const ApiPublicAccountRouteWithChildren =
+  ApiPublicAccountRoute._addFileChildren(ApiPublicAccountRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
@@ -617,6 +748,10 @@ const rootRouteChildren: RootRouteChildren = {
   WardrobeRoute: WardrobeRoute,
   ApiEnhanceRoute: ApiEnhanceRoute,
   ShareCapsuleRoute: ShareCapsuleRoute,
+  ApiPublicAccountRoute: ApiPublicAccountRouteWithChildren,
+  ApiPublicFeedbackRoute: ApiPublicFeedbackRoute,
+  ApiPublicLinksRoute: ApiPublicLinksRoute,
+  ApiPublicVersionRoute: ApiPublicVersionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

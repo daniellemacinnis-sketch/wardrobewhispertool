@@ -6,7 +6,9 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Circle, G, Path } from "react-native-svg";
 
 import { useTabBarClearance } from "@/components/floating-tab-bar";
+import { Button } from "@/components/ui/Button";
 import { photoUri } from "@/lib/photos";
+import { retryAccount, useAccount } from "@/lib/store";
 import { symbolProps } from "@/lib/symbols";
 import { serif, space, useThemeColors } from "@/lib/theme";
 import { cn } from "@/lib/utils";
@@ -177,5 +179,29 @@ export function LinkRow({ icon, android, title, detail, onPress, last }: { icon:
         <SymbolView {...symbolProps("chevron.right")} size={16} tintColor={c.mutedForeground} />
       </View>
     </Pressable>
+  );
+}
+
+/** Says when a signed-in account's wardrobe is still on its way, or did not arrive or save. Nothing while all is well. */
+export function AccountNotice() {
+  const account = useAccount();
+  if (!account.userId) return null;
+  if (account.status === "loading") {
+    return (
+      <View accessibilityLiveRegion="polite" className="mx-margin gap-stack rounded-card bg-card p-inset">
+        <Text className="text-[15px] text-muted-foreground">Loading your wardrobe from your account</Text>
+        <View className="h-[12px] w-[70%] rounded-full bg-muted" />
+        <View className="h-[12px] w-[45%] rounded-full bg-muted" />
+      </View>
+    );
+  }
+  if (!account.problem) return null;
+  return (
+    <View accessibilityRole="alert" className="mx-margin gap-stack rounded-card bg-card p-inset">
+      <Text className="text-[17px] leading-[22px] text-foreground">{account.problem}</Text>
+      <Button variant="tinted" onPress={retryAccount}>
+        Try again
+      </Button>
+    </View>
   );
 }
