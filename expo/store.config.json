@@ -1,0 +1,36 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "Wardrobe Whisper: Outfits",
+        "subtitle": "Capsules, Looks & Colour Palet",
+        "description": "Get dressed with confidence using the clothes you already own.\n\nAdd your pieces, and Wardrobe Whisper helps you turn them into looks. Choose a top, a bottom and shoes, or a dress and shoes, and a look appears for you.\n\nNo fancy photos needed. Lay a piece flat on your bed, snap it, and name it. Choose its category and main colour, and it joins your wardrobe.\n\nBUILD CAPSULES\nGroup small sets of pieces that all work together. Tap the pieces you want, and the capsule shows the looks they make.\n\nFIND YOUR COLOURS\nTake the colour palette quiz to discover your 16 best colours, your best neutrals, your best metal and the shades to keep away from your face.\n\nSTART WITH BASICS\nNot sure what to add first? Starter basics help you cover the everyday essentials. Sample pieces are marked so you can explore right away.\n\nSEE WHAT YOU WEAR\nMark looks as worn and watch your most worn pieces appear in Insights. You can also see how many of your pieces suit your colouring.\n\nSHARE YOUR STYLE\nCreate a showcase of your pieces to share with others.\n\nQuestions? Write to support and a real person will reply.",
+        "keywords": [
+          "closet",
+          "fashion",
+          "stylist",
+          "clothes",
+          "planner",
+          "organizer",
+          "style",
+          "wear",
+          "color",
+          "fit",
+          "digital",
+          "personal"
+        ],
+        "promoText": ""
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "Wardrobe Whisper: Outfit Ideas",
+        "shortDescription": "Build looks and capsules from your clothes and find your best colours.",
+        "fullDescription": "Wardrobe Whisper helps you get dressed with confidence using the clothes you already own.\n\nStart by adding your pieces. No fancy photos are needed: lay an item flat on your bed, snap it, give it a name, then choose its category and main colour. Each piece joins your digital closet, ready to be styled.\n\nCreate outfits in seconds\nPick a top, a bottom and shoes, or a dress and shoes, and a look appears on your home screen. It is a simple way to plan what to wear without pulling everything out of the closet.\n\nBuild capsules\nA capsule is a small set of pieces that all work together. Tap the items you want to include, and the capsule shows the combinations they make. It is a handy route to a smaller, more useful wardrobe.\n\nDiscover your colour palette\nTake the quiz to see your 16 best colours, your best neutrals and your best metal. You will also learn which shades to keep away from your face, with a short explanation of what each result means.\n\nStart with the basics\nUnsure what your closet is missing? The starter basics guide helps you cover the everyday essentials. Sample pieces are clearly marked, so you can explore the app straight away.\n\nSee what you really wear\nMark looks as worn, and your most worn pieces appear in the insights screen. You can also check how many of your pieces suit your colouring.\n\nShare a showcase\nPut your favourite pieces together and share a link with friends.\n\nNeed help? Write to support and a real person will reply. You can also send feedback from inside the app."
+      }
+    }
+  }
+}
