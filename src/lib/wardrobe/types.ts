@@ -33,6 +33,12 @@ export interface WardrobeItem {
   imageStoragePath?: string;
   originalStoragePath?: string;
   favorite?: boolean;
+  /** Added from the Starter basics library and still shown as a drawing. */
+  starter?: boolean;
+  /** Starter cut id, for example "crew-tee". */
+  cut?: string;
+  /** Plain garment type, for example "jeans". */
+  garmentType?: string;
   createdAt: number;
 }
 

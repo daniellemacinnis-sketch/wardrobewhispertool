@@ -9,6 +9,8 @@ import { WeekPlanner } from "@/components/wardrobe/WeekPlanner";
 import { SavePrintCard } from '@/components/wardrobe/SavePrintCard';
 import { HomeTools, HomeInspiration, HomeIntroduction, HomeColourPalette } from '@/components/wardrobe/HomeExtras';
 import { FirstWinChecklist } from '@/components/wardrobe/FirstWinChecklist';
+import { StarterPhotoPrompt } from '@/components/wardrobe/StarterPhotoPrompt';
+import { StarterOnboarding } from '@/components/wardrobe/StarterOnboarding';
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Toaster } from "@/components/ui/sonner";
@@ -111,6 +113,7 @@ function Dashboard() {
       </section>
 
       <FirstWinChecklist itemCount={items.length} />
+      <div className="mt-6 empty:hidden"><StarterOnboarding /></div>
       <HomeInspiration />
       <HomeColourPalette />
       <HomeIntroduction />
@@ -162,6 +165,7 @@ function Dashboard() {
             {outfit ? (
               <div className="space-y-4">
                 <OutfitCard outfit={outfit} itemsById={itemsById} />
+                <StarterPhotoPrompt outfit={outfit} itemsById={itemsById} />
                 <div className="flex flex-wrap gap-2">
                   <SavePrintCard outfit={outfit} />
                   <Button variant="secondary" onClick={suggest}>

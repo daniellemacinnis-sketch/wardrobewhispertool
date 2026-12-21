@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
-import { Plus, Trash2, Pencil, RotateCcw, Upload, Sparkles, Loader2, RefreshCw, Heart } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Plus, Trash2, Pencil, RotateCcw, Upload, Sparkles, Loader2, RefreshCw, Heart, Camera, Shirt } from "lucide-react";
 import { toast } from "sonner";
 
 import { AppShell } from "@/components/wardrobe/AppShell";
@@ -15,6 +15,7 @@ import { Switch } from "@/components/ui/switch";
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -29,6 +30,9 @@ import {
 } from "@/components/ui/select";
 import { Toaster } from "@/components/ui/sonner";
 import { useWardrobe } from "@/lib/wardrobe/store";
+import { StarterPicker } from "@/components/wardrobe/StarterPicker";
+import { StarterOnboarding } from "@/components/wardrobe/StarterOnboarding";
+import { STARTER_CUTS, canEditItem, starterCut, starterName, staysStarter } from "@/lib/wardrobe/starter";
 import { useSavedPalette } from "@/lib/wardrobe/tools";
 import { BADGE_LABELS, paletteBadge, type PaletteBadge } from "@/lib/wardrobe/colour-palette";
 import type {
@@ -41,6 +45,7 @@ import type {
 } from "@/lib/wardrobe/types";
 
 export const Route = createFileRoute("/wardrobe")({
+  validateSearch: (search): { replace?: string } => (typeof search["replace"] === "string" && search["replace"] ? { replace: search["replace"] } : {}),
   head: () => ({
     meta: [
       { title: "Wardrobe: Wardrobe Whisper" },
@@ -65,7 +70,9 @@ const SEASONS: Season[] = ["all", "warm", "mild", "cold"];
 const FORMALITIES: Formality[] = ["casual", "smart-casual", "polished"];
 
 function WardrobePage() {
-  const { items, ready, readOnly, addItem, updateItem, removeItem, resetToSeed, toggleFavorite } = useWardrobe();
+  const { items, ready, readOnly, userId, addItem, addItems, updateItem, removeItem, resetToSeed, toggleFavorite } = useWardrobe();
+  const { replace: replaceId } = Route.useSearch();
+  const navigate = Route.useNavigate();
   const [category, setCategory] = useState<Category | "all">("all");
   const [season, setSeason] = useState<Season | "any">("any");
   const [formality, setFormality] = useState<Formality | "any">("any");
@@ -79,6 +86,18 @@ function WardrobePage() {
   );
   const [editItem, setEditItem] = useState<WardrobeItem | null>(null);
   const [addOpen, setAddOpen] = useState(false);
+  const [basicsOpen, setBasicsOpen] = useState(false);
+  const [replacing, setReplacing] = useState(false);
+
+  // "Add photo" on a suggested outfit lands here with the starter piece to replace.
+  const handledReplace = useRef<string | null>(null);
+  useEffect(() => {
+    if (!ready || !replaceId || handledReplace.current === replaceId) return;
+    handledReplace.current = replaceId;
+    const target = items.find((it) => it.id === replaceId);
+    if (target?.starter && canEditItem(userId, target)) { setReplacing(true); setEditItem(target); }
+    void navigate({ to: ".", search: {}, replace: true });
+  }, [ready, replaceId, items, userId, navigate]);
 
   const filtered = useMemo(() => {
     return items.filter((it) => {
@@ -95,6 +114,7 @@ function WardrobePage() {
   return (
     <AppShell>
       <Toaster />
+      <StarterOnboarding />
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <div className="text-xs uppercase tracking-[0.18em] text-muted-foreground">
@@ -114,6 +134,27 @@ function WardrobePage() {
             <Heart className={`mr-2 h-4 w-4 ${favOnly ? "fill-current" : ""}`} />
             Favourites
           </Button>
+          <Dialog open={basicsOpen} onOpenChange={setBasicsOpen}>
+            <DialogTrigger asChild>
+              <Button variant="outline" disabled={!ready}>
+                <Shirt className="mr-2 h-4 w-4" /> Add basics
+              </Button>
+            </DialogTrigger>
+            <DialogContent className="max-h-[92vh] overflow-y-auto pb-0 sm:max-w-3xl">
+              <DialogHeader>
+                <DialogTitle className="font-serif text-2xl">Start with the basics</DialogTitle>
+                <DialogDescription>Tick the pieces you own. Each one joins your wardrobe as a drawing you can swap for your own photo later.</DialogDescription>
+              </DialogHeader>
+              <StarterPicker
+                items={items}
+                onAdd={(added) => {
+                  try { addItems(added); } catch { toast("Your basics could not be saved. Please try again."); return; }
+                  setBasicsOpen(false);
+                  toast(`Added ${added.length} ${added.length === 1 ? "piece" : "pieces"} to your wardrobe.`);
+                }}
+              />
+            </DialogContent>
+          </Dialog>
           {!readOnly && <>
             <Button variant="ghost" onClick={() => { resetToSeed(); toast("Wardrobe reset to sample items."); }}>
               <RotateCcw className="mr-2 h-4 w-4" /> Reset
@@ -227,13 +268,19 @@ function WardrobePage() {
                     <Badge variant="secondary" className="text-[10px]">{it.pattern}</Badge>
                   )}
                 </div>
-                {!readOnly && <div className="flex items-center justify-between pt-1">
-                  <Button size="sm" variant="ghost" onClick={() => setEditItem(it)}>
+                {it.starter && canEditItem(userId, it) && (
+                  <Button size="sm" variant="outline" className="w-full text-xs" onClick={() => { setReplacing(true); setEditItem(it); }}>
+                    <Camera className="mr-1 h-3.5 w-3.5" /> Replace with my photo
+                  </Button>
+                )}
+                {canEditItem(userId, it) && <div className="flex items-center justify-between pt-1">
+                  <Button size="sm" variant="ghost" onClick={() => { setReplacing(false); setEditItem(it); }}>
                     <Pencil className="mr-1 h-3.5 w-3.5" /> Edit
                   </Button>
                   <Button
                     size="sm"
                     variant="ghost"
+                    aria-label={`Delete ${it.name}`}
                     onClick={() => {
                       removeItem(it.id);
                       toast(`Removed "${it.name}".`);
@@ -251,11 +298,13 @@ function WardrobePage() {
       <Dialog open={!!editItem} onOpenChange={(o) => !o && setEditItem(null)}>
         {editItem && (
           <ItemDialog
+            key={`${editItem.id}-${replacing}`}
             initial={editItem}
+            replacing={replacing}
             onSubmit={(next) => {
-              updateItem(editItem.id, next);
+              try { updateItem(editItem.id, next); } catch { toast("That change could not be saved. Sign in to keep your photos safely."); return; }
               setEditItem(null);
-              toast("Updated.");
+              toast(replacing ? "Your photo has replaced the drawing." : "Updated.");
             }}
             onClose={() => setEditItem(null)}
           />
@@ -315,13 +364,18 @@ const DEFAULT_OPTS: EnhanceOpts = {
 
 function ItemDialog({
   initial,
+  replacing = false,
   onSubmit,
   onClose,
 }: {
   initial?: WardrobeItem;
+  /** "Replace with my photo": the saved piece must carry a cleaned-up photo. */
+  replacing?: boolean;
   onSubmit: (i: WardrobeItem) => void;
   onClose: () => void;
 }) {
+  const [cut, setCut] = useState(initial?.cut);
+  const isStarter = Boolean(initial?.starter);
   const [name, setName] = useState(initial?.name ?? "");
   const [category, setCategory] = useState<Category>(initial?.category ?? "top");
   const [color, setColor] = useState(initial?.color ?? "");
@@ -381,6 +435,7 @@ function ItemDialog({
   const submit = () => {
     if (!name.trim()) return setError("Give this piece a name.");
     if (!color.trim()) return setError("Add a colour so filters work.");
+    if (replacing && !imageUrl) return setError(originalImageUrl ? "Press Enhance to clean up your photo, then save." : "Upload your photo first, or press Cancel to keep the drawing.");
     setError(null);
     onSubmit({
       id: initial?.id ?? `u-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
@@ -397,6 +452,10 @@ function ItemDialog({
       originalImageUrl,
       imageStoragePath: imageUrl === initial?.imageUrl ? initial?.imageStoragePath : undefined,
       originalStoragePath: originalImageUrl === initial?.originalImageUrl ? initial?.originalStoragePath : undefined,
+      ...(initial?.favorite !== undefined ? { favorite: initial.favorite } : {}),
+      ...(isStarter ? { starter: staysStarter(true, imageUrl) } : {}),
+      ...(cut ? { cut } : {}),
+      ...(starterCut(cut) ? { garmentType: starterCut(cut)?.type ?? "" } : {}),
       createdAt: initial?.createdAt ?? Date.now(),
     });
   };
@@ -405,8 +464,9 @@ function ItemDialog({
     <DialogContent className="max-h-[92vh] overflow-y-auto sm:max-w-2xl">
       <DialogHeader>
         <DialogTitle className="font-serif text-2xl">
-          {initial ? "Edit piece" : "Add a piece"}
+          {replacing ? "Replace with my photo" : initial ? "Edit piece" : "Add a piece"}
         </DialogTitle>
+        {replacing && <DialogDescription>Upload your photo and press Enhance. The category and colour below start as they are now, and the Starter badge comes off when you save.</DialogDescription>}
       </DialogHeader>
 
       <div className="space-y-5">
@@ -476,6 +536,28 @@ function ItemDialog({
             <ToggleRow label="Smooth wrinkles" checked={opts.smoothWrinkles} onChange={(v) => setOpts({ ...opts, smoothWrinkles: v })} />
           </div>
         </div>
+
+        {isStarter && (
+          <Field label="Cut">
+            <Select
+              value={cut ?? ""}
+              onValueChange={(next) => {
+                const previous = starterCut(cut);
+                const chosen = starterCut(next);
+                if (!chosen) return;
+                // Keep a name she typed herself; refresh one that still matches the old cut.
+                if (!previous || name.trim() === starterName(previous, color)) setName(starterName(chosen, color));
+                setCut(next);
+                setCategory(chosen.category);
+              }}
+            >
+              <SelectTrigger aria-label="Cut"><SelectValue placeholder="Choose a cut" /></SelectTrigger>
+              <SelectContent>
+                {STARTER_CUTS.map((entry) => <SelectItem key={entry.id} value={entry.id}>{entry.label}</SelectItem>)}
+              </SelectContent>
+            </Select>
+          </Field>
+        )}
 
         <Field label="Name">
           <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Cream silk blouse" />

@@ -30,6 +30,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as StyleRouteImport } from './routes/style'
 import { Route as ToolsRouteImport } from './routes/tools'
 import { Route as WardrobeRouteImport } from './routes/wardrobe'
+import { Route as AuthenticatedStarterReviewRouteImport } from './routes/_authenticated/starter-review'
 import { Route as ApiEnhanceRouteImport } from './routes/api/enhance'
 import { Route as ShareCapsuleRouteImport } from './routes/share.capsule'
 import { Route as ShowcaseIndexRouteImport } from './routes/showcase.index'
@@ -140,6 +141,12 @@ const WardrobeRoute = WardrobeRouteImport.update({
   path: '/wardrobe',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedStarterReviewRoute =
+  AuthenticatedStarterReviewRouteImport.update({
+    id: '/starter-review',
+    path: '/starter-review',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const ApiEnhanceRoute = ApiEnhanceRouteImport.update({
   id: '/api/enhance',
   path: '/api/enhance',
@@ -188,6 +195,7 @@ export interface FileRoutesByFullPath {
   '/style': typeof StyleRoute
   '/tools': typeof ToolsRoute
   '/wardrobe': typeof WardrobeRoute
+  '/starter-review': typeof AuthenticatedStarterReviewRoute
   '/api/enhance': typeof ApiEnhanceRoute
   '/share/capsule': typeof ShareCapsuleRoute
   '/showcase/$id': typeof ShowcaseIdRoute
@@ -214,6 +222,7 @@ export interface FileRoutesByTo {
   '/style': typeof StyleRoute
   '/tools': typeof ToolsRoute
   '/wardrobe': typeof WardrobeRoute
+  '/starter-review': typeof AuthenticatedStarterReviewRoute
   '/api/enhance': typeof ApiEnhanceRoute
   '/share/capsule': typeof ShareCapsuleRoute
   '/showcase/$id': typeof ShowcaseIdRoute
@@ -243,6 +252,7 @@ export interface FileRoutesById {
   '/style': typeof StyleRoute
   '/tools': typeof ToolsRoute
   '/wardrobe': typeof WardrobeRoute
+  '/_authenticated/starter-review': typeof AuthenticatedStarterReviewRoute
   '/api/enhance': typeof ApiEnhanceRoute
   '/share/capsule': typeof ShareCapsuleRoute
   '/showcase/$id': typeof ShowcaseIdRoute
@@ -272,6 +282,7 @@ export interface FileRouteTypes {
     | '/style'
     | '/tools'
     | '/wardrobe'
+    | '/starter-review'
     | '/api/enhance'
     | '/share/capsule'
     | '/showcase/$id'
@@ -298,6 +309,7 @@ export interface FileRouteTypes {
     | '/style'
     | '/tools'
     | '/wardrobe'
+    | '/starter-review'
     | '/api/enhance'
     | '/share/capsule'
     | '/showcase/$id'
@@ -326,6 +338,7 @@ export interface FileRouteTypes {
     | '/style'
     | '/tools'
     | '/wardrobe'
+    | '/_authenticated/starter-review'
     | '/api/enhance'
     | '/share/capsule'
     | '/showcase/$id'
@@ -508,6 +521,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WardrobeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/starter-review': {
+      id: '/_authenticated/starter-review'
+      path: '/starter-review'
+      fullPath: '/starter-review'
+      preLoaderRoute: typeof AuthenticatedStarterReviewRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/api/enhance': {
       id: '/api/enhance'
       path: '/api/enhance'
@@ -547,10 +567,12 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedStarterReviewRoute: typeof AuthenticatedStarterReviewRoute
   AuthenticatedAdminSignupsRoute: typeof AuthenticatedAdminSignupsRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedStarterReviewRoute: AuthenticatedStarterReviewRoute,
   AuthenticatedAdminSignupsRoute: AuthenticatedAdminSignupsRoute,
 }
 

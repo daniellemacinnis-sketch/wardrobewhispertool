@@ -6,6 +6,7 @@ import type {
 } from "./types";
 import { SEED_ITEMS } from "./seed";
 import { accountRead, accountWrite, useAccountState } from "./account-store";
+import { canEditItem } from "./starter";
 
 const KEYS = {
   items: "ww:items:v1",
@@ -97,8 +98,17 @@ export function useWardrobe() {
     emit();
   }, [account.userId]);
 
+  /** Adds several pieces at once. Guests may add starter pieces only. */
+  const addItems = useCallback((added: WardrobeItem[]) => {
+    if (!added.length) return;
+    if (!canEditWardrobe(account.userId) && !added.every((item) => item.starter)) return;
+    const list = read<WardrobeItem[]>(KEYS.items, []);
+    write(KEYS.items, [...added, ...list]);
+    emit();
+  }, [account.userId]);
+
   const updateItem = useCallback((id: string, patch: Partial<WardrobeItem>) => {
-    if (!canEditWardrobe(account.userId)) return;
+    if (!canEditItem(account.userId, { id })) return;
     const list = read<WardrobeItem[]>(KEYS.items, []);
     write(
       KEYS.items,
@@ -108,7 +118,7 @@ export function useWardrobe() {
   }, [account.userId]);
 
   const removeItem = useCallback((id: string) => {
-    if (!canEditWardrobe(account.userId)) return;
+    if (!canEditItem(account.userId, { id })) return;
     const list = read<WardrobeItem[]>(KEYS.items, []);
     write(
       KEYS.items,
@@ -133,7 +143,7 @@ export function useWardrobe() {
     emit();
   }, [account.userId]);
 
-  return { items, ready: ready && account.ready, readOnly: !canEditWardrobe(account.userId), addItem, updateItem, removeItem, resetToSeed, toggleFavorite };
+  return { items, ready: ready && account.ready, readOnly: !canEditWardrobe(account.userId), userId: account.userId, addItem, addItems, updateItem, removeItem, resetToSeed, toggleFavorite };
 }
 
 export function useHistory() {

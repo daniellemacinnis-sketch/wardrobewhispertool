@@ -1,6 +1,9 @@
 import type { WardrobeItem } from "@/lib/wardrobe/types";
 import { cn } from "@/lib/utils";
 import { SampleTag } from "./SampleLabels";
+import { StarterArt } from "./StarterArt";
+import { STARTER_ART } from "@/lib/wardrobe/starter-art";
+import { Badge } from "@/components/ui/badge";
 
 /**
  * Renders the enhanced flat-lay photo when available, otherwise falls back
@@ -40,6 +43,23 @@ export function GarmentVisual({
             className="h-2 w-2 rounded-full border border-black/10"
             style={{ background: item.colorHex }}
           />
+          {item.category}
+        </div>}
+      </div>
+    );
+  }
+
+  // Starter basics are shown as their outline drawing in the piece's own colour.
+  if (item.cut && STARTER_ART[item.cut]) {
+    return (
+      <div
+        className={cn("relative aspect-[4/5] w-full overflow-hidden rounded-xl", className)}
+        style={{ background: "linear-gradient(155deg, oklch(0.97 0.008 90) 0%, oklch(0.93 0.014 85) 100%)" }}
+      >
+        <StarterArt cut={item.cut} fill={item.colorHex} title={item.name} className="absolute inset-0 h-full w-full p-[6%]" />
+        {showLabel && item.starter && <Badge variant="secondary" className="absolute bottom-2 left-2 text-[10px]">Starter</Badge>}
+        {showLabel && <div className="absolute right-2 top-2 flex items-center gap-1 rounded-full bg-background/85 px-2 py-1 text-[10px] font-medium uppercase tracking-wider text-muted-foreground backdrop-blur">
+          <span className="h-2 w-2 rounded-full border border-black/10" style={{ background: item.colorHex }} />
           {item.category}
         </div>}
       </div>

@@ -58,6 +58,15 @@ export const deleteMyAccount = createServerFn({ method: 'POST' })
     return { deleted: true };
   });
 
+/** Tells an owner-only screen whether the signed-in person is the owner. */
+export const getIsOwner = createServerFn({ method: 'GET' })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const { data: isAdmin, error } = await context.supabase.rpc('has_role', { _user_id: context.userId, _role: 'admin' });
+    if (error) throw error;
+    return { allowed: Boolean(isAdmin) };
+  });
+
 export const getSignupAnalytics = createServerFn({ method: 'GET' })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {

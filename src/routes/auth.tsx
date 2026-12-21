@@ -12,6 +12,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { BrandByline } from '@/components/wardrobe/BrandByline';
 import { SiteFooter } from '@/components/wardrobe/SiteFooter';
+import { STARTER_ONBOARDING_KEY } from '@/lib/wardrobe/starter';
 import { createSignupMetadata, HOW_HEARD_OPTIONS, savePendingSocialSignup } from '@/lib/wardrobe/signup';
 
 export const Route = createFileRoute('/auth')({
@@ -24,6 +25,11 @@ export const Route = createFileRoute('/auth')({
     { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary' },
   ] }), component: AuthPage,
 });
+
+// Offers the optional Starter basics step once to a visitor who carries on without an account.
+function offerStarterBasics() {
+  try { if (!window.localStorage.getItem(STARTER_ONBOARDING_KEY)) window.localStorage.setItem(STARTER_ONBOARDING_KEY, JSON.stringify('pending')); } catch { /* Storage is unavailable, so the Add basics button is the way in. */ }
+}
 
 function AuthPage() {
   const { user, loading } = useAuth();
@@ -109,7 +115,7 @@ function AuthPage() {
       {mode === 'signin' && <Button variant="link" onClick={() => switchMode('forgot')}>Forgot password?</Button>}
     </div>
     <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-      <Button variant="ghost" asChild><Link to="/wardrobe">Continue without an account</Link></Button>
+      <Button variant="ghost" asChild><Link to="/wardrobe" onClick={offerStarterBasics}>Continue without an account</Link></Button>
       <Link to="/privacy" className="px-3 text-xs text-muted-foreground underline underline-offset-4">Privacy</Link>
     </div>
   </main><SiteFooter /></div>;
