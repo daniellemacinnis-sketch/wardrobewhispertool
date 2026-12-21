@@ -58,9 +58,7 @@ function PrivacyPage() {
       </Section>
 
       <Section title="Visit statistics">
-        <p>Lovable’s analytics uses no cookies, stores nothing on your device, doesn’t keep IP addresses and doesn’t identify visitors. Lovable collects this data for us. <a href="https://lovable.dev/privacy" target="_blank" rel="noreferrer" className="underline underline-offset-4">Lovable’s privacy policy</a> explains how it handles it.</p>
-        <p>We record clicks and other actions for every visitor, unless your browser sends a Global Privacy Control signal. This includes pages visited, where visitors came from, their country, browser, operating system and device type, how long they stay, how fast pages load, errors, and button and link clicks. Detailed data is kept for 90 days and daily summaries for a year.</p>
-        <p>We count basic visit statistics for every visitor: pages visited, time on page, page speed and errors. This uses no cookies and doesn’t identify you.</p>
+        <p>Lovable’s analytics uses no cookies, stores nothing on your device, doesn’t keep IP addresses and doesn’t identify visitors. For every visitor it counts the pages visited, where visitors came from, their country, browser, operating system and device type, how long they stay, how fast pages load, and errors. It also records button and link clicks and a few actions in the app, such as finishing the Colour palette quiz, unless your browser sends a Global Privacy Control signal. Detailed data is kept for 90 days and daily summaries for a year. Lovable collects this data for us. <a href="https://lovable.dev/privacy" target="_blank" rel="noreferrer" className="underline underline-offset-4">Lovable’s privacy policy</a> explains how it handles it.</p>
         <p>Our hosting provider sets one strictly necessary cookie. It makes sure every page you load comes from the same version of the site. It holds no information about you and expires within 7 days.</p>
       </Section>
 
