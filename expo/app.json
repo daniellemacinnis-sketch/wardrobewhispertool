@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Wardrobe Whisper",
+    "slug": "paea43646ed9849c5b5ecc576ce77c1d6",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "scheme": "paea43646ed9849c5b5ecc576ce77c1d6",
+    "platforms": ["ios", "android", "web"],
+    "ios": {
+      "supportsTablet": false,
+      "requireFullScreen": true,
+      "bundleIdentifier": "app.wardrobewhisper.tnxs9s"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "./plugins/lovable-android-min-sdk",
+      "expo-router",
+      "expo-asset",
+      "expo-status-bar",
+      "expo-web-browser",
+      "expo-image",
+      "expo-font"
+    ],
+    "android": {
+      "package": "app.wardrobewhisper.tnxs9s"
+    }
+  }
+}
